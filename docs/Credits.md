@@ -1,0 +1,22 @@
+# Solis Fjord
+
+The terrain, layout, lodge geometry, camera presets and shaders were created for this scene. The following Poly Haven assets are available under [CC0](https://polyhaven.com/license). Meshes and materials have been adapted for this map.
+
+| Input | Use |
+| --- | --- |
+| [Fir Sapling Medium](https://polyhaven.com/a/fir_sapling_medium) | Three transparent orthographic renders baked in Blender Cycles for crossed foliage cards |
+| [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01) | Shoreline rocks, clustered low-detail copies and source meshes |
+| [Modular Wooden Pier](https://polyhaven.com/a/modular_wooden_pier) | Timber jetty sections and source meshes |
+| [Aerial Rocks 02](https://polyhaven.com/a/aerial_rocks_02) | Mountain texture |
+| [Rock Ground 02](https://polyhaven.com/a/rock_ground_02) | Shore texture |
+| [Weathered Planks](https://polyhaven.com/a/weathered_planks) | Lodge cladding |
+| [Grey Roof Tiles](https://polyhaven.com/a/grey_roof_tiles) | Roof texture |
+| [Belfast Sunset Pure Sky](https://polyhaven.com/a/belfast_sunset_puresky) | HDR sky |
+
+## Dependencies
+
+- GLFW 3.4, zlib/libpng license in third_party/GLFW/LICENSE.md. Linux X11 shared library from the glfw 2.11.1 Python wheel. Its distribution license is in lib/LICENSE.txt.
+- GLM 1.0.1, license in third_party/copying.txt.
+- cgltf 1.15, MIT license in third_party/cgltf.h.
+- stb_image and stb_image_write, public domain or MIT, notices in their respective headers.
+- GLAD 2.0.8 generated OpenGL 4.5 Core and EGL 1.5 loaders. See SPDX and Khronos notices in third_party/glad. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).

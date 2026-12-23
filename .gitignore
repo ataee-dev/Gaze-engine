@@ -1,0 +1,8 @@
+/build*/
+/out/
+/.cache/
+*.user
+.vs/
+imgui.ini
+__pycache__/
+/Solis-*.png

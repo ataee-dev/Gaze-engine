@@ -1,0 +1,47 @@
+UpdateCTestConfiguration  from :/workspace/build/DartConfiguration.tcl
+Parse Config file:/workspace/build/DartConfiguration.tcl
+Test project /workspace/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: capture
+
+1: Test command: /workspace/build/solis "--capture" "/workspace/build/test.png" "--size" "480" "270" "--balanced"
+1: Working Directory: /workspace/Solis
+1: Test timeout computed to be: 1500
+1: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+1: Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 3.09993 s
+1: Saved "/workspace/build/test.png"
+1/3 Test #1: capture ..........................   Passed    8.76 sec
+test 2
+    Start 2: visibility
+
+2: Test command: /workspace/scratch/deps/cmake/data/bin/cmake "-DAPP=/workspace/build/solis" "-DOUTPUT=/workspace/build" "-P" "/workspace/Solis/tests/compare.cmake"
+2: Working Directory: /workspace/Solis
+2: Test timeout computed to be: 1500
+2: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2: Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 3.20981 s
+2: Saved "/workspace/build/visible.png"
+2: 
+2: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2: Main pass: 22 draws, 13596/13596 instances, 1350763 triangles. All passes (cold): 9.70943 s
+2: Saved "/workspace/build/all.png"
+2: 
+2: Identical PNGs with and without frustum culling
+2/3 Test #2: visibility .......................   Passed   21.41 sec
+test 3
+    Start 3: invalid_view
+
+3: Test command: /workspace/build/solis "--view" "0"
+3: Working Directory: /workspace/build
+3: Test timeout computed to be: 1500
+3: Solis: Use sizes 64..8192, views 1..3
+3/3 Test #3: invalid_view .....................   Passed    0.01 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =  30.20 sec
