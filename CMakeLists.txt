@@ -42,3 +42,8 @@ if(BUILD_TESTING AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
   add_test(NAME invalid_view COMMAND solis --view 0)
   set_tests_properties(invalid_view PROPERTIES WILL_FAIL TRUE)
 endif()
+
+option(GAZE_STUDIO "Build the integrated editor" ON)
+if(GAZE_STUDIO)
+  add_subdirectory(studio)
+endif()

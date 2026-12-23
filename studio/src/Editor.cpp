@@ -1,0 +1,1222 @@
+#include "Editor.hpp"
+#include <glad/gl.h>
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <imgui.h>
+#include <ImGuizmo.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_internal.h>
+#include <map>
+#include <misc/cpp/imgui_stdlib.h>
+#include <stb_image_write.h>
+namespace gaze {
+namespace ui = ImGui;
+using namespace ImGui;
+namespace {
+const ImVec4 mint{.32f, .89f, .76f, 1}, dim{.56f, .62f, .70f, 1}, white{.93f, .95f, .99f, 1},
+    dark{.056f, .067f, .09f, 1};
+ImFont *regular, *bold, *brand;
+void theme() {
+    auto &io = GetIO();
+    io.IniFilename = nullptr;
+    io.LogFilename = nullptr;
+    regular = io.Fonts->AddFontFromFileTTF("studio/fonts/DejaVuSans.ttf", 15);
+    bold = io.Fonts->AddFontFromFileTTF("studio/fonts/DejaVuSans-Bold.ttf", 14);
+    brand = io.Fonts->AddFontFromFileTTF("studio/fonts/DejaVuSans-Bold.ttf", 19);
+    auto &s = GetStyle();
+    s.WindowPadding = {14, 12};
+    s.FramePadding = {8, 6};
+    s.ItemSpacing = {7, 7};
+    s.FrameRounding = 4;
+    s.PopupRounding = 5;
+    s.GrabRounding = 3;
+    s.ScrollbarSize = 10;
+    s.WindowBorderSize = 0;
+    s.ChildBorderSize = 0;
+    s.WindowRounding = 0;
+    auto c = s.Colors;
+    c[ImGuiCol_Text] = white;
+    c[ImGuiCol_TextDisabled] = dim;
+    c[ImGuiCol_WindowBg] = {.088, .102, .135, 1};
+    c[ImGuiCol_ChildBg] = {.073, .086, .111, 1};
+    c[ImGuiCol_PopupBg] = {.11, .129, .166, 1};
+    c[ImGuiCol_FrameBg] = {.14, .161, .204, 1};
+    c[ImGuiCol_FrameBgHovered] = {.18, .22, .28, 1};
+    c[ImGuiCol_FrameBgActive] = {.2, .26, .33, 1};
+    c[ImGuiCol_Button] = {.154, .18, .227, 1};
+    c[ImGuiCol_ButtonHovered] = {.22, .28, .34, 1};
+    c[ImGuiCol_ButtonActive] = {.16, .38, .38, 1};
+    c[ImGuiCol_Header] = {.094, .268, .268, 1};
+    c[ImGuiCol_HeaderHovered] = {.14, .28, .32, 1};
+    c[ImGuiCol_HeaderActive] = {.12, .34, .36, 1};
+    c[ImGuiCol_SliderGrab] = {.12, .47, .42, 1};
+    c[ImGuiCol_CheckMark] = mint;
+    c[ImGuiCol_Separator] = {.21, .23, .28, 1};
+    c[ImGuiCol_Border] = {.22, .25, .3, 1};
+}
+void panel(const char *label, float x, float y, float w, float h, bool scroll = false) {
+    SetNextWindowPos({x, y});
+    SetNextWindowSize({w, h});
+    Begin(label, nullptr,
+          ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
+              ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings |
+              ImGuiWindowFlags_NoBringToFrontOnFocus |
+              (scroll ? 0 : ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoScrollbar));
+}
+void title(const char *s) {
+    PushFont(bold);
+    TextUnformatted(s);
+    PopFont();
+}
+void faint(const char *text) {
+    TextColored(dim, "%s", text);
+}
+bool button(const char *s, bool primary = false, float width = 0) {
+    if (primary) {
+        PushStyleColor(ImGuiCol_Button, mint);
+        PushStyleColor(ImGuiCol_Text, dark);
+        PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(.5, .94, .83, 1));
+        PushStyleColor(ImGuiCol_ButtonActive, ImVec4(.23, .72, .64, 1));
+    }
+    bool click = Button(s, {width, 0});
+    if (primary)
+        PopStyleColor(4);
+    return click;
+}
+const char *curves = "Linear\0Smooth\0Hold / cut\0Catmull-Rom\0";
+struct Editor {
+    Renderer &renderer;
+    const Map &map;
+    Project &p;
+    Runtime &rt;
+    History history;
+    Export job;
+    std::string file, plugin, filter, scriptfile = "studio/scripts/director.lua", folder = "renders/take-01",
+                                      code;
+    fs::file_time_type stamp{};
+    int selected = -1, shot = 0, cue = -1, motion = -1, tab = 0, mode = 0, inspect = 1;
+    int width = 1280, height = 720, renderFps = 24;
+    bool playing = false, loop = true, follow = true, grid = false, snap = false, local = false, drag = false,
+         dirty = false, watch = false, freePose = false;
+    bool scriptDirty = false;
+    Camera lastCamera{};
+    int lastW = 0, lastH = 0;
+    float lastTime = -1;
+    std::vector<Placement> previous;
+    float t = 0, speed = 1, scaleFactor = 1, increment = .5f;
+    Stats stats;
+    Frame frame;
+    Camera camera;
+    std::map<int, std::string> meshes;
+    float W = 0, H = 0, L = 0, R = 0, T = 0, B = 0;
+    Editor(Renderer &r, const Map &m, Project &data, Runtime &runtime, fs::path project, fs::path exe,
+           float at)
+        : renderer(r), map(m), p(data), rt(runtime) {
+        file = project.empty() ? "studio/projects/Untitled.gaze" : project.string();
+#ifdef _WIN32
+        plugin = (exe / "plugins/halation.dll").string();
+#else
+        plugin = (exe / "plugins/halation.so").string();
+#endif
+        for (auto &b : m.batches)
+            meshes[b.source] = b.meshName;
+        selected = p.actors.empty() ? -1 : p.actors.back().id;
+        for (auto &a : p.actors)
+            if (a.name == "Fjord lodge")
+                selected = a.id;
+        t = std::clamp(at, 0.f, p.duration);
+        for (int i = 0; i < int(p.shots.size()); ++i)
+            if (p.shots[i].time <= t && p.shots[i].time >= p.shots[shot].time)
+                shot = i;
+        code = p.script;
+        renderFps = p.fps;
+        camera = p.camera(t);
+        rt.log("Scene ready");
+    }
+    void mark() {
+        history.push(p);
+        dirty = true;
+    }
+    void recover() {
+        inspect = 1;
+        renderFps = p.fps;
+        shot = p.shots.empty() ? -1 : 0;
+        cue = motion = -1;
+        playing = false;
+        follow = true;
+        freePose = false;
+        t = std::min(t, p.duration);
+        camera = p.camera(t);
+        code = p.script;
+        scriptDirty = false;
+        watch = false;
+        rt.compile(code);
+        selected = p.actors.empty() ? -1 : p.actors.front().id;
+    }
+    void undo(bool redo) {
+        if (redo ? history.redo(p) : history.undo(p)) {
+            recover();
+            dirty = true;
+        }
+    }
+    void save() {
+        if (fs::path(file).extension() != ".gaze")
+            throw std::runtime_error("Choose a .gaze filename");
+        p.save(file);
+        dirty = false;
+        rt.log("Saved " + file);
+    }
+    void load() {
+        auto next = Project::read(file);
+        if (!rt.compile(next.script))
+            return;
+        mark();
+        p = std::move(next);
+        recover();
+        dirty = false;
+        rt.log("Project opened");
+    }
+    bool apply() {
+        if (!rt.compile(code))
+            return false;
+        if (p.script != code) {
+            mark();
+            p.script = code;
+        }
+        scriptDirty = false;
+        return true;
+    }
+    void seek(float pos) {
+        t = std::clamp(pos, 0.f, p.duration);
+        follow = true;
+        freePose = false;
+        playing = false;
+    }
+    void play() {
+        if (!playing && t >= p.duration)
+            seek(0);
+        playing = !playing;
+        follow = true;
+        freePose = false;
+    }
+    void choose(int id) {
+        selected = id;
+        inspect = 0;
+        freePose = true;
+        playing = false;
+        tab = 0;
+    }
+    void copyActor(int id) {
+        if (p.actors.size() >= 1000) {
+            rt.log("Object limit reached");
+            return;
+        }
+        if (auto a = p.find(id)) {
+            auto copy = *a;
+            mark();
+            copy.name += " copy";
+            copy.id = p.nextId();
+            copy.transform.position.x += 1;
+            p.actors.push_back(copy);
+            choose(copy.id);
+        }
+    }
+    void addActor(int source) {
+        if (p.actors.size() >= 1000) {
+            rt.log("Object limit reached");
+            return;
+        }
+        mark();
+        Actor a;
+        a.id = p.nextId();
+        a.name = source < 0 ? "Group" : meshes.at(source);
+        a.source = source;
+        a.single = true;
+        if (source >= 0)
+            a.transform.position = camera.eye + glm::normalize(camera.target - camera.eye) * 7.f;
+        p.actors.push_back(a);
+        choose(a.id);
+    }
+    void addShot() {
+        mark();
+        shot = -1;
+        for (size_t i = 0; i < p.shots.size(); i++)
+            if (std::abs(p.shots[i].time - t) < .001f)
+                shot = int(i);
+        if (shot < 0) {
+            shot = int(p.shots.size());
+            p.shots.push_back({t, camera, Smooth, "New shot"});
+        } else
+            p.shots[shot].camera = camera;
+        follow = true;
+        inspect = 1;
+        freePose = false;
+    }
+    void poseKey(Actor &a) {
+        mark();
+        motion = -1;
+        for (size_t i = 0; i < p.motion.size(); i++)
+            if (p.motion[i].actor == a.id && std::abs(p.motion[i].time - t) < .001f)
+                motion = int(i);
+        if (motion < 0) {
+            motion = int(p.motion.size());
+            p.motion.push_back({t, a.id, a.transform, Smooth});
+        } else
+            p.motion[motion].pose = a.transform;
+        inspect = 3;
+        freePose = false;
+    }
+    void addCue() {
+        mark();
+        cue = int(p.cues.size());
+        p.cues.push_back({t, 2, "New subtitle", "marker"});
+        inspect = 2;
+    }
+    void tick(float dt) {
+        if (watch && fs::is_regular_file(scriptfile)) {
+            auto next = fs::last_write_time(scriptfile);
+            if (next != stamp) {
+                stamp = next;
+                code = readText(scriptfile);
+                scriptDirty = true;
+                apply();
+            }
+        }
+        if (playing) {
+            t += dt * speed;
+            if (t >= p.duration) {
+                if (loop) {
+                    t = std::fmod(t, p.duration);
+                    rt.reset();
+                } else {
+                    t = p.duration;
+                    playing = false;
+                }
+            }
+        }
+        if (!GetIO().WantTextInput) {
+            if (IsKeyPressed(ImGuiKey_Space, false))
+                play();
+            if (IsKeyPressed(ImGuiKey_LeftArrow))
+                seek(t - 1.f / p.fps);
+            if (IsKeyPressed(ImGuiKey_RightArrow))
+                seek(t + 1.f / p.fps);
+            if (GetIO().KeyCtrl) {
+                if (IsKeyPressed(ImGuiKey_S, false))
+                    save();
+                if (IsKeyPressed(ImGuiKey_Z, false))
+                    undo(GetIO().KeyShift);
+                if (IsKeyPressed(ImGuiKey_Y, false))
+                    undo(true);
+                if (IsKeyPressed(ImGuiKey_D, false))
+                    copyActor(selected);
+            }
+        }
+    }
+    void toolbar() {
+        panel("##header", 0, 0, W, T);
+        auto p0 = GetCursorScreenPos();
+        auto dl = GetWindowDrawList();
+        dl->AddCircle({p0.x + 14, p0.y + 14}, 11, GetColorU32(mint), 32, 3);
+        dl->AddCircleFilled({p0.x + 14, p0.y + 14}, 4, GetColorU32(mint));
+        SetCursorPos({51, 14});
+        PushFont(brand);
+        TextUnformatted("GAZE");
+        PopFont();
+        SameLine(127);
+        SetCursorPosY(18);
+        TextColored(dim, "STUDIO   /   0.2");
+        SameLine(271);
+        const char *tabs[] = {"Scene", "Lua", "Plugins", "Export"};
+        for (int i = 0; i < 4; i++) {
+            if (i)
+                SameLine();
+            if (button(tabs[i], tab == i, 82))
+                tab = i;
+        }
+        SameLine(W - 353);
+        if (button("Project", tab == 4, 92))
+            tab = 4;
+        SameLine();
+        if (button("Undo"))
+            undo(false);
+        SameLine();
+        if (button("Redo"))
+            undo(true);
+        SameLine();
+        if (button(dirty ? "Save *" : "Save", false, 82))
+            save();
+        End();
+    }
+    void hierarchy() {
+        panel("Hierarchy", 0, T + 2, L, H - T - B - 4, true);
+        title("SCENE");
+        SameLine();
+        TextColored(dim, " /  %zu", p.actors.size());
+        SameLine(L - 85);
+        if (button("+ Group"))
+            addActor(-1);
+        SetNextItemWidth(-1);
+        InputTextWithHint("##find", "Filter objects...", &filter);
+        Separator();
+        float libH = std::min(190.f, (H - B - T) * .32f);
+        BeginChild("Actors", {0, -libH});
+        std::function<void(int, int)> row = [&](int parent, int depth) {
+            for (auto &a : p.actors)
+                if (a.parent == parent) {
+                    if (filter.empty() || a.name.find(filter) != std::string::npos) {
+                        PushID(a.id);
+                        Indent(float(depth) * 11 + 3);
+                        auto pos = GetCursorScreenPos();
+                        GetWindowDrawList()->AddCircleFilled({pos.x + 5, pos.y + 10}, 3.5f,
+                                                             GetColorU32(a.enabled ? mint : dim));
+                        SetCursorPosX(GetCursorPosX() + 16);
+                        if (Selectable((a.name + "##node").c_str(), selected == a.id, 0, {0, 20}))
+                            choose(a.id);
+                        if (BeginDragDropSource()) {
+                            SetDragDropPayload("actor", &a.id, sizeof(int));
+                            TextUnformatted(a.name.c_str());
+                            EndDragDropSource();
+                        }
+                        if (BeginDragDropTarget()) {
+                            if (auto payload = AcceptDragDropPayload("actor")) {
+                                int child = *(int *)payload->Data;
+                                mark();
+                                if (!reparent(p.actors, child, a.id))
+                                    rt.log("Hierarchy cycle blocked");
+                            }
+                            EndDragDropTarget();
+                        }
+                        Unindent(float(depth) * 11 + 3);
+                        PopID();
+                    }
+                    if (depth < 64)
+                        row(a.id, depth + 1);
+                }
+        };
+        row(0, 0);
+        EndChild();
+        Separator();
+        title("MESH LIBRARY");
+        TextColored(dim, "Click to place one instance");
+        BeginChild("Meshes");
+        for (auto &[id, name] : meshes)
+            if (Selectable(("+  " + name + "##" + std::to_string(id)).c_str()))
+                addActor(id);
+        EndChild();
+        End();
+    }
+    void viewport() {
+        panel("##viewport", L + 2, T + 2, W - L - R - 4, H - T - B - 4);
+        const char *gizmos[] = {"Move", "Rotate", "Scale"};
+        for (int i = 0; i < 3; i++) {
+            if (i)
+                SameLine();
+            if (button(gizmos[i], mode == i && inspect == 0)) {
+                mode = i;
+                inspect = 0;
+                freePose = true;
+                playing = false;
+            }
+        }
+        SameLine();
+        Checkbox("Local", &local);
+        SameLine();
+        Checkbox("Snap", &snap);
+        SameLine();
+        Checkbox("Guides", &grid);
+        if (GetWindowWidth() > 670) {
+            SameLine(GetWindowWidth() - 143);
+            if (button(follow ? "Shot camera" : "Fly camera", false, 124)) {
+                follow = !follow;
+                playing = false;
+            }
+        }
+        auto size = GetContentRegionAvail();
+        float w = std::max(100.f, size.x), h = std::max(90.f, size.y - 28);
+        float imgW = std::min(w, h * 16 / 9), imgH = imgW * 9 / 16;
+        auto at = GetCursorScreenPos();
+        at.x += (w - imgW) / 2;
+        at.y += (h - imgH) / 2;
+        frame = rt.evaluate(p, t);
+        if (follow)
+            camera = frame.camera;
+        if (freePose)
+            frame.actors = p.actors;
+        safeCamera(camera);
+        auto visible = placements(frame.actors);
+        int rw = std::max(96, int(imgW * scaleFactor)), rh = std::max(54, int(imgH * scaleFactor));
+        if (lastTime != t || lastW != rw || lastH != rh || lastCamera != camera || visible != previous) {
+            renderer.sync(visible);
+            stats = renderer.draw(camera, rw, rh, t);
+            lastTime = t;
+            lastCamera = camera;
+            lastW = rw;
+            lastH = rh;
+            previous = std::move(visible);
+        }
+        SetCursorScreenPos(at);
+        ImGui::Image((ImTextureID)renderer.preview(), {imgW, imgH}, {0, 1}, {1, 0});
+        bool hover = IsItemHovered();
+        auto dl = GetWindowDrawList();
+        if (grid)
+            for (int j = 1; j <= 2; j++) {
+                dl->AddLine({at.x + imgW * j / 3, at.y}, {at.x + imgW * j / 3, at.y + imgH},
+                            IM_COL32(255, 255, 255, 80));
+                dl->AddLine({at.x, at.y + imgH * j / 3}, {at.x + imgW, at.y + imgH * j / 3},
+                            IM_COL32(255, 255, 255, 80));
+            }
+        auto caption = p.captions(t);
+        if (!caption.empty()) {
+            ImVec2 wh = CalcTextSize(caption.c_str());
+            float x = at.x + (imgW - wh.x) / 2, y = at.y + imgH * .94f - wh.y * .5f;
+            dl->AddText({x + 1, y + 1}, IM_COL32_BLACK, caption.c_str());
+            dl->AddText({x, y}, IM_COL32_WHITE, caption.c_str());
+        }
+        if (hover) {
+            auto &io = GetIO();
+            V dir = glm::normalize(camera.target - camera.eye);
+            if (IsMouseDown(1)) {
+                follow = false;
+                playing = false;
+                float yaw = std::atan2(dir.x, -dir.z) + io.MouseDelta.x * .005f;
+                float pitch = std::clamp(std::asin(dir.y) - io.MouseDelta.y * .005f, -1.5f, 1.5f);
+                dir = V(std::sin(yaw) * std::cos(pitch), std::sin(pitch), -std::cos(yaw) * std::cos(pitch));
+                V up{0, 1, 0};
+                camera.eye += std::min(io.DeltaTime, .12f) * (io.KeyShift ? 15.f : 4.f) *
+                              (dir * float(IsKeyDown(ImGuiKey_W) - IsKeyDown(ImGuiKey_S)) +
+                               glm::normalize(glm::cross(dir, up)) *
+                                   float(IsKeyDown(ImGuiKey_D) - IsKeyDown(ImGuiKey_A)) +
+                               up * float(IsKeyDown(ImGuiKey_E) - IsKeyDown(ImGuiKey_Q)));
+                camera.target = camera.eye + dir * 10.f;
+            }
+            if (io.MouseWheel != 0) {
+                follow = false;
+                playing = false;
+                camera.eye += dir * io.MouseWheel;
+                camera.target += dir * io.MouseWheel;
+            }
+        }
+        if (hover && IsMouseClicked(0) && !(inspect == 0 && ImGuizmo::IsOver())) {
+            auto pointer = GetIO().MousePos;
+            auto vp = glm::perspective(glm::radians(camera.fov), imgW / imgH, .09f, 1400.f) *
+                      glm::lookAt(camera.eye, camera.target, V(0, 1, 0));
+            auto v = glm::inverse(vp) *
+                     glm::vec4((pointer.x - at.x) * 2 / imgW - 1, 1 - (pointer.y - at.y) * 2 / imgH, .5f, 1);
+            V ray = glm::normalize(V(v) / v.w - camera.eye);
+            float best = 1.e7f;
+            int pick = -1;
+            for (const auto &item : frame.actors) {
+                if (!item.enabled || item.source < 0)
+                    continue;
+                auto base = glm::translate(worldOf(frame.actors, item.id), -item.pivot);
+                for (const auto &b : map.batches)
+                    if (b.source == item.source) {
+                        for (size_t j = 0; j < (item.single ? 1 : b.transforms.size()); j++) {
+                            auto m = item.single ? base : base * b.transforms[j];
+                            V d = V(m * glm::vec4(b.center, 1)) - camera.eye;
+                            float radius = b.radius * std::max({glm::length(V(m[0])), glm::length(V(m[1])),
+                                                                glm::length(V(m[2]))});
+                            float front = glm::dot(d, ray);
+                            if (front <= 0 || front - radius >= best || glm::length(d - ray * front) > radius)
+                                continue;
+                            auto inv = glm::inverse(m);
+                            V origin = V(inv * glm::vec4(camera.eye, 1)), dir = V(inv * glm::vec4(ray, 0));
+                            for (size_t k = 0; k < b.indices.size(); k += 3) {
+                                auto vert = [&](int i) { return b.vertices[b.indices[k + i]].p; };
+                                auto p0 = vert(0);
+                                auto u = vert(1) - p0, bv = vert(2) - p0;
+                                auto h = glm::cross(dir, bv);
+                                float a = glm::dot(u, h);
+                                if (std::abs(a) < .000001f)
+                                    continue;
+                                auto q = origin - p0;
+                                float r = glm::dot(q, h) / a;
+                                if (r < 0 || r > 1)
+                                    continue;
+                                auto g = glm::cross(q, u);
+                                float z = glm::dot(dir, g) / a;
+                                if (z < 0 || z + r > 1)
+                                    continue;
+                                float dist = glm::dot(bv, g) / a;
+                                if (dist > .09f && dist < best) {
+                                    best = dist;
+                                    pick = item.id;
+                                }
+                            }
+                        }
+                    }
+            }
+            if (pick > 0)
+                choose(pick);
+        }
+        auto a = p.find(selected);
+        if (a && inspect == 0 && freePose && !playing) {
+            auto view = glm::lookAt(camera.eye, camera.target, V(0, 1, 0)),
+                 proj = glm::perspective(glm::radians(camera.fov), imgW / imgH, .09f, 1400.f);
+            auto world = worldOf(p.actors, a->id);
+            ImGuizmo::SetDrawlist();
+            ImGuizmo::SetRect(at.x, at.y, imgW, imgH);
+            ImGuizmo::OPERATION op[] = {ImGuizmo::TRANSLATE, ImGuizmo::ROTATE, ImGuizmo::SCALE};
+            V amount = V(mode == 1 ? 15.f : increment);
+            if (ImGuizmo::Manipulate(&view[0][0], &proj[0][0], op[mode],
+                                     local ? ImGuizmo::LOCAL : ImGuizmo::WORLD, &world[0][0], nullptr,
+                                     snap ? &amount.x : nullptr)) {
+                if (!drag)
+                    mark();
+                drag = true;
+                auto m = glm::inverse(worldOf(p.actors, a->parent)) * world;
+                auto &tr = a->transform;
+                ImGuizmo::DecomposeMatrixToComponents(&m[0][0], &tr.position.x, &tr.rotation.x, &tr.scale.x);
+                tr.scale = glm::max(tr.scale, V(.001));
+            }
+        }
+        if (!IsMouseDown(0))
+            drag = false;
+        SetCursorPos({14, GetWindowHeight() - 27});
+        TextColored(dim, "%d x %d   /   %zu draws   /   %zu triangles", rw, rh, stats.draws, stats.triangles);
+        if (GetWindowWidth() > 690) {
+            SameLine(GetWindowWidth() - 231);
+            TextColored(dim, "RMB + WASD to navigate");
+        }
+        End();
+    }
+    bool transformUI(Transform &tr) {
+        bool edit = DragFloat3("Position", &tr.position.x, .05f);
+        edit |= DragFloat3("Rotation", &tr.rotation.x, .5f);
+        edit |= DragFloat3("Scale", &tr.scale.x, .01f, .001f, 100.f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+        return edit;
+    }
+    bool cameraUI(Camera &c) {
+        bool changed = DragFloat3("Position", &c.eye.x, .05f);
+        changed |= DragFloat3("Target", &c.target.x, .05f);
+        changed |= SliderFloat("FOV", &c.fov, 8, 110, "%.1f deg");
+        Separator();
+        title("LENS & COLOR");
+        auto &g = c.grade;
+        changed |= SliderFloat("Exposure", &g.exposure, -3, 3, "%.2f EV");
+        changed |= SliderFloat("Warmth", &g.warmth, -1, 1, "%.2f");
+        changed |= SliderFloat("Saturation", &g.saturation, 0, 2, "%.2f");
+        changed |= SliderFloat("Bloom", &g.bloom, 0, 4, "%.2f");
+        changed |= SliderFloat("Focus", &g.focus, .1, 150, "%.1f m");
+        changed |= SliderFloat("Defocus", &g.blur, 0, 20, "%.1f px");
+        changed |= SliderFloat("Matte", &g.bars, 0, .25f, "%.3f");
+        changed |= SliderFloat("Fade", &g.fade, 0, 1, "%.2f");
+        return changed;
+    }
+    void inspector() {
+        panel("##inspector", W - R, T + 2, R, H - T - B - 4, true);
+        title("INSPECTOR");
+        SameLine();
+        TextColored(dim, " /  %s",
+                    inspect == 0   ? "Object"
+                    : inspect == 1 ? "Camera"
+                    : inspect == 2 ? "Cue"
+                                   : "Motion");
+        Separator();
+        PushItemWidth(-89);
+        Project before = p;
+        bool changed = false;
+        if (inspect == 0) {
+            if (auto *a = p.find(selected)) {
+                changed |= InputText("Name", &a->name);
+                changed |= Checkbox("Visible", &a->enabled);
+                SameLine();
+                TextColored(dim, "ID %d", a->id);
+                if (BeginCombo("Parent",
+                               a->parent && p.find(a->parent) ? p.find(a->parent)->name.c_str() : "Scene")) {
+                    if (Selectable("Scene")) {
+                        a->parent = 0;
+                        changed = true;
+                    }
+                    for (auto &par : p.actors)
+                        if (par.id != selected) {
+                            PushID(par.id);
+                            if (Selectable(par.name.c_str(), par.id == a->parent)) {
+                                if (!reparent(p.actors, selected, par.id))
+                                    rt.log("Cannot create cycle");
+                                else
+                                    changed = true;
+                            }
+                            PopID();
+                        }
+                    EndCombo();
+                }
+                Separator();
+                title("TRANSFORM");
+                changed |= transformUI(a->transform);
+                if (changed) {
+                    freePose = true;
+                    playing = false;
+                }
+                if (button("Key pose"))
+                    poseKey(*a);
+                SameLine();
+                if (button("Reset")) {
+                    a->transform = {a->pivot};
+                    changed = true;
+                }
+                Separator();
+                title("MATERIAL");
+                changed |= ColorEdit3("Tint", &a->tint.x, ImGuiColorEditFlags_Float);
+                changed |= SliderFloat("Roughness", &a->rough, -.75, .75, "%.2f");
+                DragFloat("Snap step", &increment, .01f, .01f, 10.f);
+                Separator();
+                if (button("Duplicate"))
+                    copyActor(selected);
+                SameLine();
+                if (button("Delete")) {
+                    mark();
+                    p.erase(selected);
+                    selected = -1;
+                    motion = -1;
+                }
+            } else
+                faint("Select a scene object");
+        } else if (inspect == 1) {
+            if (button("Capture key", true))
+                addShot();
+            SameLine();
+            if (button("Free camera")) {
+                playing = false;
+                follow = false;
+            }
+            if (!follow) {
+                cameraUI(camera);
+            } else if (shot >= 0 && shot < int(p.shots.size())) {
+                auto &s = p.shots[shot];
+                changed |= InputText("Shot", &s.label);
+                changed |=
+                    DragFloat("Time", &s.time, .01f, 0, p.duration, "%.3f s", ImGuiSliderFlags_AlwaysClamp);
+                changed |= Combo("Curve", &s.ease, curves);
+                changed |= cameraUI(s.camera);
+                if (changed)
+                    seek(s.time);
+                if (button("Go to key"))
+                    seek(s.time);
+                SameLine();
+                BeginDisabled(p.shots.size() < 2);
+                if (button("Remove key")) {
+                    mark();
+                    p.shots.erase(p.shots.begin() + shot);
+                    shot = 0;
+                }
+                EndDisabled();
+            }
+        } else if (inspect == 2 && cue >= 0 && cue < int(p.cues.size())) {
+            auto &c = p.cues[cue];
+            changed |= DragFloat("Start", &c.time, .01, 0, p.duration, "%.3f", ImGuiSliderFlags_AlwaysClamp);
+            changed |=
+                DragFloat("Length", &c.duration, .01, 0, p.duration, "%.3f", ImGuiSliderFlags_AlwaysClamp);
+            changed |= InputText("Event", &c.event);
+            faint("Subtitle");
+            changed |= InputTextMultiline("##subtitle", &c.text, {-1, 125});
+            if (changed) {
+                seek(c.time);
+                rt.reset();
+            }
+            if (button("Remove cue")) {
+                mark();
+                p.cues.erase(p.cues.begin() + cue);
+                cue = -1;
+                inspect = 1;
+            }
+        } else if (inspect == 3 && motion >= 0 && motion < int(p.motion.size())) {
+            auto &k = p.motion[motion];
+            if (auto *a = p.find(k.actor))
+                title(a->name.c_str());
+            changed |= DragFloat("Time", &k.time, .01f, 0, p.duration, "%.3f", ImGuiSliderFlags_AlwaysClamp);
+            changed |= Combo("Curve", &k.ease, curves);
+            changed |= transformUI(k.pose);
+            if (changed)
+                seek(k.time);
+            if (button("Remove pose")) {
+                mark();
+                p.motion.erase(p.motion.begin() + motion);
+                motion = -1;
+                inspect = 0;
+            }
+        }
+        if (changed) {
+            if (!editing)
+                history.push(before);
+            dirty = true;
+        }
+        editing = IsAnyItemActive() && (changed || editing);
+        PopItemWidth();
+        End();
+    }
+    bool editing = false;
+    void timeline() {
+        panel("##sequence", 0, H - B, W, B);
+        title("SEQUENCE");
+        SameLine();
+        TextColored(dim, " /  %s", p.title.c_str());
+        SameLine(285);
+        if (button("|<")) {
+            seek(0);
+            rt.reset();
+        }
+        SameLine();
+        if (button("<"))
+            seek(t - 1.f / p.fps);
+        SameLine();
+        if (button(playing ? "Pause" : "Play", true, 76))
+            play();
+        SameLine();
+        if (button(">"))
+            seek(t + 1.f / p.fps);
+        SameLine();
+        if (button("Stop")) {
+            seek(0);
+            rt.reset();
+        }
+        SameLine();
+        Checkbox("Loop", &loop);
+        SameLine();
+        SetNextItemWidth(78);
+        DragFloat("##speed", &speed, .01f, .1f, 4, "%.2fx", ImGuiSliderFlags_AlwaysClamp);
+        SameLine();
+        TextColored(mint, "%05.2f / %.2f s", t, p.duration);
+        SameLine(W - 248);
+        if (button("+ Camera")) {
+            tab = 0;
+            addShot();
+        }
+        SameLine();
+        if (button("+ Cue")) {
+            tab = 0;
+            addCue();
+        }
+        Separator();
+        auto dl = GetWindowDrawList();
+        auto origin = GetCursorScreenPos();
+        float left = 154, top = origin.y + 23, span = W - left - 26, row = (B - 91) / 3;
+        float unit = span / p.duration;
+        int ticks = std::max(2, std::min(int(span / 63), int(std::ceil(p.duration))));
+        for (int i = 0; i <= ticks; i++) {
+            float x = left + span * i / ticks;
+            dl->AddLine({x, origin.y + 17}, {x, top + row * 3}, IM_COL32(54, 63, 79, 255));
+            char buf[32];
+            std::snprintf(buf, sizeof buf, "%.1f", p.duration * i / ticks);
+            dl->AddText({x - 10, origin.y}, GetColorU32(dim), buf);
+        }
+        const char *labels[] = {"Camera", "Motion", "Dialog / events"};
+        ImU32 colors[] = {IM_COL32(91, 223, 191, 255), IM_COL32(158, 147, 250, 255),
+                          IM_COL32(243, 175, 102, 255)};
+        for (int k = 0; k < 3; k++) {
+            float y = top + k * row;
+            dl->AddRectFilled({left, y + 2}, {left + span, y + row - 2}, IM_COL32(32, 39, 52, 215), 4);
+            dl->AddCircleFilled({21, y + row * .5f}, 4, colors[k]);
+            dl->AddText({35, y + row * .5f - 8}, GetColorU32(white), labels[k]);
+        }
+        SetCursorScreenPos({left - 7, origin.y});
+        InvisibleButton("##seek", {span + 14, top + 3 * row - origin.y});
+        auto mouse = GetIO().MousePos;
+        if (IsItemActive()) {
+            float time = std::clamp((mouse.x - left) / unit, 0.f, p.duration);
+            if (IsItemActivated()) {
+                float near = 9 / unit;
+                int track = int(std::floor((mouse.y - top) / row));
+                grab = -1;
+                if (track == 0)
+                    for (int j = 0; j < int(p.shots.size()); j++)
+                        if (std::abs(p.shots[j].time - time) < near) {
+                            near = std::abs(p.shots[j].time - time);
+                            shot = j;
+                            inspect = 1;
+                            grab = 0;
+                            tab = 0;
+                        }
+                if (track == 1)
+                    for (int j = 0; j < int(p.motion.size()); j++)
+                        if (std::abs(p.motion[j].time - time) < near) {
+                            near = std::abs(p.motion[j].time - time);
+                            motion = j;
+                            selected = p.motion[j].actor;
+                            inspect = 3;
+                            grab = 1;
+                            tab = 0;
+                        }
+                if (track == 2)
+                    for (int j = 0; j < int(p.cues.size()); j++)
+                        if (time >= p.cues[j].time - near && time <= p.cues[j].time + p.cues[j].duration) {
+                            cue = j;
+                            inspect = 2;
+                            tab = 0;
+                            if (std::abs(time - p.cues[j].time) < near)
+                                grab = 2;
+                        }
+                if (grab != -1)
+                    mark();
+            }
+            if (grab >= 0) {
+                float &loc = grab == 0   ? p.shots[shot].time
+                             : grab == 1 ? p.motion[motion].time
+                                         : p.cues[cue].time;
+                if (IsMouseDragging(0))
+                    loc = std::clamp(std::round(time * p.fps) / p.fps, 0.f, p.duration);
+                time = loc;
+            }
+            seek(time);
+        }
+        auto diamond = [&](float time, int track, bool hot) {
+            float x = left + time * unit, y = top + row * (track + .5f), r = hot ? 8 : 6;
+            dl->AddQuadFilled({x, y - r}, {x + r, y}, {x, y + r}, {x - r, y},
+                              hot ? IM_COL32_WHITE : colors[track]);
+        };
+        for (int i = 0; i < int(p.shots.size()); i++) {
+            auto &k = p.shots[i];
+            float x = left + k.time * unit;
+            float next = p.duration;
+            for (auto &n : p.shots)
+                if (n.time > k.time)
+                    next = std::min(next, n.time);
+            if ((next - k.time) * unit > 40) {
+                dl->PushClipRect({x, top}, {left + next * unit - 8, top + row}, true);
+                dl->AddRectFilled({x + 3, top + 4}, {left + next * unit, top + row - 4},
+                                  IM_COL32(36, 84, 86, 255), 4);
+                dl->AddText({x + 14, top + row * .5f - 8}, GetColorU32(white), k.label.c_str());
+                dl->PopClipRect();
+            }
+            diamond(k.time, 0, i == shot && inspect == 1);
+        }
+        if (p.motion.empty())
+            dl->AddText({left + 12, top + row * 1.5f - 8}, GetColorU32(dim),
+                        "Select an object and use Key pose to animate it.");
+        for (int i = 0; i < int(p.motion.size()); i++)
+            diamond(p.motion[i].time, 1, i == motion && inspect == 3);
+        for (int i = 0; i < int(p.cues.size()); i++) {
+            auto &c = p.cues[i];
+            float x = left + c.time * unit, y = top + row * 2,
+                  end = std::min(left + span, x + c.duration * unit);
+            if (end > x + 10) {
+                dl->AddRectFilled({x, y + 4}, {end, y + row - 4}, IM_COL32(98, 66, 46, 255), 3);
+                dl->PushClipRect({x, y}, {end, y + row}, true);
+                dl->AddText({x + 11, y + row * .5f - 8}, GetColorU32(white), c.text.c_str());
+                dl->PopClipRect();
+            }
+            diamond(c.time, 2, i == cue && inspect == 2);
+        }
+        float x = left + t * unit;
+        dl->AddLine({x, origin.y + 16}, {x, top + row * 3}, IM_COL32(255, 131, 109, 255), 2);
+        dl->AddTriangleFilled({x - 6, origin.y + 15}, {x + 6, origin.y + 15}, {x, origin.y + 24},
+                              IM_COL32(255, 131, 109, 255));
+        End();
+    }
+    int grab = -1;
+    void console() {
+        Separator();
+        title("CONSOLE");
+        SameLine();
+        if (button("Clear"))
+            rt.messages.clear();
+        BeginChild("console", {0, 130});
+        for (auto &text : rt.messages)
+            TextWrapped("%s", text.c_str());
+        if (GetScrollY() >= GetScrollMaxY() - 12)
+            SetScrollHereY(1);
+        EndChild();
+    }
+    void workspace() {
+        panel("##work", 0, T + 2, W, H - B - T - 4, true);
+        if (tab == 1) {
+            title("LUA 5.4  /  DIRECTOR");
+            SetNextItemWidth(W * .38f);
+            InputText("##scriptfile", &scriptfile);
+            SameLine();
+            if (button("Read")) {
+                code = readText(scriptfile);
+                scriptDirty = true;
+            }
+            SameLine();
+            if (button("Write")) {
+                if (fs::path(scriptfile).extension() != ".lua")
+                    throw std::runtime_error("Choose a .lua filename");
+                writeText(scriptfile, code);
+                stamp = fs::last_write_time(scriptfile);
+            }
+            SameLine();
+            if (button("Compile & apply", true))
+                apply();
+            SameLine();
+            Checkbox("Watch file", &watch);
+            SameLine();
+            if (scriptDirty)
+                TextColored(mint, "Draft");
+            else
+                faint("Applied");
+            BeginChild("code", {W * .69f, std::max(190.f, H - T - B - 305)});
+            if (InputTextMultiline("##code", &code, {-1, -1}, ImGuiInputTextFlags_AllowTabInput))
+                scriptDirty = true;
+            EndChild();
+            SameLine();
+            BeginChild("api", {0, std::max(190.f, H - T - B - 305)});
+            title("SCRIPT API");
+            TextWrapped("on_start()\non_event(tag, time)\non_frame(t, dt, "
+                        "duration)\n\nposition(id)\nmove(id, x, y, z)\nrotate(id, x, y, z)\nscale(id, x, y, "
+                        "z)\nvisible(id, bool)\ntint(id, r, g, b)\n\ncamera(x, y, z, tx, ty, tz, "
+                        "fov)\noffset_camera(dx, dy, dz)\ngrade(name [, value])\nlog(message)");
+            EndChild();
+            if (playing)
+                frame = rt.evaluate(p, t);
+        } else if (tab == 2) {
+            title("NATIVE PLUGINS  /  ABI 1");
+            TextWrapped(
+                "Native plugins run with the permissions of this application. Load trusted libraries only.");
+            SetNextItemWidth(W * .62f);
+            InputText("##library", &plugin);
+            SameLine();
+            if (button("Load library", true))
+                rt.load(plugin);
+            for (size_t i = 0; i < rt.plugins.size(); i++) {
+                auto &item = *rt.plugins[i];
+                PushID(int(i));
+                Separator();
+                title(item.api->name);
+                TextWrapped("%s", item.api->description ? item.api->description : "");
+                bool enabled = item.enabled;
+                if (Checkbox("Enabled", &enabled)) {
+                    item.toggle(enabled);
+                    rt.reset();
+                }
+                SameLine();
+                SetNextItemWidth(240);
+                SliderFloat("Strength", &item.strength, 0, 2);
+                SameLine();
+                bool reload = button("Reload");
+                SameLine();
+                bool remove = button("Unload");
+                PopID();
+                if (remove || reload) {
+                    auto path = item.file;
+                    rt.plugins.erase(rt.plugins.begin() + i);
+                    rt.reset();
+                    if (reload)
+                        rt.load(path);
+                    break;
+                }
+            }
+        } else if (tab == 3) {
+            title("DELIVER  /  PNG SEQUENCE");
+            TextWrapped("Use an empty output directory. Frame 0 is the first camera sample. Captions are "
+                        "exported separately.");
+            SetNextItemWidth(W * .62f);
+            InputText("Output folder", &folder);
+            PushItemWidth(220);
+            InputInt("Width", &width, 16);
+            InputInt("Height", &height, 16);
+            SliderInt("Frames per second", &renderFps, 1, 60);
+            PopItemWidth();
+            if (button("720p")) {
+                width = 1280;
+                height = 720;
+            }
+            SameLine();
+            if (button("1080p")) {
+                width = 1920;
+                height = 1080;
+            }
+            SameLine();
+            if (button("4K")) {
+                width = 3840;
+                height = 2160;
+            }
+            Text("Duration %.2f s    |    %d frames", p.duration, int(std::ceil(p.duration * renderFps)));
+            if (button("Render sequence", true))
+                job.begin(p, rt, folder, width, height, renderFps, 0, p.duration);
+            TextWrapped("Encode MP4 with optional soundtrack using python tools/movie.py TAKE OUTPUT.mp4 "
+                        "--audio SCORE.wav");
+        } else {
+            title("PROJECT");
+            SetNextItemWidth(W * .62f);
+            InputText("File", &file);
+            if (button("Open"))
+                load();
+            SameLine();
+            if (button("Save to path", true))
+                save();
+            SameLine();
+            if (button("New from map")) {
+                mark();
+                p = Project::demo(map);
+                recover();
+                file = "studio/projects/Untitled.gaze";
+            }
+            Separator();
+            Project before = p;
+            PushItemWidth(360);
+            bool edited = InputText("Title", &p.title);
+            float minLen = .1f;
+            for (auto &s : p.shots)
+                minLen = std::max(minLen, s.time);
+            for (auto &m : p.motion)
+                minLen = std::max(minLen, m.time);
+            for (auto &q : p.cues)
+                minLen = std::max(minLen, q.time);
+            edited |= DragFloat("Duration (s)", &p.duration, .1f, minLen, 3600, "%.2f",
+                                ImGuiSliderFlags_AlwaysClamp);
+            edited |= SliderInt("Timeline FPS", &p.fps, 1, 120);
+            if (edited) {
+                if (!editing)
+                    history.push(before);
+                dirty = true;
+                renderFps = p.fps;
+                t = std::min(t, p.duration);
+            }
+            editing = IsAnyItemActive() && (edited || editing);
+            SliderFloat("Viewport render scale", &scaleFactor, .3f, 1.f);
+            PopItemWidth();
+            Text("Scene: %zu objects   /   %zu shots   /   %zu motion keys   /   %zu cues", p.actors.size(),
+                 p.shots.size(), p.motion.size(), p.cues.size());
+            TextWrapped("Space  Play / Pause     Left / Right  Step     Ctrl+S  Save     Ctrl+Z / Y  Undo / "
+                        "Redo     Ctrl+D  Duplicate");
+            TextWrapped("Only applied Lua code is saved in the project. Plugins must be loaded separately.");
+        }
+        console();
+        End();
+    }
+    void draw(float dt) {
+        auto size = GetIO().DisplaySize;
+        W = size.x;
+        H = size.y;
+        T = 52;
+        B = std::clamp(H * .245f, 188.f, 252.f);
+        L = std::clamp(W * .16f, 200.f, 270.f);
+        R = std::clamp(W * .21f, 290.f, 360.f);
+        if (job.running) {
+            panel("Exporting", 0, 0, W, H);
+            title("EXPORTING FRAMES");
+            ProgressBar(float(job.number) / job.total, {-1, 22});
+            Text("Frame %d of %d", job.number, job.total);
+            if (button("Cancel"))
+                job.running = false;
+            End();
+            lastTime = -1;
+            if (job.running)
+                job.step(p, rt, renderer);
+            return;
+        }
+        tick(dt);
+        toolbar();
+        if (tab == 0) {
+            hierarchy();
+            viewport();
+            inspector();
+        } else
+            workspace();
+        timeline();
+    }
+};
+} // namespace
+int edit(GLFWwindow *win, Renderer &renderer, const Map &map, Project &p, Runtime &rt, const fs::path &uiFile,
+         const fs::path &project, int w, int h, const fs::path &exe, int page, float at) {
+    IMGUI_CHECKVERSION();
+    CreateContext();
+    theme();
+    if (win && !ImGui_ImplGlfw_InitForOpenGL(win, true))
+        throw std::runtime_error("GLFW input initialization failed");
+    if (!ImGui_ImplOpenGL3_Init("#version 450 core"))
+        throw std::runtime_error("ImGui GL initialization failed");
+    Editor editor(renderer, map, p, rt, project, exe, at);
+    if (page == 5)
+        editor.choose(editor.selected);
+    else
+        editor.tab = page;
+    bool shot = !uiFile.empty();
+    GLuint fbo = 0, tex = 0;
+    if (shot) {
+        glCreateFramebuffers(1, &fbo);
+        glCreateTextures(GL_TEXTURE_2D, 1, &tex);
+        glTextureStorage2D(tex, 1, GL_RGBA8, w, h);
+        glNamedFramebufferTexture(fbo, GL_COLOR_ATTACHMENT0, tex, 0);
+        if (glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+            throw std::runtime_error("UI framebuffer failed");
+    }
+    bool closePrompt = false;
+    do {
+        if (win) {
+            glfwPollEvents();
+            glfwGetFramebufferSize(win, &w, &h);
+            if (!w || !h) {
+                glfwWaitEvents();
+                continue;
+            }
+        }
+        ImGui_ImplOpenGL3_NewFrame();
+        if (win)
+            ImGui_ImplGlfw_NewFrame();
+        else {
+            GetIO().DisplaySize = {float(w), float(h)};
+            GetIO().DeltaTime = 1.f / 60;
+        }
+        NewFrame();
+        ImGuizmo::BeginFrame();
+        ImGuiErrorRecoveryState snapshot;
+        ErrorRecoveryStoreState(&snapshot);
+        try {
+            editor.draw(GetIO().DeltaTime);
+        } catch (const std::exception &e) {
+            if (shot)
+                throw;
+            editor.job.running = false;
+            editor.playing = false;
+            editor.watch = false;
+            rt.log(e.what());
+            editor.tab = 4;
+            auto &io = GetIO();
+            const bool was = io.ConfigErrorRecoveryEnableAssert;
+            io.ConfigErrorRecoveryEnableAssert = false;
+            ErrorRecoveryTryToRecoverState(&snapshot);
+            io.ConfigErrorRecoveryEnableAssert = was;
+        }
+        if (win && glfwWindowShouldClose(win) && (editor.dirty || editor.scriptDirty)) {
+            glfwSetWindowShouldClose(win, GLFW_FALSE);
+            closePrompt = true;
+        }
+        if (closePrompt) {
+            OpenPopup("Unsaved work");
+            closePrompt = false;
+        }
+        if (BeginPopupModal("Unsaved work", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+            TextUnformatted("There are unsaved changes or an unapplied Lua draft.");
+            if (button("Keep editing", true))
+                CloseCurrentPopup();
+            SameLine();
+            if (button("Discard and quit"))
+                glfwSetWindowShouldClose(win, GLFW_TRUE);
+            EndPopup();
+        }
+        Render();
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glViewport(0, 0, w, h);
+        glClearColor(.035, .045, .06, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+        ImGui_ImplOpenGL3_RenderDrawData(GetDrawData());
+        if (shot) {
+            std::vector<unsigned char> data(size_t(w) * h * 4);
+            glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, data.data());
+            stbi_flip_vertically_on_write(1);
+            if (glGetError() != GL_NO_ERROR ||
+                !stbi_write_png(uiFile.string().c_str(), w, h, 4, data.data(), 4 * w))
+                throw std::runtime_error("Cannot save UI screenshot");
+            break;
+        }
+        glfwSwapBuffers(win);
+    } while (win && !glfwWindowShouldClose(win));
+    glDeleteTextures(1, &tex);
+    glDeleteFramebuffers(1, &fbo);
+    ImGui_ImplOpenGL3_Shutdown();
+    if (win)
+        ImGui_ImplGlfw_Shutdown();
+    DestroyContext();
+    return 0;
+}
+} // namespace gaze

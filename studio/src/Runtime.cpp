@@ -1,0 +1,356 @@
+#include "Runtime.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+#include <lua.hpp>
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#else
+#include <dlfcn.h>
+#endif
+namespace gaze {
+static void release(void *p) {
+    if (!p)
+        return;
+#ifdef _WIN32
+    FreeLibrary((HMODULE)p);
+#else
+    dlclose(p);
+#endif
+}
+Plugin::Plugin(fs::path path) : file(fs::canonical(path)) {
+#ifdef _WIN32
+    handle = LoadLibraryW(file.c_str());
+    auto entry = handle ? (GazeEntry)GetProcAddress((HMODULE)handle, "gaze_plugin") : nullptr;
+#else
+    handle = dlopen(file.c_str(), RTLD_LOCAL | RTLD_NOW);
+    auto entry = handle ? (GazeEntry)dlsym(handle, "gaze_plugin") : nullptr;
+#endif
+    if (entry)
+        api = entry(GAZE_ABI);
+    if (!api || api->abi != GAZE_ABI || api->size < sizeof(GazePlugin) || !api->frame || !api->name) {
+        release(handle);
+        throw std::runtime_error("Cannot load plugin or unsupported ABI: " + file.string());
+    }
+    if (api->start)
+        api->start();
+}
+void Plugin::toggle(bool b) {
+    if (enabled == b)
+        return;
+    enabled = b;
+    auto fn = b ? api->start : api->stop;
+    if (fn)
+        fn();
+}
+Plugin::~Plugin() {
+    toggle(false);
+    release(handle);
+}
+void Runtime::load(const fs::path &path) {
+    for (auto &plugin : plugins)
+        if (fs::equivalent(path, plugin->file))
+            throw std::runtime_error("Already loaded");
+    plugins.emplace_back(std::make_unique<Plugin>(path));
+    log(std::string("Loaded ") + plugins.back()->api->name);
+    reset();
+}
+void Runtime::log(std::string text) {
+    if (messages.size() >= 256)
+        messages.pop_front();
+    messages.push_back(text.substr(0, 1024));
+}
+struct Context {
+    Frame *frame = nullptr;
+    Runtime *runtime = nullptr;
+};
+static Actor *actor(Context *c, int id) {
+    if (c->frame)
+        for (auto &a : c->frame->actors)
+            if (a.id == id)
+                return &a;
+    return nullptr;
+}
+static bool sane(float x) {
+    return std::isfinite(x) && std::abs(x) < 100000.f;
+}
+static int moveActor(void *u, int id, float x, float y, float z) {
+    if (auto *a = actor((Context *)u, id); a && sane(x) && sane(y) && sane(z)) {
+        a->transform.position = {x, y, z};
+        return 1;
+    }
+    return 0;
+}
+static Context *context(lua_State *L) {
+    return (Context *)lua_touserdata(L, lua_upvalueindex(1));
+}
+static float number(lua_State *L, int i) {
+    float v = float(luaL_checknumber(L, i));
+    if (!sane(v))
+        luaL_error(L, "Invalid number");
+    return v;
+}
+static V vec(lua_State *L, int start) {
+    return {number(L, start), number(L, start + 1), number(L, start + 2)};
+}
+static int api(lua_State *L) {
+    auto *c = context(L);
+    int op = int(lua_tointeger(L, lua_upvalueindex(2)));
+    if (op == 0) {
+        auto str = luaL_checkstring(L, 1);
+        c->runtime->log(std::string(str, std::min<size_t>(strlen(str), 1024)));
+        return 0;
+    }
+    if (!c->frame)
+        return luaL_error(L, "Scene access requires a callback");
+    auto &cam = c->frame->camera;
+    if (op == 1) {
+        cam.eye += vec(L, 1);
+        return 0;
+    }
+    if (op == 2) {
+        cam.eye = vec(L, 1);
+        cam.target = vec(L, 4);
+        cam.fov = number(L, 7);
+        return 0;
+    }
+    if (op == 3) {
+        const char *name = luaL_checkstring(L, 1);
+        auto &g = cam.grade;
+        float *fields[] = {&g.exposure, &g.saturation, &g.warmth, &g.bloom,
+                           &g.focus,    &g.blur,       &g.bars,   &g.fade};
+        const char *names[] = {"exposure", "saturation", "warmth", "bloom", "focus", "blur", "bars", "fade"};
+        for (int i = 0; i < 8; i++)
+            if (!strcmp(name, names[i])) {
+                if (lua_gettop(L) > 1)
+                    *fields[i] = number(L, 2);
+                lua_pushnumber(L, *fields[i]);
+                return 1;
+            }
+        return luaL_error(L, "Unknown grade field");
+    }
+    auto *a = actor(c, int(luaL_checkinteger(L, 1)));
+    if (!a) {
+        lua_pushnil(L);
+        return 1;
+    }
+    switch (op) {
+    case 4: {
+        auto v = a->transform.position;
+        lua_pushnumber(L, v.x);
+        lua_pushnumber(L, v.y);
+        lua_pushnumber(L, v.z);
+        return 3;
+    }
+    case 5:
+        a->transform.position = vec(L, 2);
+        break;
+    case 6:
+        a->transform.rotation = vec(L, 2);
+        break;
+    case 7:
+        a->transform.scale = glm::clamp(vec(L, 2), V(.001), V(100));
+        break;
+    case 8:
+        a->enabled = lua_toboolean(L, 2);
+        break;
+    case 9:
+        a->tint = glm::clamp(vec(L, 2), V(0), V(5));
+        break;
+    }
+    lua_pushboolean(L, true);
+    return 1;
+}
+struct ScriptState {
+    size_t used = 0;
+    Context host;
+    lua_State *L = nullptr;
+    bool failed = false;
+    static void *allocate(void *u, void *p, size_t old, size_t size) {
+        auto &self = *(ScriptState *)u;
+        if (!p)
+            old = 0;
+        if (size == 0) {
+            std::free(p);
+            self.used -= old;
+            return nullptr;
+        }
+        if (size > 8 * 1024 * 1024 || self.used - old + size > 8 * 1024 * 1024)
+            return nullptr;
+        auto raw = std::realloc(p, size);
+        if (raw)
+            self.used = self.used - old + size;
+        return raw;
+    }
+    explicit ScriptState(Runtime *r) : host{nullptr, r} {
+        L = lua_newstate(allocate, this);
+        if (!L)
+            throw std::bad_alloc();
+        luaL_requiref(L, "math", luaopen_math, 1);
+        lua_pop(L, 1);
+        luaL_requiref(L, "_G", luaopen_base, 1);
+        lua_pop(L, 1);
+        for (auto name : {"dofile", "loadfile", "load", "collectgarbage", "pcall", "xpcall", "setmetatable",
+                          "print", "warn"}) {
+            lua_pushnil(L);
+            lua_setglobal(L, name);
+        }
+        const char *names[] = {"log",  "offset_camera", "camera", "grade",   "position",
+                               "move", "rotate",        "scale",  "visible", "tint"};
+        for (int i = 0; i < 10; i++) {
+            lua_pushlightuserdata(L, &host);
+            lua_pushinteger(L, i);
+            lua_pushcclosure(L, api, 2);
+            lua_setglobal(L, names[i]);
+        }
+    }
+    ~ScriptState() { lua_close(L); }
+    bool check(int status) {
+        if (status == LUA_OK)
+            return true;
+        const char *msg = lua_type(L, -1) == LUA_TSTRING ? lua_tostring(L, -1) : nullptr;
+        host.runtime->log(msg ? msg : "Lua error");
+        lua_settop(L, 0);
+        failed = true;
+        return false;
+    }
+    bool execute(int args) {
+        lua_sethook(
+            L, [](lua_State *s, lua_Debug *) { luaL_error(s, "Lua instruction limit"); }, LUA_MASKCOUNT,
+            150000);
+        bool ok = check(lua_pcall(L, args, 0, 0));
+        lua_sethook(L, nullptr, 0, 0);
+        if (used > 7 * 1024 * 1024) {
+            failed = true;
+            host.runtime->log("Lua memory budget exceeded");
+            return false;
+        }
+        return ok;
+    }
+    bool init(const std::string &code) {
+        if (!check(luaL_loadbufferx(L, code.data(), code.size(), "director", "t")) || !execute(0))
+            return false;
+        for (auto name : {"on_start", "on_event", "on_frame"}) {
+            lua_getglobal(L, name);
+            bool ok = lua_isnil(L, -1) || lua_isfunction(L, -1);
+            lua_pop(L, 1);
+            if (!ok) {
+                host.runtime->log(std::string(name) + " must be a function");
+                return false;
+            }
+        }
+        return true;
+    }
+    bool begin(const char *name) {
+        if (failed)
+            return false;
+        lua_getglobal(L, name);
+        if (lua_isfunction(L, -1))
+            return true;
+        lua_pop(L, 1);
+        return false;
+    }
+};
+Runtime::Runtime() = default;
+Runtime::~Runtime() = default;
+bool Runtime::healthy() const {
+    return !script || !script->failed;
+}
+void Runtime::reset() {
+    previous = -1;
+    active = false;
+}
+bool Runtime::compile(const std::string &code) {
+    if (code.size() > 131072) {
+        log("Script too large");
+        return false;
+    }
+    auto next = std::make_unique<ScriptState>(this);
+    if (!next->init(code))
+        return false;
+    script = std::move(next);
+    reset();
+    log("Lua compiled");
+    return true;
+}
+Frame Runtime::evaluate(const Project &p, float time) {
+    Frame f{p.camera(time), p.sample(time)};
+    if (time < previous)
+        reset();
+    float delta = active ? time - previous : 0;
+    Context c{&f, this};
+    if (script)
+        script->host.frame = &f;
+    if (!active) {
+        if (script && script->begin("on_start"))
+            script->execute(0);
+        for (auto &module : plugins)
+            if (module->enabled && module->api->start) {
+                module->toggle(false);
+                module->toggle(true);
+            }
+        active = true;
+    }
+    std::vector<const Cue *> crossed;
+    for (auto &q : p.cues)
+        if (q.time > previous && q.time <= time && !q.event.empty())
+            crossed.push_back(&q);
+    std::stable_sort(crossed.begin(), crossed.end(), [](auto a, auto b) { return a->time < b->time; });
+    for (auto q : crossed) {
+        if (script && script->begin("on_event")) {
+            lua_pushstring(script->L, q->event.c_str());
+            lua_pushnumber(script->L, q->time);
+            script->execute(2);
+        }
+        for (auto &plugin : plugins)
+            if (plugin->enabled && plugin->api->event)
+                plugin->api->event(q->event.c_str(), q->time);
+    }
+    if (script && script->begin("on_frame")) {
+        auto L = script->L;
+        lua_pushnumber(L, time);
+        lua_pushnumber(L, delta);
+        lua_pushnumber(L, p.duration);
+        script->execute(3);
+    }
+    if (script)
+        script->host.frame = nullptr;
+    for (auto &module : plugins)
+        if (module->enabled) {
+            auto &a = f.camera;
+            auto &g = a.grade;
+            GazeFrame x{sizeof(GazeFrame),
+                        time,
+                        delta,
+                        p.duration,
+                        {a.eye.x, a.eye.y, a.eye.z},
+                        {a.target.x, a.target.y, a.target.z},
+                        a.fov,
+                        g.exposure,
+                        g.saturation,
+                        g.warmth,
+                        g.bloom,
+                        g.focus,
+                        g.blur,
+                        g.bars,
+                        g.fade,
+                        module->strength,
+                        &c,
+                        [](void *u, const char *msg) {
+                            if (msg)
+                                ((Context *)u)->runtime->log(msg);
+                        },
+                        moveActor};
+            module->api->frame(&x);
+            a = {{x.eye[0], x.eye[1], x.eye[2]},
+                 {x.target[0], x.target[1], x.target[2]},
+                 x.fov,
+                 {x.exposure, x.saturation, x.warmth, x.bloom, x.focus, x.blur, x.bars, x.fade}};
+        }
+    previous = time;
+    safeCamera(f.camera);
+    return f;
+}
+} // namespace gaze

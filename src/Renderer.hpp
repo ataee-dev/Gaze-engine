@@ -1,9 +1,22 @@
 #pragma once
 #include "Map.hpp"
 #include <memory>
+struct Grade {
+    bool operator==(const Grade &) const = default;
+    float exposure = 0, saturation = 1, warmth = 0, bloom = 1, focus = 20, blur = 0, bars = 0, fade = 0;
+};
+struct Placement {
+    int source;
+    bool single;
+    glm::mat4 world;
+    glm::vec4 color;
+    bool operator==(const Placement &) const = default;
+};
 struct Camera {
+    bool operator==(const Camera &) const = default;
     glm::vec3 eye, target;
     float fov;
+    Grade grade{};
 };
 struct Settings {
     bool balanced = false, cull = true;
@@ -16,6 +29,8 @@ class Renderer {
     virtual ~Renderer() = default;
     virtual Stats draw(const Camera &, int width, int height, float seconds) = 0;
     virtual void save(const std::filesystem::path &) = 0;
+    virtual void sync(const std::vector<Placement> &) = 0;
+    virtual uintptr_t preview() const = 0;
     virtual void present() = 0;
 };
 std::unique_ptr<Renderer> createOpenGL(const Map &, Settings);

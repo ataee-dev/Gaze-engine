@@ -1,0 +1,38 @@
+#pragma once
+#include "Gaze.h"
+#include "Project.hpp"
+namespace gaze {
+struct Frame {
+    Camera camera;
+    std::vector<Actor> actors;
+};
+struct ScriptState;
+struct Plugin {
+    void *handle = nullptr;
+    const GazePlugin *api = nullptr;
+    fs::path file;
+    bool enabled = true;
+    float strength = 1;
+    explicit Plugin(fs::path);
+    ~Plugin();
+    Plugin(const Plugin &) = delete;
+    void toggle(bool);
+};
+class Runtime {
+    std::unique_ptr<ScriptState> script;
+    float previous = -1;
+    bool active = false;
+
+  public:
+    std::vector<std::unique_ptr<Plugin>> plugins;
+    std::deque<std::string> messages;
+    Runtime();
+    ~Runtime();
+    void log(std::string text);
+    bool compile(const std::string &code);
+    void load(const fs::path &);
+    void reset();
+    bool healthy() const;
+    Frame evaluate(const Project &, float time);
+};
+} // namespace gaze

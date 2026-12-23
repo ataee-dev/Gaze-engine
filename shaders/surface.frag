@@ -14,6 +14,7 @@ layout(location=14) uniform float roughness;
 layout(location=15) uniform bool painted;
 layout(location=16) uniform bool bump;
 in vec3 P,N;
+flat in vec4 paint;
 in vec2 uv;
 out vec4 color;
 const vec3 sun=normalize(vec3(-.72,.39,-.56));
@@ -66,10 +67,10 @@ void main(){
     if(pass==1&&P.y<0.)discard;
     vec3 V=normalize(eye-P);
     float dist=length(eye-P);
-    if(kind==1){color=vec4(lake(V,dist),1);return;}
+    if(kind==1){color=vec4(lake(V,dist)*paint.rgb,1);return;}
     vec4 texel=painted?texture(diffuse,uv):vec4(1.);
     if(kind==2&&texel.a<.23)discard;
-    vec3 albedo=tint*pow(texel.rgb,vec3(2.2));
+    vec3 albedo=paint.rgb*tint*pow(texel.rgb,vec3(2.2));
     vec3 normal=normalize(N);
     vec3 n=bump?mappedNormal(normal):normal;
     float ao=1.;
@@ -91,10 +92,11 @@ void main(){
     float nv=max(dot(n,V),.01);
     vec3 H=normalize(V+sun);
     float nh=max(dot(n,H),0.);
-    float a2=pow(roughness,4.);
+    float rough=clamp(roughness+paint.a,.06,1.);
+    float a2=pow(rough,4.);
     float denom=nh*nh*(a2-1.)+1.;
     float D=a2/(3.14159*denom*denom);
-    float k=(roughness+1.)*(roughness+1.)*.125;
+    float k=(rough+1.)*(rough+1.)*.125;
     float F=.04+.96*pow(1.-max(dot(V,H),0.),5.);
     float spec=D*F/(4.*mix(nv,1.,k)*mix(nl,1.,k));
     vec3 direct=vec3(1.,.62,.31)*vis*nl*1.65;

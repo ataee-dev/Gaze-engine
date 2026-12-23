@@ -20,3 +20,12 @@ The terrain, layout, lodge geometry, camera presets and shaders were created for
 - cgltf 1.15, MIT license in third_party/cgltf.h.
 - stb_image and stb_image_write, public domain or MIT, notices in their respective headers.
 - GLAD 2.0.8 generated OpenGL 4.5 Core and EGL 1.5 loaders. See SPDX and Khronos notices in third_party/glad. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+## Gaze Studio 0.2
+
+- [Dear ImGui 1.91.9b](https://github.com/ocornut/imgui), MIT, third_party/imgui/LICENSE.txt.
+- [ImGuizmo](https://github.com/CedricGuillemet/ImGuizmo), MIT, third_party/ImGuizmo/LICENSE.
+- [Lua 5.4.8](https://www.lua.org/), MIT, third_party/lua/readme.html and lua.h.
+- [JSON for Modern C++ 3.12.0](https://github.com/nlohmann/json), MIT, third_party/nlohmann/LICENSE.MIT.
+- DejaVu Sans regular and bold, studio/fonts/LICENSE.
+- The demo uses an original synthesized stereo cue. The generator is in tools/score.py. FFmpeg and NumPy are optional external tools and are not bundled.

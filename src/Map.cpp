@@ -44,6 +44,8 @@ Map::Map(const std::filesystem::path &path) {
                 throw std::runtime_error("Expected indexed triangles, normal, UV0 and material");
             auto &b = batches.emplace_back();
             b.transforms = transforms;
+            b.source = int(mi);
+            b.meshName = mesh.name ? mesh.name : "Mesh";
             b.name = pr.material->name ? pr.material->name : "Surface";
             auto &m = pr.material->pbr_metallic_roughness;
             b.color = imageId(m.base_color_texture);

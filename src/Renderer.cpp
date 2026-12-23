@@ -93,12 +93,25 @@ struct Target {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     }
 };
+struct Instance {
+    mat4 model;
+    vec4 color;
+};
 struct Mesh {
+    int source;
+    vec3 center;
+    float radius;
+    std::vector<mat4> original;
+    void append(mat4 m, vec4 color) {
+        float s = std::max({length(vec3(m[0])), length(vec3(m[1])), length(vec3(m[2]))});
+        bounds.emplace_back(vec3(m * vec4(center, 1)), radius * s);
+        transforms.push_back({m, color});
+    }
     GLuint vao = 0, vbo = 0, ibo = 0, instances = 0, col = 0, nrm = 0;
     int count = 0, kind = 0;
     vec3 tint;
     float rough;
-    std::vector<mat4> transforms;
+    std::vector<Instance> transforms;
     std::vector<vec4> bounds;
     void init(const Batch &b, const std::vector<GLuint> &ids) {
         tint = b.tint;
@@ -112,11 +125,12 @@ struct Mesh {
         col = b.color >= 0 ? ids.at(b.color) : 0;
         nrm = b.normal >= 0 ? ids.at(b.normal) : 0;
         count = int(b.indices.size());
-        transforms = b.transforms;
-        for (auto &m : transforms) {
-            float s = std::max({length(vec3(m[0])), length(vec3(m[1])), length(vec3(m[2]))});
-            bounds.emplace_back(vec3(m * vec4(b.center, 1)), b.radius * s);
-        }
+        original = b.transforms;
+        source = b.source;
+        center = b.center;
+        radius = b.radius;
+        for (const auto &m : original)
+            append(m, {1, 1, 1, 0});
         glCreateVertexArrays(1, &vao);
         glCreateBuffers(1, &vbo);
         glCreateBuffers(1, &ibo);
@@ -125,9 +139,9 @@ struct Mesh {
         glNamedBufferStorage(ibo, b.indices.size() * 4, b.indices.data(), 0);
         glVertexArrayElementBuffer(vao, ibo);
         glVertexArrayVertexBuffer(vao, 0, vbo, 0, sizeof(Vertex));
-        glVertexArrayVertexBuffer(vao, 1, instances, 0, sizeof(mat4));
+        glVertexArrayVertexBuffer(vao, 1, instances, 0, sizeof(Instance));
         glVertexArrayBindingDivisor(vao, 1, 1);
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < 8; i++) {
             GLuint offset = i == 0   ? offsetof(Vertex, p)
                             : i == 1 ? offsetof(Vertex, n)
                             : i == 2 ? offsetof(Vertex, uv)
@@ -164,7 +178,9 @@ class GLRenderer final : public Renderer {
     Settings opt;
     std::vector<GLuint> ids;
     std::vector<Mesh> meshes;
-    std::vector<mat4> visible;
+    std::vector<Instance> visible;
+    std::vector<Placement> previous;
+    bool synced = false;
     Target shadow, mirror, scene, final;
     GLuint surface, sky, post, depth, empty, env;
     mat4 lightVP;
@@ -210,7 +226,7 @@ class GLRenderer final : public Renderer {
             stats.draws++;
             stats.instances += visible.size();
             stats.triangles += m.count / 3 * visible.size();
-            glNamedBufferData(m.instances, visible.size() * sizeof(mat4), visible.data(), GL_STREAM_DRAW);
+            glNamedBufferData(m.instances, visible.size() * sizeof(Instance), visible.data(), GL_STREAM_DRAW);
             glBindTextureUnit(0, m.col);
             glBindTextureUnit(1, m.nrm);
             glUniform1i(12, m.kind);
@@ -288,10 +304,35 @@ class GLRenderer final : public Renderer {
         glDisable(GL_DEPTH_TEST);
         glUseProgram(post);
         glBindTextureUnit(0, scene.color);
+        glBindTextureUnit(1, scene.depth);
+        const auto &g = c.grade;
+        glUniform4f(0, g.exposure, g.saturation, g.warmth, g.bloom);
+        glUniform4f(1, g.focus, g.blur, g.bars, g.fade);
         glBindVertexArray(empty);
         glDrawArrays(GL_TRIANGLES, 0, 3);
         require(glGetError() == GL_NO_ERROR, "OpenGL draw error");
         return stats;
+    }
+    uintptr_t preview() const override { return final.color; }
+    void sync(const std::vector<Placement> &placements) override {
+        if (synced && previous == placements)
+            return;
+        previous = placements;
+        synced = true;
+        for (auto &m : meshes) {
+            m.transforms.clear();
+            m.bounds.clear();
+            for (auto &p : placements)
+                if (p.source == m.source) {
+                    if (p.single)
+                        m.append(p.world, p.color);
+                    else
+                        for (auto &local : m.original)
+                            m.append(p.world * local, p.color);
+                }
+        }
+        baked = false;
+        lastVP = mat4(0);
     }
     void present() override {
         glBlitNamedFramebuffer(final.fbo, 0, 0, 0, final.w, final.h, 0, 0, final.w, final.h,

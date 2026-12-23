@@ -6,3 +6,7 @@
 imgui.ini
 __pycache__/
 /Solis-*.png
+/renders/
+/studio/projects/Untitled.gaze
+*.gaze.tmp
+*.lua.tmp

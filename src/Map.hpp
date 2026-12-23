@@ -12,6 +12,8 @@ struct Vertex {
     glm::vec2 uv;
 };
 struct Batch {
+    int source = 0;
+    std::string meshName;
     std::string name;
     int color = -1, normal = -1;
     float roughness = 1;
