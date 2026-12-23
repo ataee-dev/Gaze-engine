@@ -1,0 +1,896 @@
+{
+  "actors": [
+    {
+      "enabled": true,
+      "id": 1,
+      "name": "Pass road",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 2,
+      "name": "Corrugated guardrail",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 3,
+      "name": "Amber roadside reflector",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 4,
+      "name": "Pass luminaire",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 5,
+      "name": "Embankment",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 4,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 6,
+      "name": "Lake",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 5,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 7,
+      "name": "Summits",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 6,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 8,
+      "name": "Fir canopy 0",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 7,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 9,
+      "name": "Fir canopy 1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 8,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 10,
+      "name": "Fir canopy 2",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 9,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 11,
+      "name": "Bark and buttress",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 10,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 12,
+      "name": "Granite 9 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 11,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 13,
+      "name": "Granite 10 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 12,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 14,
+      "name": "Granite 11 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 13,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 15,
+      "name": "Sector flag",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 14,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 16,
+      "name": "GT body",
+      "parent": 0,
+      "pivot": [
+        254.31021118164062,
+        7.110681533813477,
+        0.8490890860557556
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 15,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          254.31021118164062,
+          7.110681533813477,
+          0.8490890860557556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 17,
+      "name": "GT wheel -1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 16,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 18,
+      "name": "GT wheel 1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 17,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cues": [
+    {
+      "duration": 2.3,
+      "time": 0.65,
+      "text": "VESPER   /   PASS",
+      "event": "lake"
+    },
+    {
+      "duration": 2.3,
+      "time": 4.5,
+      "text": "First snow",
+      "event": "snow"
+    },
+    {
+      "duration": 2.3,
+      "time": 8.7,
+      "text": "Rain at dusk",
+      "event": "rain"
+    }
+  ],
+  "duration": 12.0,
+  "format": 2,
+  "fps": 24,
+  "motion": [],
+  "script": "-- A soft fade and subtle breathing movement, evaluated in seconds.\nfunction on_start()\n    log(\"Director ready\")\nend\n\nfunction on_event(tag, time)\n    log(tag)\nend\n\nfunction on_frame(t, dt, duration)\n    grade(\"fade\", math.max(0, 1 - t / 0.55, 1 - (duration - t) / 0.8))\n    grade(\"saturation\", 1.04 + 0.025 * math.sin(t))\n    offset_camera(0, 0.022 * math.sin(1.7 * t), 0)\nend\n",
+  "shots": [
+    {
+      "label": "Lake",
+      "time": 0,
+      "ease": 1,
+      "camera": {
+        "eye": [
+          206.31041,
+          1.81068,
+          -2.31621
+        ],
+        "target": [
+          257.62373,
+          10.11068,
+          -6.43244
+        ],
+        "fov": 37,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 15,
+          "rain": 0,
+          "snow": 0,
+          "fog": 0.03,
+          "wet": 0,
+          "cover": 0
+        }
+      }
+    },
+    {
+      "label": "Pass",
+      "time": 3.99,
+      "ease": 2,
+      "camera": {
+        "eye": [
+          229.72993,
+          12.11068,
+          1.74901
+        ],
+        "target": [
+          255.13859,
+          8.11068,
+          -0.97129
+        ],
+        "fov": 29,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 16,
+          "rain": 0,
+          "snow": 0,
+          "fog": 0,
+          "wet": 0,
+          "cover": 0
+        }
+      }
+    },
+    {
+      "label": "First snow",
+      "time": 4,
+      "ease": 1,
+      "camera": {
+        "eye": [
+          254.06478,
+          8.67068,
+          -5.85462
+        ],
+        "target": [
+          254.37648,
+          7.86068,
+          0.70346
+        ],
+        "fov": 34,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 11,
+          "rain": 0,
+          "snow": 1,
+          "fog": 0.05,
+          "wet": 0,
+          "cover": 0.85
+        }
+      }
+    },
+    {
+      "label": "Frost",
+      "time": 7.99,
+      "ease": 2,
+      "camera": {
+        "eye": [
+          251.7801,
+          8.31068,
+          -4.69695
+        ],
+        "target": [
+          254.31021,
+          7.96068,
+          0.84909
+        ],
+        "fov": 37,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 14,
+          "rain": 0,
+          "snow": 0.34,
+          "fog": 0.15,
+          "wet": 0,
+          "cover": 0.85
+        }
+      }
+    },
+    {
+      "label": "After rain",
+      "time": 8,
+      "ease": 1,
+      "camera": {
+        "eye": [
+          255.22126,
+          8.58068,
+          7.03169
+        ],
+        "target": [
+          254.11907,
+          8.03068,
+          0.76211
+        ],
+        "fov": 35,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 16.35,
+          "rain": 0.17,
+          "snow": 0,
+          "fog": 0.01,
+          "wet": 1,
+          "cover": 0
+        }
+      }
+    },
+    {
+      "label": "Twilight",
+      "time": 12,
+      "ease": 1,
+      "camera": {
+        "eye": [
+          252.9669,
+          8.23068,
+          6.9397
+        ],
+        "target": [
+          254.34335,
+          7.79068,
+          0.77627
+        ],
+        "fov": 32,
+        "grade": {
+          "bars": 0.08,
+          "bloom": 0.73,
+          "blur": 0,
+          "exposure": 0.06,
+          "fade": 0,
+          "focus": 6,
+          "saturation": 1,
+          "warmth": 0.03
+        },
+        "sky": {
+          "hour": 18.75,
+          "rain": 0.91,
+          "snow": 0,
+          "fog": 0.02,
+          "wet": 1,
+          "cover": 0
+        }
+      }
+    }
+  ],
+  "title": "Vesper Pass"
+}

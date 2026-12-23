@@ -10,3 +10,6 @@ __pycache__/
 /studio/projects/Untitled.gaze
 *.gaze.tmp
 *.lua.tmp
+
+/vesper-best.txt
+/Vesper-*.png

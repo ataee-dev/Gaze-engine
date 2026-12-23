@@ -1,5 +1,6 @@
 #pragma once
 #include "Map.hpp"
+#include "Atmosphere.hpp"
 #include <memory>
 struct Grade {
     bool operator==(const Grade &) const = default;
@@ -17,6 +18,7 @@ struct Camera {
     glm::vec3 eye, target;
     float fov;
     Grade grade{};
+    SkyKey sky{};
 };
 struct Settings {
     bool balanced = false, cull = true;
@@ -27,6 +29,7 @@ struct Stats {
 class Renderer {
   public:
     virtual ~Renderer() = default;
+    virtual void atmosphere(const Atmosphere &state) = 0;
     virtual Stats draw(const Camera &, int width, int height, float seconds) = 0;
     virtual void save(const std::filesystem::path &) = 0;
     virtual void sync(const std::vector<Placement> &) = 0;

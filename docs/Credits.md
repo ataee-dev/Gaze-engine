@@ -29,3 +29,13 @@ The terrain, layout, lodge geometry, camera presets and shaders were created for
 - [JSON for Modern C++ 3.12.0](https://github.com/nlohmann/json), MIT, third_party/nlohmann/LICENSE.MIT.
 - DejaVu Sans regular and bold, studio/fonts/LICENSE.
 - The demo uses an original synthesized stereo cue. The generator is in tools/score.py. FFmpeg and NumPy are optional external tools and are not bundled.
+
+## Vesper Pass 0.3
+
+The GT body, wheels, lighting fixtures, terrain and track were built for this project. The forest uses the fir cards from Solis with separate fluted trunk geometry. The map reuses Rock Moss Set 01, Aerial Rocks 02, Rock Ground 02 and Belfast Sunset Pure Sky listed above. Additional diffuse and normal maps are from Poly Haven under CC0.
+
+- [Asphalt 02](https://polyhaven.com/a/asphalt_02)
+- [Pine Bark](https://polyhaven.com/a/pine_bark)
+- [Grass Ground](https://polyhaven.com/a/grass_ground)
+
+The engine, exhaust, road, collision and rain sounds are synthesized in drive/Audio.cpp. Playback and WAV output use [miniaudio 0.11.21](https://github.com/mackron/miniaudio/tree/0.11.21), public domain or MIT-0. See the notice at the end of third_party/miniaudio.h. The Studio film uses the original Solis cue at a slower tempo.

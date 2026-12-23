@@ -18,7 +18,17 @@ void from_json(const json &j, vec3 &v) {
 }
 } // namespace glm
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Grade, exposure, saturation, warmth, bloom, focus, blur, bars, fade)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Camera, eye, target, fov, grade)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(SkyKey, hour, rain, snow, fog, wet, cover)
+static void to_json(json &j, const Camera &c) {
+    j = {{"eye", c.eye}, {"target", c.target}, {"fov", c.fov}, {"grade", c.grade}, {"sky", c.sky}};
+}
+static void from_json(const json &j, Camera &c) {
+    j.at("eye").get_to(c.eye);
+    j.at("target").get_to(c.target);
+    j.at("fov").get_to(c.fov);
+    j.at("grade").get_to(c.grade);
+    c.sky = j.value("sky", SkyKey{});
+}
 namespace gaze {
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Transform, position, rotation, scale)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Actor, id, source, parent, name, enabled, single, pivot, tint, rough,
@@ -132,6 +142,9 @@ void safeCamera(Camera &c) {
         c.target.z = c.eye.z - .01f;
     auto &g = c.grade;
     auto clamp = [](float &f, float lo, float hi) { f = finite(f) ? std::clamp(f, lo, hi) : lo; };
+    clamp(c.sky.hour, 0, 24);
+    for (auto val : {&c.sky.rain, &c.sky.snow, &c.sky.fog, &c.sky.wet, &c.sky.cover})
+        clamp(*val, 0, 1);
     clamp(g.exposure, -5, 5);
     clamp(g.warmth, -1, 1);
     clamp(g.saturation, 0, 2);
@@ -248,6 +261,12 @@ Camera Project::camera(float t) const {
     SAMPLE(eye);
     SAMPLE(target);
     SAMPLE(fov);
+    SAMPLE(sky.hour);
+    SAMPLE(sky.rain);
+    SAMPLE(sky.snow);
+    SAMPLE(sky.fog);
+    SAMPLE(sky.wet);
+    SAMPLE(sky.cover);
     SAMPLE(grade.exposure);
     SAMPLE(grade.saturation);
     SAMPLE(grade.warmth);

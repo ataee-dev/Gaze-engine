@@ -17,6 +17,8 @@ int main(int argc, char **argv) try {
                {4, {{8, 2, 0}, {0, 0, -1}, 60}, Hold},
                {6, {{9, 1, 0}, {0, 0, -1}, 90}, Spline}};
     verify(p.camera(2).fov == 50 && p.camera(5).fov == 60 && p.camera(6).fov == 90, "keyframes");
+    p.shots[1].camera.sky.rain = 1;
+    verify(p.camera(2).sky.rain == .5f, "weather interpolation");
     p.cues = {{1, 2, "First light", "dusk"}};
     verify(p.captions(1) == "First light" && p.captions(3).empty() &&
                p.srt().find("00:00:03,000") != std::string::npos,
@@ -24,11 +26,11 @@ int main(int argc, char **argv) try {
     p.motion = {{0, 1, {{2, 0, 0}}, Linear}, {4, 1, {{8, 0, 0}}, Linear}};
     verify(p.sample(2)[0].transform.position.x == 5, "actor tween");
     p.script = "function on_event(tag,t) log(tag) end function on_frame(t,dt,len) move(2,7,0,0) "
-               "grade('exposure',0.5) end";
+               "grade('exposure',0.5) weather(19,1,0,0.2,1,0) end";
     auto file = fs::path(argv[2]) / "test.gaze";
     p.save(file);
     p = Project::read(file);
-    verify(p.shots.size() == 3, "reload");
+    verify(p.shots[1].camera.sky.rain == 1 && p.shots.size() == 3, "reload");
     History h;
     h.push(p);
     p.erase(1);
@@ -37,8 +39,8 @@ int main(int argc, char **argv) try {
     Runtime r;
     verify(r.compile(p.script) && !r.compile("bad("), "reload invalid Lua");
     auto frame = r.evaluate(p, 1);
-    verify(frame.actors[1].transform.position.x == 7 && frame.camera.grade.exposure == .5f &&
-               r.messages.back() == "dusk",
+    verify(frame.camera.sky.hour == 19 && frame.actors[1].transform.position.x == 7 &&
+               frame.camera.grade.exposure == .5f && r.messages.back() == "dusk",
            "callback");
     auto n = r.messages.size();
     r.evaluate(p, 1);

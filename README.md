@@ -1,4 +1,30 @@
-# Gaze Engine · Studio 0.2
+# Gaze Engine 0.3 · Vesper Pass
+
+[![Vesper GT on the mountain road · مسیر کوهستانی](screenshots/Vesper-GT.jpg)](screenshots/Vesper-4K.jpg)
+<a href="screenshots/Vesper-Rain.jpg"><img src="screenshots/Vesper-Rain.jpg" alt="Rain · باران" width="49%"></a>
+<a href="screenshots/Vesper-Snow.jpg"><img src="screenshots/Vesper-Snow.jpg" alt="Snow · برف" width="49%"></a>
+<a href="screenshots/Vesper-Drive.jpg"><img src="screenshots/Vesper-Drive.jpg" alt="Time trial · زمان‌گیری" width="49%"></a>
+<a href="screenshots/Vesper-Lake.jpg"><img src="screenshots/Vesper-Lake.jpg" alt="Lake · دریاچه" width="49%"></a>
+
+[Gameplay with engine audio · فیلم رانندگی](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Vesper-Pass.mp4) · [Studio film · فیلم سینمایی](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Vesper-Cinematic.mp4) · [4K](screenshots/Vesper-4K.jpg) · [Map · نقشه](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/assets/Vesper.glb) · [Night · شب](screenshots/Vesper-Night.jpg) · [Fog · مه](screenshots/Vesper-Fog.jpg) · [Guide · راهنما](docs/Drive.md)
+
+Drive the Vesper GT through eight sectors around a mountain lake. Finish the 1.583 km circuit in 90 seconds including penalties. Wet roads and packed snow change the braking distance. The captures above come from Gaze running the track and car included here.
+
+در **وسپر** با یک خودروی اسپرت دور دریاچه مسابقه می‌دهید. برای گذر از هشت بخش پیست ۱٬۵۸۳ متری، با احتساب جریمه‌ها ۹۰ ثانیه فرصت دارید. آسفالت خیس و برفی ترمزگیری و فرمان‌پذیری را تغییر می‌دهد. تصاویر و ویدئو با همین موتور و همین نقشه گرفته شده‌اند.
+
+Run from the root on x86-64 Linux with OpenGL 4.5. Use W/S and A/D to drive, 1–4 for weather, T for the day cycle, C for cameras and H for help.
+
+برای اجرای بازی در لینوکس ۶۴ بیتی دستور اول را بزنید. دستور دوم رانندگی خودکار در باران را اجرا می‌کند و دستور سوم پروژهٔ سینمایی را در ادیتور باز می‌کند.
+
+```sh
+./vesper
+./vesper --demo --weather rain --hour 17.8
+./gaze-studio --map assets/Vesper.glb --project studio/projects/Vesper.gaze
+```
+
+[![Keyframe the weather in Studio · تنظیم آب‌وهوا در ادیتور](screenshots/Vesper-Studio.jpg)](studio/projects/Vesper.gaze)
+
+## Solis gallery · گالری سولیس
 
 [![Solis Fjord at sunset — غروب دریاچه](docs/preview.jpg)](screenshots/Solis-4K.png)
 <a href="screenshots/Gaze-Studio.png"><img src="screenshots/Gaze-Studio.png" alt="Gaze Studio · ویرایشگر" width="49%"></a>

@@ -105,7 +105,7 @@ struct Editor {
     int width = 1280, height = 720, renderFps = 24;
     bool playing = false, loop = true, follow = true, grid = false, snap = false, local = false, drag = false,
          dirty = false, watch = false, freePose = false;
-    bool scriptDirty = false;
+    bool scriptDirty = false, outdoor = false;
     Camera lastCamera{};
     int lastW = 0, lastH = 0;
     float lastTime = -1;
@@ -125,8 +125,10 @@ struct Editor {
 #else
         plugin = (exe / "plugins/halation.so").string();
 #endif
-        for (auto &b : m.batches)
+        for (auto &b : m.batches) {
             meshes[b.source] = b.meshName;
+            outdoor |= b.name == "Asphalt";
+        }
         selected = p.actors.empty() ? -1 : p.actors.back().id;
         for (auto &a : p.actors)
             if (a.name == "Fjord lodge")
@@ -332,7 +334,7 @@ struct Editor {
         PopFont();
         SameLine(127);
         SetCursorPosY(18);
-        TextColored(dim, "STUDIO   /   0.2");
+        TextColored(dim, "STUDIO   /   0.3");
         SameLine(271);
         const char *tabs[] = {"Scene", "Lua", "Plugins", "Export"};
         for (int i = 0; i < 4; i++) {
@@ -599,6 +601,17 @@ struct Editor {
         changed |= DragFloat3("Target", &c.target.x, .05f);
         changed |= SliderFloat("FOV", &c.fov, 8, 110, "%.1f deg");
         Separator();
+        if (outdoor) {
+            title("WEATHER");
+            auto &a = c.sky;
+            changed |= SliderFloat("Hour", &a.hour, 0, 24, "%.2f");
+            changed |= SliderFloat("Rain", &a.rain, 0, 1, "%.2f");
+            changed |= SliderFloat("Fog", &a.fog, 0, 1, "%.2f");
+            changed |= SliderFloat("Snow", &a.snow, 0, 1, "%.2f");
+            changed |= SliderFloat("Wetness", &a.wet, 0, 1, "%.2f");
+            changed |= SliderFloat("Snow cover", &a.cover, 0, 1, "%.2f");
+            Separator();
+        }
         title("LENS & COLOR");
         auto &g = c.grade;
         changed |= SliderFloat("Exposure", &g.exposure, -3, 3, "%.2f EV");
@@ -963,7 +976,8 @@ struct Editor {
             TextWrapped("on_start()\non_event(tag, time)\non_frame(t, dt, "
                         "duration)\n\nposition(id)\nmove(id, x, y, z)\nrotate(id, x, y, z)\nscale(id, x, y, "
                         "z)\nvisible(id, bool)\ntint(id, r, g, b)\n\ncamera(x, y, z, tx, ty, tz, "
-                        "fov)\noffset_camera(dx, dy, dz)\ngrade(name [, value])\nlog(message)");
+                        "fov)\noffset_camera(dx, dy, dz)\nweather(hour, rain, snow, fog, wet, "
+                        "cover)\ngrade(name [, value])\nlog(message)");
             EndChild();
             if (playing)
                 frame = rt.evaluate(p, t);

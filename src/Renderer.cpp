@@ -122,6 +122,11 @@ struct Mesh {
                : b.name == "Light"         ? 4
                : b.name == "Shore"         ? 5
                                            : 0;
+        const char *types[] = {"Asphalt", "Bark",      "Bank", "Sward", "Steel",  "Carbon", "Enamel", "Amber",
+                               "Glass",   "Vermilion", "Ruby", "Lamp",  "Rubber", "Chrome", "Granite"};
+        for (int i = 0; i < 15; i++)
+            if (b.name == types[i])
+                kind = 6 + i;
         col = b.color >= 0 ? ids.at(b.color) : 0;
         nrm = b.normal >= 0 ? ids.at(b.normal) : 0;
         count = int(b.indices.size());
@@ -181,9 +186,48 @@ class GLRenderer final : public Renderer {
     std::vector<Instance> visible;
     std::vector<Placement> previous;
     bool synced = false;
-    Target shadow, mirror, scene, final;
+    Target shadow, mirror, roadMirror, scene, final;
+    std::vector<vec3> lights;
     GLuint surface, sky, post, depth, empty, env;
     mat4 lightVP;
+    bool outdoor = false, driving = false;
+    GLuint wave = 0, tracks = 0, vfx = 0, particleBuffer = 0;
+    Atmosphere atm;
+    void environment(GLuint id, float time) {
+        glProgramUniform4f(id, 17, atm.sun.x, atm.sun.y, atm.sun.z, time);
+        glProgramUniform4f(id, 18, atm.rain, atm.snow, atm.mist, atm.wet);
+        if (id == sky)
+            return;
+        glProgramUniform4f(id, 19, atm.car.x, atm.car.y, atm.car.z, atm.speed);
+        glProgramUniform4f(id, 20, atm.heading.x, atm.heading.y, atm.heading.z, atm.brake);
+        glProgramUniform4f(id, 21, atm.cover, atm.slip, atm.distance, atm.length);
+        int n = std::min(6, int(lights.size()));
+        glProgramUniform1i(id, 22, n);
+        if (n)
+            glProgramUniform3fv(id, 23, n, value_ptr(lights[0]));
+    }
+    void effects(const mat4 &vp, vec3 eye, float time) {
+        int count = int(atm.particles.size() / 2);
+        int rain = int(atm.rain * 9200), snow = int(atm.snow * 5500);
+        if (!(count + rain + snow))
+            return;
+        glUseProgram(vfx);
+        glUniformMatrix4fv(0, 1, GL_FALSE, value_ptr(vp));
+        glUniform3fv(4, 1, value_ptr(eye));
+        glUniform4f(5, time, atm.sun.y, atm.slip, atm.cover);
+        glUniform2i(6, rain, snow);
+        glUniform3fv(7, 1, value_ptr(atm.car));
+        glNamedBufferData(particleBuffer, std::max<size_t>(32, atm.particles.size_bytes()),
+                          count ? atm.particles.data() : nullptr, GL_STREAM_DRAW);
+        glBindBufferBase(GL_SHADER_STORAGE_BUFFER, 0, particleBuffer);
+        glBindVertexArray(empty);
+        glDepthMask(GL_FALSE);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glDrawArraysInstanced(GL_TRIANGLE_STRIP, 0, 4, rain + snow + count);
+        glDepthMask(GL_TRUE);
+        glDisable(GL_BLEND);
+    }
     bool baked = false;
     mat4 lastVP{0};
     Stats render(Target &target, mat4 vp, vec3 eye, int pass, float time) {
@@ -192,6 +236,12 @@ class GLRenderer final : public Renderer {
         glDisable(GL_CULL_FACE);
         if (pass != 2) {
             glDisable(GL_DEPTH_TEST);
+            if (outdoor) {
+                environment(sky, time);
+                environment(surface, time);
+                glBindTextureUnit(5, wave);
+                glBindTextureUnit(6, tracks);
+            }
             glUseProgram(sky);
             glUniformMatrix4fv(0, 1, GL_FALSE, value_ptr(inverse(vp)));
             glUniform3fv(4, 1, value_ptr(eye));
@@ -211,16 +261,30 @@ class GLRenderer final : public Renderer {
             glUniform2f(11, float(target.w), float(target.h));
             glBindTextureUnit(3, shadow.depth);
             glBindTextureUnit(4, pass ? 0 : mirror.color);
+            if (outdoor)
+                glBindTextureUnit(7, pass ? 0 : roadMirror.color);
         }
         Frustum frustum(vp);
         for (auto &m : meshes) {
-            if ((pass != 0 && m.kind == 1) || (pass == 2 && m.kind == 3))
+            if ((pass != 0 && m.kind == 1) || (pass == 2 && m.kind == 3) || (pass == 3 && m.kind == 6))
                 continue;
             stats.submitted += m.transforms.size();
             visible.clear();
-            for (size_t i = 0; i < m.transforms.size(); i++)
-                if (!opt.cull || frustum.contains(m.bounds[i]))
-                    visible.push_back(m.transforms[i]);
+            for (size_t i = 0; i < m.transforms.size(); i++) {
+                if (opt.cull && !frustum.contains(m.bounds[i]))
+                    continue;
+                if (outdoor && opt.cull && m.transforms.size() > 10) {
+                    float cutoff = pass == 2      ? 140.f
+                                   : m.kind == 7  ? 95.f
+                                   : m.kind == 20 ? 155.f
+                                   : m.kind == 2  ? 415.f
+                                                  : 280.f;
+                    auto diff = vec3(m.bounds[i]) - atm.car;
+                    if (dot(diff, diff) > cutoff * cutoff)
+                        continue;
+                }
+                visible.push_back(m.transforms[i]);
+            }
             if (visible.empty())
                 continue;
             stats.draws++;
@@ -239,13 +303,31 @@ class GLRenderer final : public Renderer {
             glBindVertexArray(m.vao);
             glDrawElementsInstanced(GL_TRIANGLES, m.count, GL_UNSIGNED_INT, nullptr, GLsizei(visible.size()));
         }
+        if (outdoor && pass == 0)
+            effects(vp, eye, time);
         return stats;
     }
 
   public:
     GLRenderer(const Map &map, Settings s) : opt(s), meshes(map.batches.size()) {
-        surface = program("scene.vert", "surface.frag");
-        sky = program("quad.vert", "sky.frag");
+        outdoor =
+            std::any_of(map.batches.begin(), map.batches.end(), [](auto &b) { return b.name == "Asphalt"; });
+        surface = program(outdoor ? "drive/scene.vert" : "scene.vert",
+                          outdoor ? "drive/surface.frag" : "surface.frag");
+        sky = program("quad.vert", outdoor ? "drive/sky.frag" : "sky.frag");
+        if (outdoor) {
+            vfx = program("drive/vfx.vert", "drive/vfx.frag");
+            glCreateBuffers(1, &particleBuffer);
+            wave = texture(Atmosphere::grid, Atmosphere::grid, GL_R16F);
+            tracks = texture(Atmosphere::bins, 1, GL_RG16F);
+            glTextureParameteri(wave, GL_TEXTURE_WRAP_S, GL_REPEAT);
+            glTextureParameteri(wave, GL_TEXTURE_WRAP_T, GL_REPEAT);
+            glClearTexImage(wave, 0, GL_RED, GL_FLOAT, nullptr);
+            glClearTexImage(tracks, 0, GL_RG, GL_FLOAT, nullptr);
+            atm.sun = normalize(vec3(-.52, .32, -.78));
+            atm.car = {252, 7, 0};
+            atm.length = 1583.25f;
+        }
         depth = program("scene.vert", "depth.frag");
         post = program("quad.vert", "post.frag");
         glCreateVertexArrays(1, &empty);
@@ -276,11 +358,27 @@ class GLRenderer final : public Renderer {
         lightVP = ortho(-48.f, 48.f, -48.f, 48.f, 1.f, 220.f) * lookAt(sun * 110.f, vec3(0), vec3(0, 1, 0));
     }
     ~GLRenderer() override {
+        glDeleteTextures(1, &wave);
+        glDeleteTextures(1, &tracks);
+        glDeleteBuffers(1, &particleBuffer);
+        if (vfx)
+            glDeleteProgram(vfx);
         glDeleteTextures(GLsizei(ids.size()), ids.data());
         glDeleteTextures(1, &env);
         glDeleteVertexArrays(1, &empty);
         for (auto p : {surface, sky, depth, post})
             glDeleteProgram(p);
+    }
+    void atmosphere(const Atmosphere &state) override {
+        if (!outdoor)
+            return;
+        driving = true;
+        atm = state;
+        if (atm.waves.size() == Atmosphere::grid * Atmosphere::grid)
+            glTextureSubImage2D(wave, 0, 0, 0, Atmosphere::grid, Atmosphere::grid, GL_RED, GL_FLOAT,
+                                atm.waves.data());
+        if (atm.tracks.size() == 2 * Atmosphere::bins)
+            glTextureSubImage2D(tracks, 0, 0, 0, Atmosphere::bins, 1, GL_RG, GL_FLOAT, atm.tracks.data());
     }
     Stats draw(const Camera &c, int w, int h, float time) override {
         int div = opt.balanced ? 2 : 1;
@@ -291,6 +389,37 @@ class GLRenderer final : public Renderer {
         final.resize(w, h, GL_RGBA8, false);
         auto vp =
             perspective(radians(c.fov), float(w) / h, .09f, 1400.f) * lookAt(c.eye, c.target, vec3(0, 1, 0));
+        if (outdoor) {
+            if (!driving) {
+                atm.sun = sunAt(c.sky.hour);
+                atm.rain = c.sky.rain;
+                atm.snow = c.sky.snow;
+                atm.mist = c.sky.fog;
+                atm.wet = c.sky.wet;
+                atm.cover = c.sky.cover;
+                for (auto &m : meshes)
+                    if (m.kind == 15 && m.original.size() == 1 && !m.transforms.empty()) {
+                        auto pose = m.transforms.front().model;
+                        atm.car = vec3(pose[3]);
+                        atm.heading = -normalize(vec3(pose[2]));
+                        break;
+                    }
+            }
+            lights.clear();
+            for (auto &m : meshes)
+                if (m.kind == 17 && m.original.size() > 2)
+                    for (auto &a : m.transforms)
+                        lights.emplace_back(a.model * vec4(-2.21, 6.21, 0, 1));
+            std::sort(lights.begin(), lights.end(),
+                      [&](vec3 a, vec3 b) { return distance(a, atm.car) < distance(b, atm.car); });
+            vec3 source = atm.sun.y < -.05f ? -atm.sun : atm.sun;
+            source.y = std::max(.09f, source.y);
+            vec3 center = atm.car + atm.heading * 16.f;
+            lightVP = ortho(-56.f, 56.f, -56.f, 56.f, 1.f, 340.f) *
+                      lookAt(center + normalize(source) * 170.f, center, vec3(0, 1, 0));
+            baked = false;
+            lastVP = mat4(0);
+        }
         if (!baked) {
             render(shadow, lightVP, c.eye, 2, time);
             baked = true;
@@ -298,6 +427,14 @@ class GLRenderer final : public Renderer {
         if (vp != lastVP) {
             render(mirror, scale(vp, vec3(1, -1, 1)), c.eye * vec3(1, -1, 1), 1, time);
             lastVP = vp;
+        }
+        // Local tangent plane for puddles. Keep the unperturbed lake mirror separate.
+        if (outdoor && atm.wet > .01f) {
+            roadMirror.resize(std::max(1, w / 2), std::max(1, h / 2), GL_RGBA16F);
+            vec3 up = normalize(cross(cross(atm.heading, vec3(0, 1, 0)), atm.heading));
+            vec4 plane(up, -dot(up, atm.car));
+            mat4 flip = mat4(1) - 2.f * outerProduct(vec4(up, 0), plane);
+            render(roadMirror, vp * flip, vec3(flip * vec4(c.eye, 1)), 3, time);
         }
         auto stats = render(scene, vp, c.eye, 0, time);
         final.bind();
@@ -317,9 +454,19 @@ class GLRenderer final : public Renderer {
     void sync(const std::vector<Placement> &placements) override {
         if (synced && previous == placements)
             return;
-        previous = placements;
-        synced = true;
+        // Preserve the static forest transforms while the car moves.
         for (auto &m : meshes) {
+            if (synced && previous.size() == placements.size()) {
+                bool changed = false;
+                for (size_t i = 0; i < placements.size(); ++i)
+                    if ((previous[i].source == m.source || placements[i].source == m.source) &&
+                        previous[i] != placements[i]) {
+                        changed = true;
+                        break;
+                    }
+                if (!changed)
+                    continue;
+            }
             m.transforms.clear();
             m.bounds.clear();
             for (auto &p : placements)
@@ -331,6 +478,8 @@ class GLRenderer final : public Renderer {
                             m.append(p.world * local, p.color);
                 }
         }
+        previous = placements;
+        synced = true;
         baked = false;
         lastVP = mat4(0);
     }

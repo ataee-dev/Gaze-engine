@@ -106,6 +106,10 @@ static int api(lua_State *L) {
     if (!c->frame)
         return luaL_error(L, "Scene access requires a callback");
     auto &cam = c->frame->camera;
+    if (op == 10) {
+        cam.sky = {number(L, 1), number(L, 2), number(L, 3), number(L, 4), number(L, 5), number(L, 6)};
+        return 0;
+    }
     if (op == 1) {
         cam.eye += vec(L, 1);
         return 0;
@@ -197,9 +201,9 @@ struct ScriptState {
             lua_pushnil(L);
             lua_setglobal(L, name);
         }
-        const char *names[] = {"log",  "offset_camera", "camera", "grade",   "position",
-                               "move", "rotate",        "scale",  "visible", "tint"};
-        for (int i = 0; i < 10; i++) {
+        const char *names[] = {"log",    "offset_camera", "camera",  "grade", "position", "move",
+                               "rotate", "scale",         "visible", "tint",  "weather"};
+        for (int i = 0; i < 11; i++) {
             lua_pushlightuserdata(L, &host);
             lua_pushinteger(L, i);
             lua_pushcclosure(L, api, 2);
