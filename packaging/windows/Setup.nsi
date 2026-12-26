@@ -1,5 +1,11 @@
 Unicode true
-Target amd64-unicode
+; Some NSIS distributions ship only the Unicode x86 bootstrapper.
+; The engine, plugin and applications in the payload are always x64.
+!if /FileExists "${NSISDIR}\Stubs\zlib-amd64-unicode"
+  Target amd64-unicode
+!else
+  !define GAZE_X86_STUB
+!endif
 Name "Gaze Engine 0.4 Preview"
 OutFile "${OUTPUT}"
 Icon "Gaze.ico"
@@ -10,6 +16,20 @@ ShowInstDetails show
 Page instfiles
 UninstPage uninstConfirm
 UninstPage instfiles
+
+!ifdef GAZE_X86_STUB
+  !include "x64.nsh"
+  Function .onInit
+    ${IfNot} ${RunningX64}
+      MessageBox MB_OK|MB_ICONSTOP "Gaze Engine requires 64-bit Windows."
+      Abort
+    ${EndIf}
+    SetRegView 64
+  FunctionEnd
+  Function un.onInit
+    SetRegView 64
+  FunctionEnd
+!endif
 
 Section
     SetOutPath "$INSTDIR"

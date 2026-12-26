@@ -1,5 +1,9 @@
 # Gaze Engine 0.4 Preview
 
+**[Windows installer · نصب ویندوز](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Setup-x64.exe)** · [Windows portable](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Windows-x64.zip) · [Linux x64](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Linux-x64.zip) · [Release notes and checksums](https://github.com/ataee-dev/Gaze-engine/releases/tag/v0.4.0-preview)
+
+OpenGL 4.5 is required. Extract the entire portable archive before running a demo. The preview binaries are unsigned.
+
 **[Watch the impact clip · ویدئوی تخریب](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Impact.mp4)** · [Controls and features](docs/Preview04.md) · [راهنمای فارسی](packaging/Guide-fa.txt) · [Test results](docs/validation/0.4)
 
 [![Impact Hall · Two steel crates break apart under a projectile strike](screenshots/0.4/Impact.gif)](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Impact.mp4)
@@ -16,6 +20,8 @@ Fire a projectile into the stack in **Impact Hall**. Each broken crate releases 
 | Studio · ویرایشگر | `Edit-Lab.cmd` | `./gaze-studio --map assets/Lab.glb --project studio/projects/Lab.gaze` |
 
 ## Rendered in Gaze · تصاویر واقعی موتور
+
+[Download the offline comparison gallery · مقایسهٔ تصویری نسخه‌های ۰٫۳٫۱ و ۰٫۴](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-0.4.html)
 
 | Vesper Pass · باران | Solis Fjord · غروب |
 | --- | --- |
