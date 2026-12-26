@@ -12,7 +12,11 @@ layout(location=8) in vec4 meshTangent;
 layout(location=9) in vec4 meshColor;
 out vec4 tangent;
 out vec4 vertexColor;
+layout(location=10) in mat4 priorModel;
+layout(location=100) uniform mat4 priorVP;
+out vec4 oldClip;
 void main(){
+    oldClip=priorVP*priorModel*vec4(position,1);
     P=(model*vec4(position,1)).xyz;
     N=normalize(transpose(inverse(mat3(model)))*normal);
     tangent=vec4(mat3(model)*meshTangent.xyz,meshTangent.w*sign(determinant(mat3(model))));

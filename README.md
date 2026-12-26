@@ -1,4 +1,8 @@
-# Gaze Engine 0.3 · Vesper Pass
+# Gaze Engine 0.4 preview · Impact hall
+
+[Physics Lab, graphics, controls and remaining work](docs/Preview04.md) · [Impact clip](screenshots/Impact.mp4)
+
+Run `./PhysicsDemo` for the destruction lab, `./PhysicsDemo --salvage` for interactive props, or `./vesper --traffic --weather rain` for a wet-road drive. See the [Persian guide](packaging/Guide-fa.txt).
 
 [Graphics preview 0.3.1 · Build, scenes, tests and limitations](docs/Upgrade.md) · [راهنمای بستهٔ ویندوز](packaging/Guide-fa.txt)
 

@@ -1,0 +1,1573 @@
+{
+  "actors": [
+    {
+      "name": "Impact hall",
+      "id": 1,
+      "source": 6,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Striker",
+      "id": 2,
+      "source": 5,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -0.6,
+          1.9,
+          -6.7
+        ],
+        "scale": [
+          0.28,
+          0.28,
+          0.28
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          1,
+          1,
+          1
+        ],
+        "mass": 58,
+        "shape": 1,
+        "ccd": true
+      }
+    },
+    {
+      "name": "Floor",
+      "id": 3,
+      "source": -1,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0,
+          -0.25,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 1,
+        "half": [
+          18,
+          0.25,
+          18
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 1.1",
+      "id": 4,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -2.024,
+          0.342,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 1.2",
+      "id": 5,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -2.024,
+          1.024,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 1.3",
+      "id": 6,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -2.024,
+          1.7060000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 1.4",
+      "id": 7,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -2.024,
+          2.3880000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 1.5",
+      "id": 8,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -2.024,
+          3.0700000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 2.1",
+      "id": 9,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.012,
+          0.342,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 2.2",
+      "id": 10,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.012,
+          1.024,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 2.3",
+      "id": 11,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.012,
+          1.7060000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 2.4",
+      "id": 12,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.012,
+          2.3880000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 2.5",
+      "id": 13,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.012,
+          3.0700000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 3.1",
+      "id": 14,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.342,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 3.2",
+      "id": 15,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          1.024,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 3.3",
+      "id": 16,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          1.7060000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 3.4",
+      "id": 17,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          2.3880000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 3.5",
+      "id": 18,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          3.0700000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 4.1",
+      "id": 19,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.012,
+          0.342,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 4.2",
+      "id": 20,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.012,
+          1.024,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 4.3",
+      "id": 21,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.012,
+          1.7060000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 4.4",
+      "id": 22,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.012,
+          2.3880000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 4.5",
+      "id": 23,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.012,
+          3.0700000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 5.1",
+      "id": 24,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          2.024,
+          0.342,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 5.2",
+      "id": 25,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          2.024,
+          1.024,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 5.3",
+      "id": 26,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          2.024,
+          1.7060000000000002,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 5.4",
+      "id": 27,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          2.024,
+          2.3880000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Crate 5.5",
+      "id": 28,
+      "source": 0,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          2.024,
+          3.0700000000000003,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 2,
+        "half": [
+          0.5,
+          0.34,
+          0.38
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Amber",
+      "id": 29,
+      "source": 7,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -3.65,
+          1.35,
+          1.3
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Skylight",
+      "id": 30,
+      "source": 8,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          -1.65,
+          4.6,
+          -1.7
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Amber",
+      "id": 31,
+      "source": 7,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          3.65,
+          1.35,
+          1.3
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    },
+    {
+      "name": "Skylight",
+      "id": 32,
+      "source": 8,
+      "enabled": true,
+      "single": true,
+      "parent": 0,
+      "rough": 0,
+      "tint": [
+        1,
+        1,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "transform": {
+        "position": [
+          1.65,
+          4.6,
+          -1.7
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collider": {
+        "mode": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mass": 18,
+        "shape": 0,
+        "ccd": false
+      }
+    }
+  ],
+  "cues": [],
+  "duration": 8,
+  "format": 2,
+  "fps": 24,
+  "motion": [],
+  "script": "function on_start()\n  impulse(2, 0, 0, 1030)\nend\n\nfunction on_collision(a,b,phase,speed)\n  if phase=='enter' and speed>4 then log('Impact at '..math.floor(speed)..' m/s') end\nend",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.5,
+          2.1,
+          7.6
+        ],
+        "fov": 37,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.66,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 0.0
+    },
+    {
+      "camera": {
+        "eye": [
+          2.5,
+          2.1,
+          7.6
+        ],
+        "fov": 37,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.66,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 8
+    }
+  ],
+  "title": "Impact hall"
+}

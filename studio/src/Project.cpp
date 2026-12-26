@@ -19,7 +19,7 @@ void from_json(const json &j, vec3 &v) {
 } // namespace glm
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Grade, exposure, saturation, warmth, bloom, focus, blur, bars, fade)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(SkyKey, hour, rain, snow, fog, wet, cover)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Graphics, ao, radius, contrast, vignette, water, quality)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Graphics, ao, radius, contrast, vignette, water, quality, clouds, wind, sharpen, taa)
 static void to_json(json &j, const Camera &c) {
     j = {{"eye", c.eye}, {"target", c.target}, {"fov", c.fov}, {"grade", c.grade}, {"sky", c.sky}, {"graphics", c.graphics}};
 }
@@ -33,8 +33,9 @@ static void from_json(const json &j, Camera &c) {
 }
 namespace gaze {
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Transform, position, rotation, scale)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Actor, id, source, parent, name, enabled, single, pivot, tint, rough,
-                                   transform)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Collider, mode,shape,group,mask,half,mass,friction,bounce,damping,sensor,ccd)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Actor, id, source, parent, name, enabled, single, pivot, tint, rough,
+                                   transform,collider)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Shot, time, camera, ease, label)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Motion, time, actor, pose, ease)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Cue, time, duration, text, event)
@@ -149,6 +150,7 @@ void safeCamera(Camera &c) {
     clamp(o.radius,.05f,4);
     clamp(o.contrast,.5f,1.5f);
     clamp(o.vignette,0,1.5f);
+    clamp(o.clouds,0,2); clamp(o.wind,0,8); clamp(o.sharpen,0,.7f);
     clamp(o.water,.1f,4);
     o.quality=std::clamp(o.quality,-1,4);
     clamp(c.sky.hour, 0, 24);
@@ -178,6 +180,11 @@ void Project::validate() const {
     for (auto &a : actors) {
         check(a.id > 0 && a.id < 100000000 && ids.insert(a.id).second && a.source >= -1 && a.source < 10000 &&
               pose(a.transform) && valid(a.tint) && valid(a.pivot) && finite(a.rough));
+        auto& b=a.collider;
+        check(b.mode>=0 && b.mode<=3 && b.shape>=0 && b.shape<=3 && b.group>=0 && b.group<=255 && b.mask>=0 && b.mask<=255 &&
+              valid(b.half) && glm::all(glm::greaterThanEqual(b.half,V(.005f))) &&
+              b.mass>=.01f && b.mass<=100000 && b.friction>=0 && b.friction<=2 && b.bounce>=0 && b.bounce<=1 &&
+              b.damping>=0 && b.damping<=1);
         worldOf(actors, a.id);
     }
     auto time = [&](float t) { return t >= 0 && t <= duration; };
@@ -267,6 +274,7 @@ Camera Project::camera(float t) const {
         throw std::runtime_error("Missing camera key");
     Camera c{};
 #define SAMPLE(field) c.field = interpolate(shots, t, [](const Shot &s) { return s.camera.field; })
+    SAMPLE(graphics.clouds); SAMPLE(graphics.wind); SAMPLE(graphics.sharpen);
     SAMPLE(graphics.ao);
     SAMPLE(graphics.radius);
     SAMPLE(graphics.water);
@@ -274,6 +282,7 @@ Camera Project::camera(float t) const {
     SAMPLE(graphics.vignette);
     const Shot *key=&shots.front();
     for(auto &s:shots) if(s.time<=t && (key->time>t || s.time>=key->time)) key=&s;
+    c.graphics.taa=key->camera.graphics.taa;
     c.graphics.quality=key->camera.graphics.quality;
     SAMPLE(eye);
     SAMPLE(target);

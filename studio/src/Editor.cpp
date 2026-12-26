@@ -334,7 +334,7 @@ struct Editor {
         PopFont();
         SameLine(127);
         SetCursorPosY(18);
-        TextColored(dim, "STUDIO   /   0.3");
+        TextColored(dim, "STUDIO   /   0.4");
         SameLine(271);
         const char *tabs[] = {"Scene", "Lua", "Plugins", "Export"};
         for (int i = 0; i < 4; i++) {
@@ -619,6 +619,10 @@ struct Editor {
                 o.quality=preset-1;
                 changed=true;
             }
+            changed |= SliderFloat("Cloud density",&o.clouds,0,2);
+            changed |= SliderFloat("Wind",&o.wind,0,8);
+            changed |= Checkbox("TAA (High+)",&o.taa);
+            changed |= SliderFloat("TAA sharpness",&o.sharpen,0,.7f);
             changed |= SliderFloat("Occlusion",&o.ao,0,2);
             changed |= SliderFloat("AO radius",&o.radius,.05f,4,"%.2f m");
             changed |= SliderFloat("Contrast",&o.contrast,.5f,1.5f);
@@ -692,6 +696,27 @@ struct Editor {
                     changed = true;
                 }
                 Separator();
+#ifdef GAZE_PHYSICS
+                if(CollapsingHeader("Rigid body")){
+                    auto& b=a->collider;
+                    if(a->parent)faint("Detach from parent to simulate");
+                    changed |= Combo("Body",&b.mode,"Disabled\0Static\0Dynamic\0Kinematic\0");
+                    if(b.mode){
+                        changed |= Combo("Shape",&b.shape,"Box\0Sphere\0Cylinder\0Capsule\0");
+                        changed |= DragFloat3("Half size",&b.half.x,.01f,.005f,1000,"%.3f",ImGuiSliderFlags_AlwaysClamp);
+                        if(b.shape)faint("X radius, Y half cylinder length");
+                        changed |= DragFloat("Mass (kg)",&b.mass,.1f,.01f,100000,"%.2f",ImGuiSliderFlags_AlwaysClamp);
+                        changed |= SliderFloat("Friction",&b.friction,0,2);
+                        changed |= SliderFloat("Restitution",&b.bounce,0,1);
+                        changed |= SliderFloat("Damping",&b.damping,0,1);
+                        changed |= SliderInt("Group bits",&b.group,0,255);
+                        changed |= SliderInt("Mask bits",&b.mask,0,255);
+                        changed |= Checkbox("Sensor",&b.sensor);
+                        SameLine();changed |= Checkbox("CCD",&b.ccd);
+                    }
+                }
+                if(changed)rt.reset();
+#endif
                 title("MATERIAL");
                 changed |= ColorEdit3("Tint", &a->tint.x, ImGuiColorEditFlags_Float);
                 changed |= SliderFloat("Roughness", &a->rough, -.75, .75, "%.2f");

@@ -28,7 +28,7 @@ struct Model {
         if (std::min({body, left, right}) < 0)
             throw std::runtime_error("Missing car mesh");
     }
-    void apply(Renderer &graphics, Race &race) {
+    void apply(Renderer &graphics, Race &race,bool traffic) {
         auto m = race.car.pose(race.route);
         auto n = scene.size();
         auto cabin = rotate(rotate(m, race.car.roll, V(0, 0, 1)), race.car.pitch, V(1, 0, 0));
@@ -40,6 +40,21 @@ struct Model {
                 wheel = rotate(wheel, -race.car.spin, V(1, 0, 0));
                 scene.push_back({side < 0 ? left : right, true, wheel, {1, 1, 1, 0}});
             }
+        if(traffic){
+            // Cinematic pace cars follow the same sampled bank and grade as the player.
+            const V tints[]={{.13,.91,2.1},{1.4,3.8,.22},{.085,.45,1.3},{1.4,2.2,2.8}};
+            for(int i=0;i<4;i++){
+                Car pace{};
+                pace.along=race.car.along+8.f+i*10.f+2.f*std::sin(race.clock*.58f+i);
+                pace.offset=i%2==0?-1.94f:1.88f;
+                auto base=pace.pose(race.route);
+                scene.push_back({body,true,base,vec4(tints[i],-.05f)});
+                for(float s:{-1.f,1.f})for(float end:{-1.f,1.f}){
+                    auto w=translate(base,V(.86f*s,.36f,end*1.39f));
+                    scene.push_back({s<0?left:right,true,rotate(w,-pace.along/.36f,V(1,0,0)),{1,1,1,0}});
+                }
+            }
+        }
         graphics.sync(scene);
         scene.resize(n);
         graphics.atmosphere(race.frame());
@@ -208,6 +223,7 @@ struct Hud {
 int main(int argc, char **argv) try {
     int w = 1280, h = 720, id = 1, climate = 0, frames = 1, fps = 24;
     float hour = 17.25f, seconds = 0, meters = 0;
+    bool traffic=false;
     int quality=-1;
     bool hud = true, demo = false, cycle = false, full = false;
     fs::path file, wav;
@@ -219,7 +235,8 @@ int main(int argc, char **argv) try {
                 throw std::runtime_error("Missing argument " + flag);
             return std::string(argv[i]);
         };
-        if (flag == "--quality") quality=qualityIndex(next());
+        if (flag == "--traffic") traffic=true;
+        else if (flag == "--quality") quality=qualityIndex(next());
         else if (flag == "--capture")
             file = fs::absolute(next());
         else if (flag == "--size") {
@@ -288,7 +305,7 @@ int main(int argc, char **argv) try {
     Hud overlay;
     overlay.enabled = hud;
     auto draw = [&](bool pause, bool help, float best) {
-        model.apply(*renderer, race);
+        model.apply(*renderer, race,traffic);
         auto stats = renderer->draw(camera(race, id), w, h, race.clock);
         overlay.draw(race, w, h, pause, help, demo, best);
         if (glGetError() != GL_NO_ERROR)

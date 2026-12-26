@@ -43,3 +43,9 @@ The engine, exhaust, road, collision and rain sounds are synthesized in drive/Au
 ## Graphics preview
 Atelier and Salvage use original generated geometry and the existing Vesper GT.
 The generators reuse the CC0 Weathered Planks and Asphalt 02 textures credited above.
+
+## 0.4 preview
+
+Jolt Physics v5.3.0 by Jorrit Rouwe and contributors, MIT. Source and copyright notice in third_party/jolt. See https://github.com/jrouwe/JoltPhysics/tree/v5.3.0.
+
+Impact hall, crate components and individual yard props are procedural geometry from tools/lab.py. Wood and asphalt scans reuse the weathered_planks and asphalt_02 images embedded in the existing Solis and Vesper scenes. Source and asset terms remain unchanged.

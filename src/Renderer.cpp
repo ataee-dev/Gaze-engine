@@ -1,3 +1,4 @@
+#include "Environment.hpp"
 #include "Renderer.hpp"
 #include "Cascades.hpp"
 #include "Irradiance.hpp"
@@ -35,8 +36,12 @@ GLuint texture(int w, int h, GLenum format, bool mip = false) {
 }
 struct Target {
     int w = 0, h = 0;
+    GLuint motion=0, indirect=0;
     GLuint fbo = 0, color = 0, depth = 0, geometry = 0;
     void release() {
+        glDeleteTextures(1,&motion);
+        glDeleteTextures(1,&indirect);
+        motion=indirect=0;
         glDeleteTextures(1, &geometry);
         glDeleteTextures(1, &color);
         glDeleteTextures(1, &depth);
@@ -62,8 +67,12 @@ struct Target {
         if (mrt) {
             geometry = texture(w, h, GL_RGBA16F);
             glNamedFramebufferTexture(fbo, GL_COLOR_ATTACHMENT1, geometry, 0);
-            GLenum buffers[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1};
-            glNamedFramebufferDrawBuffers(fbo, 2, buffers);
+            motion=texture(w,h,GL_RGBA16F);
+            indirect=texture(w,h,GL_R11F_G11F_B10F);
+            glNamedFramebufferTexture(fbo,GL_COLOR_ATTACHMENT2,motion,0);
+            glNamedFramebufferTexture(fbo,GL_COLOR_ATTACHMENT3,indirect,0);
+            GLenum buffers[]={GL_COLOR_ATTACHMENT0,GL_COLOR_ATTACHMENT1,GL_COLOR_ATTACHMENT2,GL_COLOR_ATTACHMENT3};
+            glNamedFramebufferDrawBuffers(fbo, 4, buffers);
         }
         if (z) {
             depth = texture(w, h, GL_DEPTH_COMPONENT24);
@@ -81,6 +90,7 @@ struct Target {
 struct Instance {
     mat4 model;
     vec4 color;
+    mat4 prior;
 };
 struct Mesh {
     int source;
@@ -90,7 +100,7 @@ struct Mesh {
     void append(mat4 m, vec4 color) {
         float s = std::max({length(vec3(m[0])), length(vec3(m[1])), length(vec3(m[2]))});
         bounds.emplace_back(vec3(m * vec4(center, 1)), radius * s);
-        transforms.push_back({m, color});
+        transforms.push_back({m, color,m});
     }
     GLuint vao = 0, vbo = 0, ibo = 0, instances = 0, col = 0, nrm = 0;
     int count = 0, kind = 0;
@@ -135,6 +145,11 @@ struct Mesh {
         glVertexArrayVertexBuffer(vao, 0, vbo, 0, sizeof(Vertex));
         glVertexArrayVertexBuffer(vao, 1, instances, 0, sizeof(Instance));
         glVertexArrayBindingDivisor(vao, 1, 1);
+        for(int i=0;i<4;i++){
+            glEnableVertexArrayAttrib(vao,10+i);
+            glVertexArrayAttribFormat(vao,10+i,4,GL_FLOAT,GL_FALSE,offsetof(Instance,prior)+i*sizeof(vec4));
+            glVertexArrayAttribBinding(vao,10+i,1);
+        }
         for (int i = 8; i <= 9; ++i) {
             glEnableVertexArrayAttrib(vao, i);
             glVertexArrayAttribFormat(vao, i, 4, GL_FLOAT, GL_FALSE,
@@ -225,6 +240,7 @@ class GLRenderer final : public Renderer {
             glProgramUniform4fv(surface, 82, int(points.size()), value_ptr(radiance.front()));
         }
     }
+    bool hasWater=false;
     bool outdoor = false, driving = false;
     GLuint wave = 0, tracks = 0, vfx = 0, particleBuffer = 0;
     Atmosphere atm;
@@ -264,6 +280,18 @@ class GLRenderer final : public Renderer {
         glDisable(GL_BLEND);
     }
     float turbidity = 1;
+    GLuint vapor=0, temporal=0;
+    Target history,current;
+    bool validHistory=false;
+    Camera lastCamera{};
+    mat4 priorVP{1};
+    float previousTime=0;
+    int sampleIndex=0;
+    static float halton(int n,int base){
+        float v=0,f=1;
+        while(n){f/=base;v+=f*(n%base);n/=base;}
+        return v;
+    }
     bool baked = false;
     mat4 lastVP{0};
     Stats render(Target &target, mat4 vp, vec3 eye, int pass, float time) {
@@ -278,7 +306,8 @@ class GLRenderer final : public Renderer {
                 glBindTextureUnit(5, wave);
                 glBindTextureUnit(6, tracks);
             }
-            glColorMaski(1, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+            for(int idx=1;idx<4;++idx) glColorMaski(idx, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+            glBindTextureUnit(0,vapor);
             glUseProgram(sky);
             glUniformMatrix4fv(0, 1, GL_FALSE, value_ptr(inverse(vp)));
             glUniform3fv(4, 1, value_ptr(eye));
@@ -286,7 +315,7 @@ class GLRenderer final : public Renderer {
             glBindVertexArray(empty);
             glDrawArrays(GL_TRIANGLES, 0, 3);
         }
-        glColorMaski(1, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+        for(int idx=1;idx<4;++idx) glColorMaski(idx, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         glEnable(GL_DEPTH_TEST);
         glDepthFunc(GL_LESS);
         glUseProgram(pass == 2 ? depth : surface);
@@ -296,6 +325,7 @@ class GLRenderer final : public Renderer {
             glUniform3fv(8, 1, value_ptr(eye));
             glUniform1i(9, pass);
             glUniform1f(10, time);
+            glUniformMatrix4fv(100,1,GL_FALSE,value_ptr(priorVP));
             glUniform1f(44, turbidity);
             glUniform1i(98, refractWater);
             glUniform2f(11, float(target.w), float(target.h));
@@ -377,9 +407,9 @@ class GLRenderer final : public Renderer {
                                         GLsizei(visible.size()));
             }
         if (outdoor && pass == 0) {
-            glColorMaski(1, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+            for(int idx=1;idx<4;++idx) glColorMaski(idx, GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
             effects(vp, eye, time);
-            glColorMaski(1, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+            for(int idx=1;idx<4;++idx) glColorMaski(idx, GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
         }
         return stats;
     }
@@ -405,6 +435,16 @@ class GLRenderer final : public Renderer {
         surface = program(outdoor ? "drive/scene.vert" : "scene.vert",
                           outdoor ? "drive/surface.frag" : "surface.frag");
         sky = program("quad.vert", outdoor ? "drive/sky.frag" : "sky.frag");
+        const auto lut=gaze::brdfTable();
+        glProgramUniform2fv(surface,120,144,value_ptr(lut.front()));
+        temporal=program("quad.vert","temporal.frag");
+        glCreateTextures(GL_TEXTURE_3D,1,&vapor);
+        glTextureStorage3D(vapor,1,GL_R8,64,64,64);
+        std::vector<unsigned char> noise(64*64*64);
+        uint32_t seed=1234567;
+        for(auto &b:noise){seed=1664525u*seed+1013904223u;b=seed>>24;}
+        glTextureSubImage3D(vapor,0,0,0,0,64,64,64,GL_RED,GL_UNSIGNED_BYTE,noise.data());
+        glTextureParameteri(vapor,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
         if (outdoor) {
             vfx = program("drive/vfx.vert", "drive/vfx.frag");
             glCreateBuffers(1, &particleBuffer);
@@ -458,6 +498,7 @@ class GLRenderer final : public Renderer {
         stbi_image_free(hdr);
         for (size_t i = 0; i < meshes.size(); i++) {
             meshes[i].init(map.batches[i], ids);
+            hasWater |= meshes[i].kind==1;
             if (!lodge && !outdoor && meshes[i].kind != 1)
                 meshes[i].kind = 0;
         }
@@ -465,6 +506,7 @@ class GLRenderer final : public Renderer {
         lightVP = ortho(-48.f, 48.f, -48.f, 48.f, 1.f, 220.f) * lookAt(sun * 110.f, vec3(0), vec3(0, 1, 0));
     }
     void destroy() {
+        glDeleteTextures(1,&vapor); glDeleteProgram(temporal);
         glDeleteTextures(1, &wave);
         glDeleteTextures(1, &tracks);
         glDeleteBuffers(1, &particleBuffer);
@@ -512,7 +554,22 @@ class GLRenderer final : public Renderer {
         refractWater = profile.resolution >= 1536;
         if (!refractWater && opaque.fbo)
             opaque.release();
-        scene.resize(w, h, GL_RGBA16F, true, profile.resolution >= 2048);
+        bool useTAA=o.taa && profile.resolution>=1536;
+        if(!useTAA || w!=scene.w || h!=scene.h || time<previousTime || time-previousTime>.22f ||
+           distance(c.eye,lastCamera.eye)>3.f || abs(c.fov-lastCamera.fov)>6.f ||
+           c.graphics.quality!=lastCamera.graphics.quality ||
+           dot(normalize(c.target-c.eye),normalize(lastCamera.target-lastCamera.eye))<.94f) validHistory=false;
+        if(!validHistory)sampleIndex=0;
+        if(useTAA){history.resize(w,h,GL_RGBA8);current.resize(w,h,GL_RGBA8,false);}
+        else if(history.fbo){history.release();current.release();}
+        scene.resize(w,h,GL_RGBA16F,true,profile.samples>0);
+        float steps=profile.samples>=16?14.f:profile.samples>=10?8.f:profile.samples>0?4.f:0.f;
+        glProgramUniform3f(sky,19,steps,o.clouds,o.wind);
+        if(!outdoor){
+            glProgramUniform4f(sky,17,-.1744f,.1744f,-.969f,time);
+            if(steps>0 && o.clouds>0 && (time!=previousTime || lastCamera.graphics.clouds!=o.clouds || lastCamera.graphics.wind!=o.wind))
+                lastVP=mat4(0);
+        }
         final.resize(w, h, GL_RGBA8, false);
         auto vp =
             perspective(radians(c.fov), float(w) / h, .09f, 1400.f) * lookAt(c.eye, c.target, vec3(0, 1, 0));
@@ -578,7 +635,7 @@ class GLRenderer final : public Renderer {
             render(shadow, lightVP, c.eye, 2, time);
             baked = true;
         }
-        if (vp != lastVP) {
+        if (vp != lastVP && hasWater) {
             render(mirror, scale(vp, vec3(1, -1, 1)), c.eye * vec3(1, -1, 1), 1, time);
             lastVP = vp;
         }
@@ -590,23 +647,48 @@ class GLRenderer final : public Renderer {
             mat4 flip = mat4(1) - 2.f * outerProduct(vec4(up, 0), plane);
             render(roadMirror, vp * flip, vec3(flip * vec4(c.eye, 1)), 3, time);
         }
+        if(useTAA && validHistory){
+            sampleIndex=sampleIndex%8+1;
+            mat4 jitter(1);
+            jitter[3].x=(2*halton(sampleIndex,2)-1)/w;
+            jitter[3].y=(2*halton(sampleIndex,3)-1)/h;
+            vp=jitter*vp;
+        }else priorVP=vp;
         auto stats = render(scene, vp, c.eye, 0, time);
-        final.bind();
+        (validHistory?current:final).bind();
         glDisable(GL_DEPTH_TEST);
         glUseProgram(post);
         glBindTextureUnit(0, scene.color);
         glBindTextureUnit(1, scene.depth);
         glBindTextureUnit(2, scene.geometry);
+        glBindTextureUnit(3,scene.indirect);
         auto rotation = mat3(lookAt(c.eye, c.target, vec3(0, 1, 0)));
         glUniformMatrix3fv(4, 1, GL_FALSE, value_ptr(rotation));
-        glUniform1i(7, scene.geometry ? (profile.resolution == 4096 ? 36 : 20) : 0);
+        glUniform1i(7, profile.resolution>=2048 ? (profile.resolution == 4096 ? 36 : 20) : 0);
         const auto &g = c.grade;
         glUniform4f(2, o.ao, o.radius, o.contrast, o.vignette);
-        glUniform3f(3, float(profile.samples), float(profile.fxaa), 1.f / std::tan(radians(c.fov) * .5f));
+        glUniform3f(3, float(profile.samples), float(profile.fxaa && !validHistory), 1.f / std::tan(radians(c.fov) * .5f));
         glUniform4f(0, g.exposure, g.saturation, g.warmth, g.bloom);
         glUniform4f(1, g.focus, g.blur, g.bars, g.fade);
         glBindVertexArray(empty);
         glDrawArrays(GL_TRIANGLES, 0, 3);
+        if(validHistory){
+            final.bind();
+            glUseProgram(temporal);
+            glUniform1f(0,o.sharpen);
+            glBindTextureUnit(0,current.color);
+            glBindTextureUnit(1,history.color);
+            glBindTextureUnit(2,scene.motion);
+            glBindTextureUnit(3,history.depth);
+            glDrawArrays(GL_TRIANGLES,0,3);
+        }
+        if(useTAA){
+            glCopyImageSubData(final.color,GL_TEXTURE_2D,0,0,0,0,history.color,GL_TEXTURE_2D,0,0,0,0,w,h,1);
+            glCopyImageSubData(scene.depth,GL_TEXTURE_2D,0,0,0,0,history.depth,GL_TEXTURE_2D,0,0,0,0,w,h,1);
+            for(auto &m:meshes) for(auto &a:m.transforms) a.prior=a.model;
+        }
+        validHistory=useTAA;
+        priorVP=vp; previousTime=time; lastCamera=c;
         stats.gpuMs = timer.end();
         stats.cpuMs =
             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
@@ -630,6 +712,7 @@ class GLRenderer final : public Renderer {
                 if (!changed)
                     continue;
             }
+            auto old=std::move(m.transforms);
             m.transforms.clear();
             m.bounds.clear();
             for (auto &p : placements)
@@ -640,6 +723,9 @@ class GLRenderer final : public Renderer {
                         for (auto &local : m.original)
                             m.append(p.world * local, p.color);
                 }
+            if(m.transforms.size()==old.size()){
+                for(size_t i=0;i<old.size();++i)m.transforms[i].prior=old[i].prior;
+            }else validHistory=false;
         }
         previous = placements;
         synced = true;

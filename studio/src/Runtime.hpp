@@ -7,6 +7,7 @@ struct Frame {
     std::vector<Actor> actors;
 };
 struct ScriptState;
+struct Simulation;
 struct Plugin {
     void *handle = nullptr;
     const GazePlugin *api = nullptr;
@@ -24,6 +25,9 @@ class Runtime {
     bool active = false;
 
   public:
+#ifdef GAZE_PHYSICS
+    std::unique_ptr<Simulation> sim;
+#endif
     std::vector<std::unique_ptr<Plugin>> plugins;
     std::deque<std::string> messages;
     Runtime();

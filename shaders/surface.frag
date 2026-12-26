@@ -69,7 +69,13 @@ vec3 lake(vec3 V,float dist){
     geometry=vec4(normalize(vec3(.12*wave.x,1.,.1*wave.y)),.17);
     return mix(base,r*vec3(.83,.94,1.),.27+.68*fresnel);
 }
+layout(location=2) out vec4 motion;
+layout(location=3) out vec3 indirect;
+in vec4 oldClip;
 void main(){
+    indirect=vec3(0.);
+    motion=vec4(gl_FragCoord.xy/resolution-(oldClip.xy/max(.001,oldClip.w)*.5+.5),
+                oldClip.w,float(oldClip.w>0.&&kind!=1));
     if(pass==1&&P.y<0.)discard;
     vec3 V=normalize(eye-P);
     float dist=length(eye-P);
@@ -122,6 +128,7 @@ void main(){
         c=vec3(3.6,1.13,.185)*curtain*shine*(.5+.5*edge);
 
     }
+    if(kind!=4)indirect=albedo*(1.-metallic)*max(irradiance,vec3(.02))*ao*exp(-dist*.00205);
     float haze=1.-exp(-dist*.00205);
     float sunward=pow(max(0.,dot(-V,normalize(vec3(-.18,.18,-1.)))),12.);
     vec3 fog=mix(vec3(.21,.295,.395),vec3(.83,.45,.26),sunward*.65);

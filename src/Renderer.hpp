@@ -17,6 +17,8 @@ struct Placement {
 struct Graphics {
     float ao = .65f, radius = .72f, contrast = 1, vignette = .6f, water = 1;
     int quality = -1;
+    float clouds=1, wind=1, sharpen=.12f;
+    bool taa=true;
     bool operator==(const Graphics &) const = default;
 };
 struct Camera {

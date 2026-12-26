@@ -20,7 +20,11 @@ void swell(vec2 d,float k,float a){
     P.y+=a*sin(phase);
     N.xz-=a*k*d*cos(phase);
 }
+layout(location=10) in mat4 priorModel;
+layout(location=100) uniform mat4 priorVP;
+out vec4 oldClip;
 void main(){
+    oldClip=priorVP*priorModel*vec4(position,1);
     P=(model*vec4(position,1)).xyz;
     N=normalize(transpose(inverse(mat3(model)))*normal);
     if(kind==1){

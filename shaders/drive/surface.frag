@@ -29,6 +29,7 @@ layout(binding=6) uniform sampler2D tracks;
 
 layout(location=22) uniform int lightCount;
 layout(location=23) uniform vec3 lamps[6];
+#include "air.glsl"
 float day,noon,storm,wet,snow;
 vec3 sun,sunRGB;
 
@@ -125,7 +126,13 @@ vec3 haze(vec3 c,vec3 V,float dist){
     }
     return mix(color,c,transmission);
 }
+layout(location=2) out vec4 motion;
+layout(location=3) out vec3 indirect;
+in vec4 oldClip;
 void main(){
+    indirect=vec3(0.);
+    motion=vec4(gl_FragCoord.xy/resolution-(oldClip.xy/max(.001,oldClip.w)*.5+.5),
+                oldClip.w,float(oldClip.w>0.&&kind!=1));
     if(pass==1&&P.y<0.)discard;
     if(pass==3&&dot(P-car.xyz,vec3(0,1,0)-heading.xyz*heading.y)<-.065)discard;
     vec3 V=normalize(eye-P);
@@ -135,13 +142,14 @@ void main(){
     wet=weather.w;snow=surfaceState.x;
     sun=normalize(vec3(solar.x,max(.09,solar.y),solar.z));
     if(solar.y<-.05)sun=-solar.xyz;
-    sunRGB=mix(vec3(.046,.075,.147),mix(vec3(2.7,1.29,.50),vec3(2.05,1.92,1.67),noon),day)*(1.-storm*.99);
+    sunRGB=mix(vec3(.046,.075,.147),2.54*airTransmittance(solar.y+.024),day)*(1.-storm*.85);
     if(kind==1){color=vec4(haze(lake(V,dist)*paint.rgb,V,dist),1);return;}
     vec2 tc=uv;
     if(kind==6)tc*=.235;
     vec4 texel=painted?texture(diffuse,tc):vec4(1.);
     if(texel.a*vertexColor.a*opacity.x<opacity.y)discard;
     vec3 albedo=paint.rgb*vertexColor.rgb*tint*texel.rgb;
+    if(kind==15 && paint.a<-.04)albedo=vec3(.62,.46,.32)*paint.rgb;
     vec2 factors=maps.x!=0?texture(mrTex,uv).gb:vec2(1);
     float metallic=params.x*factors.y;
     vec3 normal=normalize(N);
@@ -203,10 +211,13 @@ void main(){
     vec3 reflected=reflect(-V,n);
     vec3 env=skyLight(reflected,rough);
     vec3 c=lighting(albedo,metallic,rough,n,V,sun,direct,ambient,env*ao*(1.-.6*rough))+glow(uv);
+    indirect=albedo*(1.-metallic)*ambient*exp(-dist*(.0015+.0045*weather.x+.006*weather.y+.023*weather.z));
     if(autoPaint||kind==14||kind==6){
         if(kind==6&&wet>.01&&pass==0){
             vec2 q=gl_FragCoord.xy/resolution+(n.xz-normal.xz)*vec2(.066,.24);
-            vec3 road=texture(opaqueColor,q).rgb;
+            vec2 streak=vec2(.0009,.006)*(1.3-damp*.6);
+            vec3 road=texture(opaqueColor,q).rgb*.4;
+            for(int j=1;j<=3;j++)road+=.1*(texture(opaqueColor,q+streak*j).rgb+texture(opaqueColor,q-streak*j).rgb);
             env=mix(road,env,smoothstep(18.,58.,dist));
         }
         if(autoPaint||kind==14){
@@ -231,7 +242,10 @@ void main(){
         if(kind==6){
             float shine=pow(max(0.,dot(normalize(vec3(.1,1.,.1)),n)),2.);
             float cones=exp(-pow(abs(abs(side)-.62)/.41,2.))*exp(-abs(longitudinal+2.25)*.37);
-            c+=vec3(.95,.014,.006)*cones*(.12+heading.w*.67)*(wet+.15)*shine;
+            float back=-longitudinal-2.2;
+            float track=abs(abs(side)-.71)/(.105+.037*max(back,0.));
+            float streak=exp(-track*track)*smoothstep(-.35,.18,back)*exp(-max(0.,back)*.52);
+            c+=vec3(1.,.012,.003)*(cones*.22+streak*(.78+1.6*heading.w))*(wet+.05)*shine*(.5+.7*damp);
 
         }
     }

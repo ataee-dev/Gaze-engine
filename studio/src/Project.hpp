@@ -13,6 +13,13 @@ struct Transform {
     V position{}, rotation{}, scale{1};
     glm::mat4 matrix() const;
 };
+struct Collider {
+    int mode=0, shape=0, group=0, mask=255;
+    V half{.5f};
+    float mass=10, friction=.58f, bounce=.2f, damping=.05f;
+    bool sensor=false,ccd=false;
+    bool operator==(const Collider&)const=default;
+};
 struct Actor {
     int id = 0, source = -1, parent = 0;
     std::string name;
@@ -20,6 +27,7 @@ struct Actor {
     V pivot{}, tint{1};
     float rough = 0;
     Transform transform;
+    Collider collider;
 };
 enum Ease { Linear, Smooth, Hold, Spline };
 struct Shot {

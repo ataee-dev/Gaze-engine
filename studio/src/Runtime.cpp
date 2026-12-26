@@ -12,7 +12,58 @@
 #else
 #include <dlfcn.h>
 #endif
+#ifdef GAZE_PHYSICS
+#include "World.hpp"
+#include <unordered_map>
+#endif
 namespace gaze {
+#ifdef GAZE_PHYSICS
+struct Simulation {
+    physics::World world;
+    std::unordered_map<int, physics::Id> bodies;
+    std::unordered_map<physics::Id, int> actors;
+    std::unordered_map<int, V> forces;
+    double remainder = 0;
+    std::unordered_map<int, Collider> definitions;
+    bool matches(const Frame &f) const {
+        size_t count = 0;
+        for (auto &a : f.actors)
+            if (a.enabled && !a.parent && a.collider.mode) {
+                if (!definitions.contains(a.id) || definitions.at(a.id) != a.collider)
+                    return false;
+                ++count;
+            }
+        return count == definitions.size();
+    }
+    static physics::Pose pose(const Transform &t) {
+        return {t.position, glm::quat(glm::radians(t.rotation))};
+    }
+    explicit Simulation(const Frame &f) {
+        for (auto &a : f.actors) {
+            auto &c = a.collider;
+            if (!c.mode || a.parent || !a.enabled)
+                continue;
+            definitions.emplace(a.id, c);
+            physics::Body b;
+            b.motion = physics::Motion(c.mode - 1);
+            b.shape = physics::Shape(c.shape);
+            b.pose = pose(a.transform);
+            b.half = glm::max(V(.005f), a.transform.scale * c.half);
+            b.mass = c.mass;
+            b.material = {c.friction, c.bounce};
+            b.damping = c.damping;
+            b.group = c.group;
+            b.mask = c.mask;
+            b.ccd = c.ccd;
+            b.sensor = c.sensor;
+            auto id = world.add(b);
+            bodies.emplace(a.id, id);
+            actors.emplace(id, a.id);
+        }
+        world.optimize();
+    }
+};
+#endif
 static void release(void *p) {
     if (!p)
         return;
@@ -75,9 +126,7 @@ static Actor *actor(Context *c, int id) {
                 return &a;
     return nullptr;
 }
-static bool sane(float x) {
-    return std::isfinite(x) && std::abs(x) < 100000.f;
-}
+static bool sane(float x) { return std::isfinite(x) && std::abs(x) < 100000.f; }
 static int moveActor(void *u, int id, float x, float y, float z) {
     if (auto *a = actor((Context *)u, id); a && sane(x) && sane(y) && sane(z)) {
         a->transform.position = {x, y, z};
@@ -85,9 +134,7 @@ static int moveActor(void *u, int id, float x, float y, float z) {
     }
     return 0;
 }
-static Context *context(lua_State *L) {
-    return (Context *)lua_touserdata(L, lua_upvalueindex(1));
-}
+static Context *context(lua_State *L) { return (Context *)lua_touserdata(L, lua_upvalueindex(1)); }
 static float number(lua_State *L, int i) {
     float v = float(luaL_checknumber(L, i));
     if (!sane(v))
@@ -108,6 +155,44 @@ static int api(lua_State *L) {
     if (!c->frame)
         return luaL_error(L, "Scene access requires a callback");
     auto &cam = c->frame->camera;
+#ifdef GAZE_PHYSICS
+    if (op >= 11) {
+        auto *sim = c->runtime->sim.get();
+        if (!sim) {
+            lua_pushnil(L);
+            return 1;
+        }
+        if (op == 13) {
+            float f;
+            auto id = sim->world.ray(vec(L, 1), vec(L, 4), f);
+            auto it = sim->actors.find(id);
+            if (it == sim->actors.end()) {
+                lua_pushnil(L);
+                return 1;
+            }
+            lua_pushinteger(L, it->second);
+            lua_pushnumber(L, f);
+            return 2;
+        }
+        int key = int(luaL_checkinteger(L, 1));
+        auto *a = actor(c, key);
+        if (!a || a->collider.mode != 2 || !sim->bodies.contains(key))
+            return luaL_error(L, "Expected a dynamic root body");
+        auto id = sim->bodies.at(key);
+        if (op == 11)
+            sim->world.impulse(id, vec(L, 2));
+        if (op == 12)
+            sim->forces.try_emplace(key, V(0)).first->second += vec(L, 2);
+        if (op == 14) {
+            auto v = sim->world.velocity(id);
+            lua_pushnumber(L, v.x);
+            lua_pushnumber(L, v.y);
+            lua_pushnumber(L, v.z);
+            return 3;
+        }
+        return 0;
+    }
+#endif
     if (op == 10) {
         cam.sky = {number(L, 1), number(L, 2), number(L, 3), number(L, 4), number(L, 5), number(L, 6)};
         return 0;
@@ -203,9 +288,26 @@ struct ScriptState {
             lua_pushnil(L);
             lua_setglobal(L, name);
         }
-        const char *names[] = {"log",    "offset_camera", "camera",  "grade", "position", "move",
-                               "rotate", "scale",         "visible", "tint",  "weather"};
-        for (int i = 0; i < 11; i++) {
+        const char *names[] = {"log",
+                               "offset_camera",
+                               "camera",
+                               "grade",
+                               "position",
+                               "move",
+                               "rotate",
+                               "scale",
+                               "visible",
+                               "tint",
+                               "weather"
+#ifdef GAZE_PHYSICS
+                               ,
+                               "impulse",
+                               "force",
+                               "raycast",
+                               "velocity"
+#endif
+        };
+        for (int i = 0; i < int(std::size(names)); i++) {
             lua_pushlightuserdata(L, &host);
             lua_pushinteger(L, i);
             lua_pushcclosure(L, api, 2);
@@ -261,10 +363,11 @@ struct ScriptState {
 };
 Runtime::Runtime() = default;
 Runtime::~Runtime() = default;
-bool Runtime::healthy() const {
-    return !script || !script->failed;
-}
+bool Runtime::healthy() const { return !script || !script->failed; }
 void Runtime::reset() {
+#ifdef GAZE_PHYSICS
+    sim.reset();
+#endif
     previous = -1;
     active = false;
 }
@@ -286,6 +389,21 @@ Frame Runtime::evaluate(const Project &p, float time) {
     if (time < previous)
         reset();
     float delta = active ? time - previous : 0;
+#ifdef GAZE_PHYSICS
+    if (sim && !sim->matches(f)) {
+        sim.reset();
+        delta = 0;
+    }
+    if (!sim && std::any_of(f.actors.begin(), f.actors.end(),
+                            [](auto &a) { return a.enabled && !a.parent && a.collider.mode; }))
+        sim = std::make_unique<Simulation>(f);
+    if (sim) {
+        sim->forces.clear();
+        for (auto &a : f.actors)
+            if (a.collider.mode == 2 && sim->bodies.contains(a.id))
+                a.transform.position = sim->world.pose(sim->bodies.at(a.id)).position;
+    }
+#endif
     Context c{&f, this};
     if (script)
         script->host.frame = &f;
@@ -321,6 +439,40 @@ Frame Runtime::evaluate(const Project &p, float time) {
         lua_pushnumber(L, p.duration);
         script->execute(3);
     }
+#ifdef GAZE_PHYSICS
+    if (sim) {
+        constexpr double dt = 1. / 120.;
+        sim->remainder += std::min(delta, .5f);
+        int steps = int((sim->remainder + 1e-8) / dt);
+        if (steps > 0)
+            for (auto &a : f.actors)
+                if (a.collider.mode == 3 && sim->bodies.contains(a.id))
+                    sim->world.move(sim->bodies.at(a.id), Simulation::pose(a.transform), float(steps * dt));
+        for (int i = 0; i < steps; i++) {
+            for (auto &[key, v] : sim->forces)
+                sim->world.force(sim->bodies.at(key), v);
+            sim->world.step(float(dt));
+            sim->remainder -= dt;
+            if (script)
+                for (auto &e : sim->world.contacts()) {
+                    if (e.phase == physics::Contact::Stay || !script->begin("on_collision"))
+                        continue;
+                    auto L = script->L;
+                    lua_pushinteger(L, sim->actors.at(e.a));
+                    lua_pushinteger(L, sim->actors.at(e.b));
+                    lua_pushstring(L, e.phase == physics::Contact::Enter ? "enter" : "exit");
+                    lua_pushnumber(L, e.speed);
+                    script->execute(4);
+                }
+        }
+        for (auto &a : f.actors)
+            if (a.collider.mode == 2 && sim->bodies.contains(a.id)) {
+                auto pose = sim->world.pose(sim->bodies.at(a.id));
+                a.transform.position = pose.position;
+                a.transform.rotation = glm::degrees(glm::eulerAngles(pose.rotation));
+            }
+    }
+#endif
     if (script)
         script->host.frame = nullptr;
     for (auto &module : plugins)
@@ -353,7 +505,9 @@ Frame Runtime::evaluate(const Project &p, float time) {
             a = {{x.eye[0], x.eye[1], x.eye[2]},
                  {x.target[0], x.target[1], x.target[2]},
                  x.fov,
-                 {x.exposure, x.saturation, x.warmth, x.bloom, x.focus, x.blur, x.bars, x.fade}, a.sky, a.graphics};
+                 {x.exposure, x.saturation, x.warmth, x.bloom, x.focus, x.blur, x.bars, x.fade},
+                 a.sky,
+                 a.graphics};
         }
     previous = time;
     safeCamera(f.camera);

@@ -8,6 +8,13 @@ layout(location=32) uniform vec4 dielectric;
 layout(location=33) uniform ivec3 maps;
 in vec4 tangent;
 in vec4 vertexColor;
+layout(location=120) uniform vec2 brdf[144];
+vec2 integratedBRDF(float nv,float rough){
+    vec2 p=clamp(vec2(nv,rough)*12.-.5,0.,10.999);
+    int k=int(p.x)+12*int(p.y);
+    vec2 f=fract(p);
+    return mix(mix(brdf[k],brdf[k+1],f.x),mix(brdf[k+12],brdf[k+13],f.x),f.y);
+}
 const float pi=3.14159265;
 vec3 glow(vec2 tc){
     return emission.rgb*(maps.z!=0?texture(emissionTex,tc).rgb:vec3(1));
@@ -41,7 +48,8 @@ vec3 lighting(vec3 base,float metal,float rough,vec3 n,vec3 v,vec3 l,
     vec3 spec=ggx(nh,nv,nl,rough)*f;
     vec3 result=direct*((1.-f)*diffuse/pi+spec);
     vec3 envF=f0+(max(vec3(1.-rough),f0)-f0)*pow(1.-nv,5.);
-    result+=diffuseSky*diffuse*(1.-envF)+specSky*envF;
+    vec2 ab=integratedBRDF(nv,rough);
+    result+=diffuseSky*diffuse*(1.-envF)+specSky*(f0*ab.x+ab.y);
     if(params.w>0.){
         float coat=params.w*fresnel(vec3(.04),vh).r;
         result=result*(1.-coat)+coat*(direct*ggx(nh,nv,nl,max(.08,dielectric.w))+specSky);

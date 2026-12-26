@@ -1,0 +1,1 @@
+10000 static tiles + 1000 dynamic boxes, minimum active 1000, 3 x 40 ticks at 1/120 s, 2 workers, median 12.5491 ms, p95 51.9008 ms

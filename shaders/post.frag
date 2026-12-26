@@ -3,6 +3,7 @@ layout(binding=0) uniform sampler2D frame;
 layout(binding=1) uniform sampler2D depthTex;
 layout(location=0) uniform vec4 grade;
 layout(location=1) uniform vec4 lens;
+layout(binding=3) uniform sampler2D indirectLight;
 in vec2 coord;
 out vec4 color;
 layout(location=2) uniform vec4 controls; // strength, radius, contrast, vignette
@@ -38,6 +39,47 @@ vec3 positionAt(ivec2 pixel,ivec2 size){
     return vec3((2.*(vec2(pixel)+.5)-vec2(size))*z/(quality.z*float(size.y)),-z);
 }
 vec3 closer(vec3 a,vec3 b){return abs(a.z)<abs(b.z)?a:b;}
+// Analytic integral of cos(theta - normalAngle) * sin(theta) in a view slice.
+// Integrate the two half-slices separately to account for |sin(theta)|.
+float arc(float theta,float angle){
+    return .25*(cos(angle)-cos(2.*theta-angle)+2.*theta*sin(angle));
+}
+float horizonAO(ivec2 pixel,ivec2 size,vec3 p,vec3 n,float radius,float projected,int count){
+    const float halfPi=1.57079633;
+    vec3 v=normalize(-p);
+    float visible=0.,full=0.;
+    int slices=count>=24?4:count>=16?3:2;
+    int steps=count>=16?4:3;
+    for(int i=0;i<slices;i++){
+        float phi=(float(i)+.25)*3.14159265/float(slices);
+        vec2 axis=vec2(cos(phi),sin(phi));
+        vec3 bitangent=normalize(cross(v,vec3(axis,0)));
+        vec3 tangent=cross(bitangent,v);
+        vec2 components=vec2(max(.0001,dot(n,v)),dot(n,tangent));
+        float angle=atan(components.y,components.x);
+        float len=length(components);
+        for(int side=-1;side<=1;side+=2){
+            float horizon=-1.;
+            for(int j=1;j<=steps;j++){
+                float s=float(j)/float(steps);
+                float r=max(1.,projected*s*s);
+                ivec2 at=pixel+ivec2(round(axis*(r*float(side))));
+                if(any(lessThan(at,ivec2(0)))||any(greaterThanEqual(at,size)))break;
+                vec3 delta=positionAt(at,size)-p;
+                float d=length(delta);
+                if(d<.0001||d>=radius)continue;
+                // Bias the elevation to suppress self-occlusion on nearly flat surfaces.
+                float h=dot(v,delta)/d-.045;
+                horizon=max(horizon,mix(h,-1.,smoothstep(.2*radius,radius,d)));
+            }
+            float a=float(side)*angle;
+            float limit=halfPi+a;
+            visible+=len*arc(min(acos(clamp(horizon,-1.,1.)),limit),a);
+            full+=len*arc(limit,a);
+        }
+    }
+    return 1.-clamp(controls.x*(1.-visible/max(full,.001)),0.,.65);
+}
 float occlusion(){
     int count=int(quality.x);
     if(count==0||controls.x==0.)return 1.;
@@ -51,6 +93,7 @@ float occlusion(){
     vec3 n=cross(dx,dy);
     if(dot(n,n)<1.e-16)return 1.;
     n=normalize(n);
+    if(count>=10)return horizonAO(q,size,p,n,radius,projected,count);
     float sum=0.;
     for(int i=0;i<count;i++){
         float a=float(i)*2.399963;
@@ -69,16 +112,18 @@ void main(){
     vec2 px=1./vec2(textureSize(frame,0));
     vec3 c=texture(frame,coord).rgb;
     if(coord.y<lens.z||coord.y>1.-lens.z){color=vec4(0,0,0,1);return;}
-    c=reflectedScene(antialias(c,px))*occlusion();
+    c=reflectedScene(antialias(c,px));
+    if(quality.x>0.)c-=min(c,texture(indirectLight,coord).rgb)*(1.-occlusion());
     if(lens.y>0.){
         float z=texture(depthTex,coord).r;
         float d=.09*1400./(1400.-z*(1400.-.09));
         float coc=clamp(abs(d-lens.x)/max(.1,d),0.,1.)*lens.y;
+        vec3 blurred=vec3(0);
         for(int i=1;i<=16;i++){
             float a=float(i)*2.39996;
-            c+=texture(frame,coord+px*vec2(cos(a),sin(a))*coc*sqrt(float(i)/16.)).rgb;
+            blurred+=texture(frame,coord+px*vec2(cos(a),sin(a))*coc*sqrt(float(i)/16.)).rgb;
         }
-        c/=17.;
+        c=mix(c,blurred/16.,smoothstep(.5,3.,coc));
     }
     vec3 glow=vec3(0);
     if(grade.w>0.)for(int i=0;i<16;i++){
