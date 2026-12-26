@@ -1,8 +1,35 @@
-# Gaze Engine 0.4 preview · Impact hall
+# Gaze Engine 0.4 Preview
 
-[Physics Lab, graphics, controls and remaining work](docs/Preview04.md) · [Impact clip](screenshots/Impact.mp4)
+**[Watch the impact clip · ویدئوی تخریب](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Impact.mp4)** · [Controls and features](docs/Preview04.md) · [راهنمای فارسی](packaging/Guide-fa.txt) · [Test results](docs/validation/0.4)
 
-Run `./PhysicsDemo` for the destruction lab, `./PhysicsDemo --salvage` for interactive props, or `./vesper --traffic --weather rain` for a wet-road drive. See the [Persian guide](packaging/Guide-fa.txt).
+[![Impact Hall · Two steel crates break apart under a projectile strike](screenshots/0.4/Impact.gif)](https://raw.githubusercontent.com/ataee-dev/Gaze-engine/main/screenshots/Impact.mp4)
+
+Fire a projectile into the stack in **Impact Hall**. Each broken crate releases six metal panels and 36 cargo pieces. Jolt Physics simulates the bodies at 120 Hz. The clip was recorded offline in Gaze.
+
+در **سالن برخورد** به جعبه‌ها شلیک کنید یا در **محوطهٔ ضایعات** بشکه‌ها و لاستیک‌ها را بردارید و پرتاب کنید. با کلیک راست جسم را بگیرید و با کلیک چپ پرتاب کنید. برای بازنشانی صحنه کلید R را بزنید.
+
+| Scene | Windows | Linux |
+| --- | --- | --- |
+| Impact Hall · تخریب | `PhysicsDemo.exe` | `./PhysicsDemo` |
+| Salvage · ضایعات | `Play-Salvage.cmd` | `./PhysicsDemo --salvage` |
+| Vesper · جادهٔ بارانی | `Vesper.exe --weather rain --traffic` | `./vesper --weather rain --traffic` |
+| Studio · ویرایشگر | `Edit-Lab.cmd` | `./gaze-studio --map assets/Lab.glb --project studio/projects/Lab.gaze` |
+
+## Rendered in Gaze · تصاویر واقعی موتور
+
+| Vesper Pass · باران | Solis Fjord · غروب |
+| --- | --- |
+| [![Wet road and pace cars](screenshots/0.4/Vesper.png)](screenshots/0.4/Vesper.png) | [![Sunset over the fjord](screenshots/0.4/Solis.png)](screenshots/0.4/Solis.png) |
+| **Salvage · محوطهٔ ضایعات** | **Atelier · نورپردازی داخلی** |
+| [![Interactive salvage yard](screenshots/0.4/Salvage.png)](screenshots/0.4/Salvage.png) | [![Interior lighting](screenshots/0.4/Atelier.png)](screenshots/0.4/Atelier.png) |
+| **Impact Hall · برخورد** | **After the strike · فروپاشی** |
+| [![Projectile impact](screenshots/0.4/Impact.png)](screenshots/0.4/Impact.png) | [![Falling crates](screenshots/0.4/Collapse.png)](screenshots/0.4/Collapse.png) |
+| **Vesper GT · خودرو** | **Gaze Studio · پروژهٔ فیزیک** |
+| [![Vesper in the storm](screenshots/0.4/Storm.png)](screenshots/0.4/Storm.png) | [![Lab project in Studio](screenshots/0.4/Studio.png)](screenshots/0.4/Studio.png) |
+
+**Preview limitations** — The four pace cars follow scripted paths without collisions. The 14 Linux tests passed. Windows x64 binaries were exercised under Wine with software OpenGL. Native Windows GPU testing remains open.
+
+## Vesper Pass · رانندگی
 
 [Graphics preview 0.3.1 · Build, scenes, tests and limitations](docs/Upgrade.md) · [راهنمای بستهٔ ویندوز](packaging/Guide-fa.txt)
 

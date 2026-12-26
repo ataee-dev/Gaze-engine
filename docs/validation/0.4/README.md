@@ -1,6 +1,6 @@
 # Gaze 0.4 preview validation
 
-The Linux Release build used GCC 14 and Mesa 25.0.7 llvmpipe with a four-CPU quota. The Windows build was cross-compiled with MinGW-w64 GCC 14 POSIX and statically linked runtimes. Native MSVC, Windows 10 and 11, physical GPUs, live input and speaker playback were unavailable. No versioned GitHub release was created.
+The Linux Release build used GCC 14 and Mesa 25.0.7 llvmpipe with a four-CPU quota. The Windows build was cross-compiled with MinGW-w64 GCC 14 POSIX and statically linked runtimes. Native MSVC, Windows 10 and 11, physical GPUs, live input and speaker playback were unavailable.
 
 All 14 Linux CTest cases passed, including collision and rewind, two-frame export, shader execution, physics impact, plugin load, driving, audio generation and visibility equivalence. BoxTextured.gltf and a data-URI variant loaded with one primitive and one image each. The GL tests exercise rendering and check for errors. They do not measure TAA ghosting or establish photometric accuracy.
 
