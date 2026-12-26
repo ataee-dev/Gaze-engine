@@ -1,4 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
+# Join-Path and command-line suffixes can produce mixed Windows separators.
+file(TO_CMAKE_PATH "${STAGE}" STAGE)
+file(TO_CMAKE_PATH "${OUTPUT}" OUTPUT)
 if(NOT EXISTS "${STAGE}/PhysicsDemo.exe" OR NOT IS_ABSOLUTE "${OUTPUT}")
   message(FATAL_ERROR "Pass absolute paths for STAGE and OUTPUT")
 endif()
@@ -24,6 +27,9 @@ if(WIN32)
 else()
   set(flag "-")
 endif()
-execute_process(COMMAND "${NSIS}" "${flag}V2" "${flag}DSTAGE=${STAGE}" "${flag}DOUTPUT=${OUTPUT}"
-    "${flag}DMANIFEST=${manifest}" "${CMAKE_CURRENT_LIST_DIR}/Setup.nsi" COMMAND_ERROR_IS_FATAL ANY)
+foreach(path IN ITEMS STAGE OUTPUT manifest)
+  cmake_path(NATIVE_PATH ${path} NORMALIZE native_${path})
+endforeach()
+execute_process(COMMAND "${NSIS}" "${flag}V2" "${flag}DSTAGE=${native_STAGE}" "${flag}DOUTPUT=${native_OUTPUT}"
+    "${flag}DMANIFEST=${native_manifest}" "${CMAKE_CURRENT_LIST_DIR}/Setup.nsi" COMMAND_ERROR_IS_FATAL ANY)
 file(REMOVE "${manifest}")
