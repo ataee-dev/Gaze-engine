@@ -8,6 +8,10 @@ layout(location=7) in vec4 colorFactor;
 flat out vec4 paint;
 out vec3 P,N;
 out vec2 uv;
+layout(location=8) in vec4 meshTangent;
+layout(location=9) in vec4 meshColor;
+out vec4 tangent;
+out vec4 vertexColor;
 layout(location=10) uniform float time;
 layout(location=12) uniform int kind;
 layout(location=18) uniform vec4 weather;
@@ -26,6 +30,8 @@ void main(){
         swell(vec2(.96,-.28),.65,.042*wind);
         swell(vec2(.28,.96),.87,.024*wind);
     }
+    tangent=vec4(mat3(model)*meshTangent.xyz,meshTangent.w*sign(determinant(mat3(model))));
+    vertexColor=meshColor;
     uv=coord;paint=colorFactor;
     gl_Position=vp*vec4(P,1);
 }

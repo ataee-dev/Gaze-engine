@@ -208,6 +208,7 @@ struct Hud {
 int main(int argc, char **argv) try {
     int w = 1280, h = 720, id = 1, climate = 0, frames = 1, fps = 24;
     float hour = 17.25f, seconds = 0, meters = 0;
+    int quality=-1;
     bool hud = true, demo = false, cycle = false, full = false;
     fs::path file, wav;
     bool muted = false;
@@ -218,7 +219,8 @@ int main(int argc, char **argv) try {
                 throw std::runtime_error("Missing argument " + flag);
             return std::string(argv[i]);
         };
-        if (flag == "--capture")
+        if (flag == "--quality") quality=qualityIndex(next());
+        else if (flag == "--capture")
             file = fs::absolute(next());
         else if (flag == "--size") {
             w = std::stoi(next());
@@ -282,7 +284,7 @@ int main(int argc, char **argv) try {
     display.start(w, h, !file.empty());
     Map data("assets/Vesper.glb");
     Model model(data);
-    auto renderer = createOpenGL(data, {!full, true});
+    auto renderer = createOpenGL(data, {!full, true, quality});
     Hud overlay;
     overlay.enabled = hud;
     auto draw = [&](bool pause, bool help, float best) {

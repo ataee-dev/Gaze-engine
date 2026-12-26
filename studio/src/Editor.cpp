@@ -612,6 +612,21 @@ struct Editor {
             changed |= SliderFloat("Snow cover", &a.cover, 0, 1, "%.2f");
             Separator();
         }
+        if (CollapsingHeader("Graphics")) {
+            auto &o=c.graphics;
+            int preset=o.quality+1;
+            if(Combo("Quality",&preset,"Default\0Low\0Medium\0High\0Ultra\0Cinematic\0")){
+                o.quality=preset-1;
+                changed=true;
+            }
+            changed |= SliderFloat("Occlusion",&o.ao,0,2);
+            changed |= SliderFloat("AO radius",&o.radius,.05f,4,"%.2f m");
+            changed |= SliderFloat("Contrast",&o.contrast,.5f,1.5f);
+            changed |= SliderFloat("Vignette",&o.vignette,0,1.5f);
+            changed |= SliderFloat("Turbidity",&o.water,.1f,4);
+            Text("CPU submission %.2f ms",stats.cpuMs);
+            if(stats.gpuMs>=0) Text("GPU %.2f ms",stats.gpuMs);
+        }
         title("LENS & COLOR");
         auto &g = c.grade;
         changed |= SliderFloat("Exposure", &g.exposure, -3, 3, "%.2f EV");

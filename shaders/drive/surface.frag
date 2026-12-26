@@ -16,7 +16,8 @@ layout(location=16) uniform bool bump;
 in vec3 P,N;
 flat in vec4 paint;
 in vec2 uv;
-out vec4 color;
+layout(location=0) out vec4 color;
+layout(location=1) out vec4 geometry;
 layout(location=17) uniform vec4 solar;
 layout(location=18) uniform vec4 weather;
 layout(location=19) uniform vec4 car;
@@ -25,7 +26,7 @@ layout(location=21) uniform vec4 surfaceState;
 layout(binding=2) uniform sampler2D hdr;
 layout(binding=5) uniform sampler2D waves;
 layout(binding=6) uniform sampler2D tracks;
-layout(binding=7) uniform sampler2D puddles;
+
 layout(location=22) uniform int lightCount;
 layout(location=23) uniform vec3 lamps[6];
 float day,noon,storm,wet,snow;
@@ -39,16 +40,8 @@ float noise(vec2 p){
     vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
     return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
 }
-float visibility(vec3 n){
-    vec3 q=(lightVP*vec4(P+n*.032,1.)).xyz*.5+.5;
-    float edge=max(abs(q.x-.5),abs(q.y-.5));
-    if(edge>.495)return .88;
-    float v=0.;
-    vec2 stepSize=1./vec2(textureSize(shadows,0));
-    for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)
-        v+=texture(shadows,vec3(q.xy+stepSize*vec2(x,y),q.z-.000067));
-    return mix(v/9.,.88,smoothstep(.42,.495,edge));
-}
+#include "material.glsl"
+#include "shadow.glsl"
 vec3 mappedNormal(vec3 n){
     vec3 a=dFdx(P),b=dFdy(P);
     vec2 t=dFdx(uv),s=dFdy(uv);
@@ -56,12 +49,17 @@ vec3 mappedNormal(vec3 n){
     vec3 T=i*t.x+j*s.x, B=i*t.y+j*s.y;
     float k=inversesqrt(max(1.e-16,max(dot(T,T),dot(B,B))));
     vec3 map=texture(normalTex,uv).xyz*2.-1.;
+    map.xy*=params.y;
+    if(abs(tangent.w)>.5){
+        T=normalize(tangent.xyz-n*dot(n,tangent.xyz));
+        return normalize(mat3(T,cross(n,T)*sign(tangent.w),n)*map);
+    }
     return normalize(mat3(T*k,B*k,n)*map);
 }
 float sat(float v){return clamp(v,0.,1.);}
-vec3 skyLight(vec3 d){
+vec3 skyLight(vec3 d,float rough){
     float angle=atan(d.x,-d.z)-atan(solar.x,-solar.z);
-    vec3 sky=textureLod(hdr,vec2(.609+angle*.159155,.51-asin(clamp(d.y,-.999,.999))*.31831),2.6).rgb*.147;
+    vec3 sky=textureLod(hdr,vec2(.609+angle*.159155,.51-asin(clamp(d.y,-.999,.999))*.31831),rough*float(textureQueryLevels(hdr)-1)).rgb*.147;
     sky=mix(sky,mix(vec3(.64,.81,1.),vec3(.09,.24,.51),sqrt(sat(d.y))),noon);
     sky=mix(sky,vec3(.26,.34,.43),storm*.89);
     float rim=smoothstep(-.16,.11,d.y);
@@ -72,6 +70,7 @@ vec2 slope(vec2 p){
     return vec2(texture(waves,p+vec2(e,0)).r-texture(waves,p-vec2(e,0)).r,
         texture(waves,p+vec2(0,e)).r-texture(waves,p-vec2(0,e)).r);
 }
+#include "water.glsl"
 vec3 lake(vec3 V,float dist){
     vec2 p=P.xz;
     vec2 wave=vec2(0);
@@ -90,6 +89,8 @@ vec3 lake(vec3 V,float dist){
     vec3 base=vec3(.008,.113,.132)*(.85+.28*wave.x)*(.07+.93*day);
     vec3 n=normalize(vec3(wave.x*.16,1,wave.y*.13));
     vec3 sparkle=sunRGB*pow(sat(dot(reflect(-V,n),sun)),580.)*2.7;
+    base=lakeScatter(base,wave,dist);
+    geometry=vec4(normalize(vec3(.12*wave.x,1.,.1*wave.y)),.17);
     return mix(base,r*vec3(.78,.93,1.),.26+.7*fresnel)+sparkle;
 }
 vec3 headlights(vec3 offset,float along,vec3 right){
@@ -139,8 +140,10 @@ void main(){
     vec2 tc=uv;
     if(kind==6)tc*=.235;
     vec4 texel=painted?texture(diffuse,tc):vec4(1.);
-    if(kind==2&&texel.a<.245)discard;
-    vec3 albedo=paint.rgb*tint*pow(texel.rgb,vec3(2.2));
+    if(texel.a*vertexColor.a*opacity.x<opacity.y)discard;
+    vec3 albedo=paint.rgb*vertexColor.rgb*tint*texel.rgb;
+    vec2 factors=maps.x!=0?texture(mrTex,uv).gb:vec2(1);
+    float metallic=params.x*factors.y;
     vec3 normal=normalize(N);
     if(dot(normal,V)<0.)normal=-normal;
     vec3 n=bump?mappedNormal(normal):normal;
@@ -148,13 +151,13 @@ void main(){
     if(kind==7)albedo*=.74;
     if(kind==10)albedo*=.39;
     if(kind==15)albedo*=vec3(.76,.55,.42);
-    float ao=1.,damp=0.,powder=0.;
-    float rough=clamp(roughness+paint.a,.06,1.);
+    float ao=materialAO(uv),damp=0.,powder=0.;
+    float rough=clamp(roughness*factors.x+paint.a,.06,1.);
     vec3 delta=P-car.xyz;
     vec3 right=normalize(cross(heading.xyz,vec3(0,1,0)));
     float longitudinal=dot(delta,heading.xyz),side=dot(delta,right);
     bool autoPaint=kind==15;
-    bool metal=kind==10||kind==19||kind==14||autoPaint;
+    bool metal=metallic>.01;
     if(kind==6){
         float x=abs(uv.x);
         float lane=1.-smoothstep(.59,1.13,abs(abs(x-2.27)-.85));
@@ -190,28 +193,23 @@ void main(){
     rough=mix(rough,.82,powder);
     float vis=visibility(normal);
     float nl=max(dot(n,sun),0.);
-    float nv=max(dot(n,V),.01);
-    vec3 H=normalize(V+sun);
-    float nh=max(dot(n,H),0.);
-    float a2=pow(rough,4.);
-    float denominator=nh*nh*(a2-1.)+1.;
-    float D=a2/(3.14159*denominator*denominator);
-    float k=(rough+1.)*(rough+1.)*.125;
-    float F=.04+.96*pow(1.-max(dot(V,H),0.),5.);
-    float spec=min(15.,D*F/(4.*mix(nv,1.,k)*mix(nl,1.,k)));
-    vec3 direct=sunRGB*vis*nl;
+    float nv=clamp(dot(n,V),0.,1.);
+    metallic*=1.-powder;
+    rough=filteredRoughness(n,rough);
+    geometry=vec4(n,rough);
+    vec3 direct=sunRGB*vis*nl*pi;
     vec3 sky=mix(vec3(.041,.071,.135),mix(vec3(.33,.42,.59),vec3(.48,.58,.69),storm),day);
     vec3 ambient=mix(sky*vec3(.44,.33,.23),sky,n.y*.5+.5)*ao;
-    vec3 c=albedo*(ambient+direct)+direct*spec;
-    if(metal||kind==6||kind==11){
-        vec3 reflected=reflect(-V,n);
-        vec3 env=skyLight(reflected);
+    vec3 reflected=reflect(-V,n);
+    vec3 env=skyLight(reflected,rough);
+    vec3 c=lighting(albedo,metallic,rough,n,V,sun,direct,ambient,env*ao*(1.-.6*rough))+glow(uv);
+    if(autoPaint||kind==14||kind==6){
         if(kind==6&&wet>.01&&pass==0){
             vec2 q=gl_FragCoord.xy/resolution+(n.xz-normal.xz)*vec2(.066,.24);
-            vec3 road=texture(puddles,q).rgb;
+            vec3 road=texture(opaqueColor,q).rgb;
             env=mix(road,env,smoothstep(18.,58.,dist));
         }
-        if(autoPaint||kind==14||kind==19){
+        if(autoPaint||kind==14){
             // Approximate the horizon of the forest in the clear coat.
             float rad=atan(reflected.z,reflected.x);
             float ridge=.16+.18*noise(vec2(rad*8.,2.))+.16*noise(vec2(rad*47.,5.));
@@ -222,7 +220,7 @@ void main(){
                 c+=albedo*(.035+.14*canopy)*day;
             }
         }
-        float factor=kind==6?wet*.12+.83*damp:kind==19?.84:kind==14?.64:kind==10?.17:kind==11?.046:.49;
+        float factor=kind==6?wet*.12+.83*damp:kind==14?.64:.32;
         float fres=.14+.86*pow(1.-sat(nv),2.6);
         c+=env*factor*fres*(1.-powder)*ao;
         if(autoPaint)c+=vec3(1.,.23,.035)*pow(1.-sat(nv),2.)*day*.114;

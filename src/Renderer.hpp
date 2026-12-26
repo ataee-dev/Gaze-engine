@@ -1,6 +1,7 @@
 #pragma once
-#include "Map.hpp"
 #include "Atmosphere.hpp"
+#include "Graphics.hpp"
+#include "Map.hpp"
 #include <memory>
 struct Grade {
     bool operator==(const Grade &) const = default;
@@ -13,17 +14,25 @@ struct Placement {
     glm::vec4 color;
     bool operator==(const Placement &) const = default;
 };
+struct Graphics {
+    float ao = .65f, radius = .72f, contrast = 1, vignette = .6f, water = 1;
+    int quality = -1;
+    bool operator==(const Graphics &) const = default;
+};
 struct Camera {
     bool operator==(const Camera &) const = default;
     glm::vec3 eye, target;
     float fov;
     Grade grade{};
     SkyKey sky{};
+    Graphics graphics{};
 };
 struct Settings {
     bool balanced = false, cull = true;
+    int quality = -1;
 };
 struct Stats {
+    double cpuMs = 0, gpuMs = -1;
     size_t draws = 0, instances = 0, submitted = 0, triangles = 0;
 };
 class Renderer {

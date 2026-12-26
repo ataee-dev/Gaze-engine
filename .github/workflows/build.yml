@@ -1,0 +1,24 @@
+name: Build and verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./package-windows.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gaze-Windows-x64
+          path: out/Gaze-Windows-x64.zip
+          if-no-files-found: error
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1-mesa-dri ffmpeg libglfw3-dev
+      - run: cmake --preset linux -DBUNDLED_GLFW=OFF && ./build-linux.sh
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"

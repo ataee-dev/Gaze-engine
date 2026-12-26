@@ -1,0 +1,429 @@
+{
+  "actors": [
+    {
+      "enabled": true,
+      "id": 1,
+      "name": "Concrete yard",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 2,
+      "name": "Rolling doors",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 3,
+      "name": "Scrap bins",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 4,
+      "name": "Offcuts",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 5,
+      "name": "Oil drums",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 4,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 6,
+      "name": "Tire stacks",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 5,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 7,
+      "name": "Appliances",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 6,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 8,
+      "name": "GT body",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 7,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 9,
+      "name": "GT wheel -1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 8,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 10,
+      "name": "GT wheel 1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 9,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cues": [],
+  "duration": 8,
+  "format": 2,
+  "fps": 24,
+  "motion": [],
+  "script": "",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.1,
+          2.05,
+          7.36
+        ],
+        "fov": 46,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.25,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          0,
+          1.74,
+          -0.8
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 0.0
+    },
+    {
+      "camera": {
+        "eye": [
+          1.1,
+          2.33,
+          6.8100000000000005
+        ],
+        "fov": 46,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.25,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          0,
+          1.74,
+          -0.8
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 8
+    }
+  ],
+  "title": "Salvage"
+}

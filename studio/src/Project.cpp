@@ -19,14 +19,16 @@ void from_json(const json &j, vec3 &v) {
 } // namespace glm
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Grade, exposure, saturation, warmth, bloom, focus, blur, bars, fade)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(SkyKey, hour, rain, snow, fog, wet, cover)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Graphics, ao, radius, contrast, vignette, water, quality)
 static void to_json(json &j, const Camera &c) {
-    j = {{"eye", c.eye}, {"target", c.target}, {"fov", c.fov}, {"grade", c.grade}, {"sky", c.sky}};
+    j = {{"eye", c.eye}, {"target", c.target}, {"fov", c.fov}, {"grade", c.grade}, {"sky", c.sky}, {"graphics", c.graphics}};
 }
 static void from_json(const json &j, Camera &c) {
     j.at("eye").get_to(c.eye);
     j.at("target").get_to(c.target);
     j.at("fov").get_to(c.fov);
     j.at("grade").get_to(c.grade);
+    c.graphics=j.value("graphics",Graphics{});
     c.sky = j.value("sky", SkyKey{});
 }
 namespace gaze {
@@ -142,6 +144,13 @@ void safeCamera(Camera &c) {
         c.target.z = c.eye.z - .01f;
     auto &g = c.grade;
     auto clamp = [](float &f, float lo, float hi) { f = finite(f) ? std::clamp(f, lo, hi) : lo; };
+    auto &o=c.graphics;
+    clamp(o.ao,0,2);
+    clamp(o.radius,.05f,4);
+    clamp(o.contrast,.5f,1.5f);
+    clamp(o.vignette,0,1.5f);
+    clamp(o.water,.1f,4);
+    o.quality=std::clamp(o.quality,-1,4);
     clamp(c.sky.hour, 0, 24);
     for (auto val : {&c.sky.rain, &c.sky.snow, &c.sky.fog, &c.sky.wet, &c.sky.cover})
         clamp(*val, 0, 1);
@@ -258,6 +267,14 @@ Camera Project::camera(float t) const {
         throw std::runtime_error("Missing camera key");
     Camera c{};
 #define SAMPLE(field) c.field = interpolate(shots, t, [](const Shot &s) { return s.camera.field; })
+    SAMPLE(graphics.ao);
+    SAMPLE(graphics.radius);
+    SAMPLE(graphics.water);
+    SAMPLE(graphics.contrast);
+    SAMPLE(graphics.vignette);
+    const Shot *key=&shots.front();
+    for(auto &s:shots) if(s.time<=t && (key->time>t || s.time>=key->time)) key=&s;
+    c.graphics.quality=key->camera.graphics.quality;
     SAMPLE(eye);
     SAMPLE(target);
     SAMPLE(fov);

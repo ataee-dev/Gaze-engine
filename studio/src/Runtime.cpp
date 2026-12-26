@@ -5,7 +5,9 @@
 #include <cstring>
 #include <lua.hpp>
 #ifdef _WIN32
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #else
 #include <dlfcn.h>
@@ -351,7 +353,7 @@ Frame Runtime::evaluate(const Project &p, float time) {
             a = {{x.eye[0], x.eye[1], x.eye[2]},
                  {x.target[0], x.target[1], x.target[2]},
                  x.fov,
-                 {x.exposure, x.saturation, x.warmth, x.bloom, x.focus, x.blur, x.bars, x.fade}};
+                 {x.exposure, x.saturation, x.warmth, x.bloom, x.focus, x.blur, x.bars, x.fade}, a.sky, a.graphics};
         }
     previous = time;
     safeCamera(f.camera);

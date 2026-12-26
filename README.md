@@ -1,5 +1,7 @@
 # Gaze Engine 0.3 · Vesper Pass
 
+[Graphics preview 0.3.1 · Build, scenes, tests and limitations](docs/Upgrade.md) · [راهنمای بستهٔ ویندوز](packaging/Guide-fa.txt)
+
 [![Vesper GT on the mountain road · مسیر کوهستانی](screenshots/Vesper-GT.jpg)](screenshots/Vesper-4K.jpg)
 <a href="screenshots/Vesper-Rain.jpg"><img src="screenshots/Vesper-Rain.jpg" alt="Rain · باران" width="49%"></a>
 <a href="screenshots/Vesper-Snow.jpg"><img src="screenshots/Vesper-Snow.jpg" alt="Snow · برف" width="49%"></a>

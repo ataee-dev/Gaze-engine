@@ -4,7 +4,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#ifdef _WIN32
+#if defined(_WIN32) && defined(GAZE_HOST)
+#define GAZE_EXPORT
+#elif defined(_WIN32)
 #define GAZE_EXPORT __declspec(dllexport)
 #else
 #define GAZE_EXPORT __attribute__((visibility("default")))

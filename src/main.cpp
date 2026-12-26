@@ -10,7 +10,8 @@ int main(int argc, char **argv) try {
                 throw std::runtime_error("Missing argument");
             return argv[i];
         };
-        if (arg == "--capture")
+        if (arg == "--quality") options.quality=qualityIndex(next());
+        else if (arg == "--capture")
             file = fs::absolute(next());
         else if (arg == "--size") {
             w = std::stoi(next());

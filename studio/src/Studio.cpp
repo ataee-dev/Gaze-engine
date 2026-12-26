@@ -61,7 +61,8 @@ int main(int argc, char **argv) try {
                 throw std::runtime_error("Missing argument for " + arg);
             return std::string(argv[i]);
         };
-        if (arg == "--ui-shot")
+        if (arg == "--quality") settings.quality=qualityIndex(next());
+        else if (arg == "--ui-shot")
             ui = fs::absolute(next());
         else if (arg == "--export")
             out = fs::absolute(next());

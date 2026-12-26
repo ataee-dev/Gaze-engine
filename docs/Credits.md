@@ -39,3 +39,7 @@ The GT body, wheels, lighting fixtures, terrain and track were built for this pr
 - [Grass Ground](https://polyhaven.com/a/grass_ground)
 
 The engine, exhaust, road, collision and rain sounds are synthesized in drive/Audio.cpp. Playback and WAV output use [miniaudio 0.11.21](https://github.com/mackron/miniaudio/tree/0.11.21), public domain or MIT-0. See the notice at the end of third_party/miniaudio.h. The Studio film uses the original Solis cue at a slower tempo.
+
+## Graphics preview
+Atelier and Salvage use original generated geometry and the existing Vesper GT.
+The generators reuse the CC0 Weathered Planks and Asphalt 02 textures credited above.

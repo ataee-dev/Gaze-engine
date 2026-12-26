@@ -18,6 +18,8 @@ int main(int argc, char **argv) try {
                {6, {{9, 1, 0}, {0, 0, -1}, 90}, Spline}};
     verify(p.camera(2).fov == 50 && p.camera(5).fov == 60 && p.camera(6).fov == 90, "keyframes");
     p.shots[1].camera.sky.rain = 1;
+    p.shots[1].camera.graphics.quality = 3;
+    p.shots[1].camera.graphics.radius = 1.25f;
     verify(p.camera(2).sky.rain == .5f, "weather interpolation");
     p.cues = {{1, 2, "First light", "dusk"}};
     verify(p.captions(1) == "First light" && p.captions(3).empty() &&
@@ -30,6 +32,7 @@ int main(int argc, char **argv) try {
     auto file = fs::path(argv[2]) / "test.gaze";
     p.save(file);
     p = Project::read(file);
+    verify(p.camera(4).graphics.quality == 3 && p.shots[1].camera.graphics.radius == 1.25f, "graphics reload");
     verify(p.shots[1].camera.sky.rain == 1 && p.shots.size() == 3, "reload");
     History h;
     h.push(p);
