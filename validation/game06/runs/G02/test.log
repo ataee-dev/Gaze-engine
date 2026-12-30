@@ -1,0 +1,28 @@
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/g06/dev
+[0/2] Re-checking globbed directories...
+[1/3] Building CXX object studio/CMakeFiles/game-tests.dir/__/tests/Game06.cpp.o
+[2/3] Linking CXX executable studio/game-tests
+C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed
+C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed
+C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick
+C04 two variants retain independent nested overrides after base changes, cycle rejected
+C05 async load committed, corrupt scene and cancelled replacement preserved current scene
+C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and extension data. Dangling actor rejected
+C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates
+C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency checked
+C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner
+C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified
+C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption passed
+C12 configuration defaults, alternative keys and invalid save ID verified
+Lua compiled
+left enabled
+left 2
+right enabled
+right 5
+Signal open
+left destroyed
+right 10
+G01 independent copies of one module received different properties. Signal removed only one instance
+G02 all six callbacks on reopened scene containing typed properties passed
