@@ -80,6 +80,12 @@ Actor *Project::find(int id) {
     return nullptr;
 }
 void Project::erase(int id) {
+    auto game=json::parse(gameData);
+    if(game.contains("entities")){
+        auto &list=game.at("entities").get_ref<json::array_t &>();
+        std::erase_if(list,[&](auto &e){return id==e.value("actor",0);});
+        gameData=game.dump();
+    }
     for(auto &e:effects)if(e.parent==id)e.parent=0;
     for (auto &a : actors)
         if (a.parent == id)

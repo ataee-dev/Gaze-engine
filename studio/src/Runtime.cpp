@@ -593,7 +593,8 @@ void GameHost::update(Frame &f,float time,float delta,Runtime &runtime){
     size_t count=events.size();
     while(count--){
         auto signal=std::move(events.front());events.pop_front();
-        runtime.log("Signal "+signal.topic);
+        if(runtime.messages.empty() || runtime.messages.back()!="Signal "+signal.topic)
+            runtime.log("Signal "+signal.topic);
         for(auto &item:scripts)if(item.enabled && !item.remove && item.vm->begin("on_signal")){
             auto &s=*item.vm;
             lua_pushstring(s.L,signal.topic.c_str());
@@ -620,7 +621,7 @@ bool Runtime::compileProject(const Project &p,bool persistence){
         if(data.contains("signals"))host->types=data.at("signals").get<decltype(host->types)>();
         host->storage.file=host->config.saveFile();
         host->writable=persistence && !host->storage.file.empty();
-        if(host->writable && fs::exists(host->storage.file)){
+        if(host->writable && (fs::exists(host->storage.file) || fs::exists(host->storage.file.string()+".bak"))){
             try{host->saved=host->storage.load();}catch(const std::exception&){log("Save corrupt, starting with defaults");}
         }
         for(auto &[key,codes]:host->config.actions){
@@ -652,6 +653,12 @@ bool Runtime::compileProject(const Project &p,bool persistence){
             lua_pushinteger(vm->L,owner);lua_setglobal(vm->L,"self_id");
             lua_pushstring(vm->L,id.c_str());lua_setglobal(vm->L,"self_uuid");
             if(!vm->init(source))return false;
+            for(auto name:{"on_update","on_signal","on_enable","on_disable","on_destroy","on_fixed_update"}){
+                lua_getglobal(vm->L,name);
+                bool ok=lua_isnil(vm->L,-1) || lua_isfunction(vm->L,-1);
+                lua_pop(vm->L,1);
+                if(!ok)throw std::invalid_argument(std::string(name)+" must be callable");
+            }
             host->scripts.push_back({h,std::move(vm),false,spec.value("enabled",true)});
         }
         if(!compile(p.script))return false;

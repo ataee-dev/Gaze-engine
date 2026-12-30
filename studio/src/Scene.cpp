@@ -171,6 +171,7 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
             }
         }
         writeText(tmp/(windows?"Play.cmd":"Play.sh"),launch+(windows?" %*\r\n":" \"$@\"\n"));
+        if(!windows)fs::permissions(tmp/"Play.sh",fs::perms::owner_exec,fs::perm_options::add);
         copy("assets/sky.hdr",tmp/"assets/sky.hdr");
         if(p.gameData!="{}"){
             for(auto name:{"DejaVuSans.ttf","LICENSE.txt"})copy(fs::path("assets/fonts")/name,tmp/"assets/fonts"/name);
@@ -180,7 +181,15 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
             auto file=fs::canonical(name);
             Map source(file,folder.filename()!="base");
             copy(file,folder/file.filename());
-            for(auto &res:source.resources)copy(file.parent_path()/res,folder/res);
+            for(auto &res:source.resources){
+                auto path=fs::path(res).lexically_normal();
+                if(path.empty() || path.has_root_path() || *path.begin()=="..")
+                    throw std::invalid_argument("Resource leaves model folder");
+                auto absolute=fs::canonical(file.parent_path()/path);
+                auto rel=absolute.lexically_relative(file.parent_path());
+                if(rel.empty() || *rel.begin()=="..")throw std::invalid_argument("External asset symlink");
+                copy(absolute,folder/path);
+            }
             name=fs::absolute(folder/file.filename()).string();
         };
         if(!p.blank) {
@@ -189,7 +198,13 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
         }
         for(size_t i=0;i<local.models.size();i++)pack(local.models[i].file,tmp/"assets"/std::to_string(i));
         local.save(tmp/"game.gaze");
-        assemble(Project::read(tmp/"game.gaze"));
+        auto checked=Project::read(tmp/"game.gaze");
+        Runtime host;
+        if(!host.compileProject(checked))throw std::runtime_error(host.messages.back());
+        assemble(checked);
+        writeText(tmp/"README.txt",p.title+" | Gaze Studio 0.6 preview\nRun "+
+            (windows?"Play.cmd":"./Play.sh")+" from this folder. OpenGL 4.5 is required.\n"+
+            (p.gameData=="{}"?"":"Enter starts. P pauses. O opens settings at the menu. K saves. L loads. M returns from pause. ESC quits.\n"));
         fs::rename(tmp,dest);
     } catch(...) {fs::remove_all(tmp);throw;}
 }
