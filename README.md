@@ -1,3 +1,45 @@
+# Gaze Studio 0.5 Preview
+
+ویرایشگر، موتور اجرایی، انیمیشن، Lua، فیزیک Jolt، افکت‌های ذره‌ای و SDK افزونه.
+
+[Release and downloads](https://github.com/ataee-dev/Gaze-engine/releases/tag/v0.5.0-preview) · [راهنمای فارسی](docs/Studio-fa.md) · [Developer guide and limitations](docs/Studio-05.md) · [Complete renderer gallery](docs/gallery/README.md)
+
+| Download | Start after extracting the entire ZIP |
+| --- | --- |
+| [Studio + players for Windows and Linux x64](https://github.com/ataee-dev/Gaze-engine/archive/refs/tags/portable-Studio-0.5-rc1.zip) | Windows `Studio.cmd`, Linux `sh Studio.sh` |
+| [Aerofoil game for Windows x64](https://github.com/ataee-dev/Gaze-engine/archive/refs/tags/portable-Aerofoil-Windows-rc1.zip) | `Play.cmd` |
+| [Aerofoil game for Linux x64](https://github.com/ataee-dev/Gaze-engine/archive/refs/tags/portable-Aerofoil-Linux-rc1.zip) | `sh Play.sh` |
+| [Engine and editor source](https://github.com/ataee-dev/Gaze-engine/archive/refs/tags/v0.5.0-preview.zip) | CMake, C++20 |
+
+OpenGL 4.5 and x86-64 are required. Linux builds were tested on Debian 13. Windows binaries were cross-compiled with MinGW GCC 14 and have not been run on native Windows. The GitHub Linux workflow passed. The native Windows packaging workflow failed and still requires investigation. This is a developer preview. Nine selected integration tests passed. Hardware GPU budgets and the remaining renderer upgrade acceptance checks are open. Linux users opening the Studio executable directly may need `chmod +x gaze-studio GazeEngine`.
+
+The downloads above are versioned GitHub repository archives. Release attachment uploads returned HTTP 401, so the binaries are distributed through dedicated immutable tags.
+
+## Studio and game
+
+![VFX editor](screenshots/0.5/Gaze-Studio-VFX.png)
+
+![Model import and clip controls](screenshots/0.5/assets.png)
+
+![Native plugin panel](screenshots/0.5/plugins.png)
+
+![Portable project builds](screenshots/0.5/export.png)
+
+![Aerofoil gameplay capture](screenshots/0.5/airgame.png)
+
+Use Project to create a scene, Assets to import GLB or glTF and preview embedded clips, Scene to edit actors and colliders, Lua to apply scripts, VFX to tune emitters and Export to build a standalone player. Use WASD or arrows in Aerofoil and hold Space for boost. The native SDK provides frame, panel, script command, physics and render callbacks. Read the guide for compiler compatibility and extension limits.
+
+## Renderer environments
+
+![Atelier](screenshots/0.5/atelier.png)
+![Caldera](screenshots/0.5/caldera.png)
+![Vesper](screenshots/0.5/vesper.png)
+![Aurelia](screenshots/0.5/aurelia.png)
+
+[Browse every published renderer capture](docs/gallery/README.md). These include debug buffers, feature comparisons and earlier renderer output. The Aerofoil model was generated for the project. Verify individual asset licenses before redistributing imported models. Upstream asset and dependency notices remain included.
+
+---
+
 # Gaze Engine 0.4 Preview
 
 **[Windows installer · نصب ویندوز](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Setup-x64.exe)** · [Windows portable](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Windows-x64.zip) · [Linux x64](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.4.0-preview/Gaze-Linux-x64.zip) · [Release notes and checksums](https://github.com/ataee-dev/Gaze-engine/releases/tag/v0.4.0-preview)
