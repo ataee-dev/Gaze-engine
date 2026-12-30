@@ -246,6 +246,25 @@ int main(int argc, char **argv) try {
     require(scripts.healthy() && logged("left destroyed") && logged("right 10") && !logged("left 4"));
     std::cout << "G01 independent copies of one module received different properties. Signal removed only "
                  "one instance\n";
+
+    spec["modules"]["item"] = R"(
+        function on_start() log(self_uuid..' start') end
+        function on_enable() log(self_uuid..' on') end
+        function on_update(dt) log(self_uuid..' update') end
+        function on_fixed_update(step) log(self_uuid..' step') end
+        function on_disable() log(self_uuid..' off') end
+        function on_destroy() log(self_uuid..' gone') end
+    )";
+    scriptProject.gameData = spec.dump();
+    scriptProject.save(root / "instances.gaze");
+    auto reopened = Project::read(root / "instances.gaze");
+    require(reopened.gameData == scriptProject.gameData && scripts.compileProject(reopened));
+    scripts.evaluate(reopened, 0);
+    scripts.evaluate(reopened, 1.f / 60);
+    scripts.reset();
+    for (auto label : {"left start", "left on", "left update", "left step", "left off", "left gone"})
+        require(logged(label));
+    std::cout << "G02 all six callbacks on reopened scene containing typed properties passed\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

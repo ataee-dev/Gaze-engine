@@ -1,4 +1,5 @@
 #include "Editor.hpp"
+#include "World06.hpp"
 #include <glad/gl.h>
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
@@ -973,6 +974,51 @@ struct Editor {
         }
         return changed;
     }
+    bool inspectScriptComponents(int id) {
+        if(p.gameData=="{}")return false;
+        auto data=game::Json::parse(p.gameData);
+        if(!data.contains("entities"))return false;
+        bool dirtyProps=false;
+        auto lib=data.value("prefabs",game::Json::object());
+        for(auto &entry:data.at("entities")){
+            auto entity=game::instantiate(lib,entry);
+            if(entity.value("actor",0)!=id || !entity.at("components").contains("Script"))continue;
+            const auto &spec=entity.at("components").at("Script");
+            auto uuid=entity.at("uuid").get<std::string>();
+            PushID(uuid.c_str());
+            Separator();
+            Text("Lua / %s",spec.at("module").get_ref<const std::string&>().c_str());
+            TextDisabled("%.12s",uuid.c_str());
+            auto props=spec.value("properties",game::Json::object());
+            for(auto &[key,value]:props.items()){
+                bool altered=false;
+                if(value.is_boolean()){
+                    bool b=value.get<bool>();
+                    if(Checkbox(key.c_str(),&b)){value=b;altered=true;}
+                }else if(value.is_number_integer()){
+                    int n=value.get<int>();
+                    if(InputInt(key.c_str(),&n)){value=n;altered=true;}
+                }else if(value.is_number()){
+                    float f=value.get<float>();
+                    if(DragFloat(key.c_str(),&f,.05f)){value=f;altered=true;}
+                }else if(value.is_string()){
+                    auto text=value.get<std::string>();
+                    if(InputText(key.c_str(),&text)){value=text;altered=true;}
+                }
+                if(altered){
+                    entry["components"]["Script"]["properties"][key]=value;
+                    dirtyProps=true;
+                }
+            }
+            PopID();
+        }
+        if(!dirtyProps)return false;
+        auto copy=p;
+        copy.gameData=data.dump();
+        if(!rt.compileProject(copy))return false;
+        p.gameData=copy.gameData;
+        return true;
+    }
     void inspector() {
         panel("##inspector", W - R, T + 2, R, H - T - B - 4, true);
         title("INSPECTOR");
@@ -1013,6 +1059,7 @@ struct Editor {
                     EndCombo();
                 }
                 Separator();
+                changed |= inspectScriptComponents(selected);
                 title("TRANSFORM");
                 changed |= transformUI(a->transform);
                 if (changed) {
