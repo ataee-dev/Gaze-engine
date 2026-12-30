@@ -297,4 +297,23 @@ size_t Catalog::resident() const {
             count += p->size();
     return count;
 }
+
+void FixedClock::advance(double delta, const std::function<void(double)> &simulate, bool single) {
+    if (!std::isfinite(delta) || !std::isfinite(scale) || delta < 0 || scale < 0 || scale > 8)
+        throw std::invalid_argument("Invalid clock input");
+    real += delta;
+    if (paused) {
+        if (single) {
+            ++ticks;
+            simulate(seconds());
+        }
+        return;
+    }
+    fraction += std::min(delta, .25) * scale / step;
+    while (fraction + 1e-10 >= 1) {
+        fraction = std::max(0., fraction - 1);
+        ++ticks;
+        simulate(seconds());
+    }
+}
 } // namespace gaze::game

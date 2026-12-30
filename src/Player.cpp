@@ -1,5 +1,6 @@
 #include "Display.hpp"
 #include "Scene.hpp"
+#include "World06.hpp"
 
 int main(int argc, char **argv) try {
     fs::path map, project, capture;
@@ -42,6 +43,11 @@ int main(int argc, char **argv) try {
     if (window)
         glfwSetWindowTitle(window, "Gaze Engine");
     double start = window ? glfwGetTime() : 0;
+    gaze::game::FixedClock clock;
+    const bool game=gaze::game::Json::parse(scene.gameData).value("fixedStep",false);
+    double previous=start;
+    gaze::Frame frame;
+    if(game)frame=runtime.evaluate(scene,0);
     do {
         if (window) {
             glfwPollEvents();
@@ -54,12 +60,18 @@ int main(int argc, char **argv) try {
                 break;
         }
         float t = capture.empty() ? float(glfwGetTime() - start) : 0.f;
-        if (t >= scene.duration) {
+        if (!game && t >= scene.duration) {
             runtime.reset();
             start = glfwGetTime();
             t = 0;
         }
-        auto frame = runtime.evaluate(scene, t);
+        if(game){
+            double now=window?glfwGetTime():0;
+            clock.paused=window && !glfwGetWindowAttrib(window,GLFW_FOCUSED);
+            clock.advance(now-previous,[&](double seconds){frame=runtime.evaluate(scene,float(seconds));});
+            previous=now;
+            t=float(clock.seconds());
+        } else frame = runtime.evaluate(scene, t);
         if (!runtime.healthy())
             throw std::runtime_error(runtime.messages.back());
         renderer->materials(frame.materials);

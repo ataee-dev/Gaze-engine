@@ -96,4 +96,13 @@ class Catalog {
     size_t resident() const;
     const Json &manifest() const { return assets; }
 };
+
+struct FixedClock {
+    double real = 0, scale = 1, fraction = 0;
+    uint64_t ticks = 0;
+    bool paused = false;
+    static constexpr double step = 1.0 / 60;
+    double seconds() const { return ticks * step; }
+    void advance(double dt, const std::function<void(double)> &simulate, bool single = false);
+};
 } // namespace gaze::game

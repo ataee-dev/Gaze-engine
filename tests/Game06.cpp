@@ -183,6 +183,25 @@ int main(int argc, char **argv) try {
     }
     require(cat.resident() == 0);
     std::cout << "C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner\n";
+
+    for (int rate : {30, 60, 120}) {
+        FixedClock t;
+        int calls = 0;
+        auto step = [&](double) { calls++; };
+        for (int i = 0; i < rate * 4; i++)
+            t.advance(1. / rate, step);
+        require(calls == 240 && t.fraction < .0000001);
+        t.paused = true;
+        t.advance(1, step);
+        require(calls == 240);
+        t.advance(0, step, true);
+        require(calls == 241);
+        t.paused = false;
+        t.scale = .5;
+        t.advance(1. / 30, step);
+        require(calls == 242);
+    }
+    std::cout << "C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
