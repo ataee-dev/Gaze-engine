@@ -174,6 +174,15 @@ int main(int argc, char **argv) try {
     reject([&] { Catalog(root, records).reachable("level"); });
     std::cout << "C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency "
                  "checked\n";
+
+    for (int count = 0; count < 25; count++) {
+        auto buffer = cat.bytes("mesh");
+        require(buffer == cat.bytes("mesh") && cat.resident() == buffer->size());
+        job.begin("studio/projects/Aerofoil.gaze");
+        require(job.finish(current) && current.actors.size() == 1);
+    }
+    require(cat.resident() == 0);
+    std::cout << "C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
