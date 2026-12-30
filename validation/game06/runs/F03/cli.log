@@ -1,0 +1,12 @@
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/g06/dev
+[0/2] Re-checking globbed directories...
+[1/7] Building CXX object studio/CMakeFiles/gaze-cli.dir/src/Cli.cpp.o
+[2/7] Building CXX object studio/CMakeFiles/gaze_runtime.dir/src/Runtime.cpp.o
+[3/7] Linking CXX static library studio/libgaze_runtime.a
+[4/7] Building CXX object studio/CMakeFiles/gaze_scene.dir/src/Scene.cpp.o
+[5/7] Linking CXX static library studio/libgaze_scene.a
+[6/7] Linking CXX executable gaze-cli
+3 mesh batches
+Aerofoil / 1 actors

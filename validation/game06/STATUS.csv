@@ -1,7 +1,7 @@
 ﻿id,title,status,commit,reproduction,expected,observed,evidence,perf,blocker
 F01,"Current repository audit, SHAs, builds and existing regression tests",PASS,bd8f8f5d49cbb8acf67e386bf10964b1d75b4667,runs/F01/build.sh then replay.sh as documented,"Both unmodified builds, six smoke checks and four real captures",6/6 passed. Legacy Breakwater defines no tests. Caldera and Aurelia rendered alongside Vesper and Studio.,runs/F01,,
 F02,"Unified canonical CMake runtime/renderer package, version/pin",PASS,0fb87cbfa44b1cf2cd41d8ab97592030a556ffb7,"bash scratch/g06/bw.sh in parent workspace, as archived","Canonical SDK, no local runtime or shaders. Both demos run.",Breakwater 0fa5660 passed 2/2 on Linux. Normalized RMSE vs F01 Caldera 0.0000077 and Aurelia 0.00421. Local F458 required.,runs/F02,,
-F03,"Separate runtime, editor, player and CLI; project SDK",TODO,,,,,,,
+F03,"Separate runtime, editor, player and CLI; project SDK",PASS,ea6a10e6123684caae0410f70639c4b89c930d2c,runs/F03/consumer.sh and gaze-cli check studio/projects/Aerofoil.gaze,Read a legacy project via independent consumer and CLI without linking editor UI,External source built with physics off evaluated 1 actor. Physics-on CLI assembled 3 batches. Consumer sources copied unchanged into tests/consumer.,runs/F03,,
 F04,"Schema/version/migration, maintain backward compatibility",TODO,,,,,,,
 F05,"Test harness, seeded replay, deterministic scene runner",TODO,,,,,,,
 C01,"Entity IDs, generation handles and ECS/component registry",TODO,,,,,,,
