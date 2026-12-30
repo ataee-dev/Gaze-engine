@@ -4,7 +4,7 @@
 #include "World06.hpp"
 
 int main(int argc, char **argv) try {
-    fs::path map, project, capture;
+    fs::path map, project, capture, input;
     std::vector<fs::path> plugins;
     Settings settings{true, true};
     for (int i = 1; i < argc; ++i) {
@@ -18,6 +18,7 @@ int main(int argc, char **argv) try {
             map = fs::absolute(argv[i]);
         else if (flag == "--project")
             project = fs::absolute(argv[i]);
+        else if (flag == "--replay")input=fs::absolute(argv[i]);
         else if (flag == "--capture")
             capture = fs::absolute(argv[i]);
         else
@@ -30,6 +31,11 @@ int main(int argc, char **argv) try {
     } else if(!fs::exists("assets/sky.hdr"))fs::current_path(exe);
     auto scene=project.empty()?gaze::Project::demo(Map(map.empty()?fs::path("assets/Solis.glb"):map)):gaze::Project::read(project);
     if(!map.empty()){scene.baseMap=map.string();scene.blank=false;}
+    if(!input.empty()){
+        if(capture.empty())throw std::invalid_argument("Replay requires --capture");
+        gaze::replay(scene,input,capture,true);
+        return 0;
+    }
     auto data=gaze::assemble(scene);
     gaze::Runtime runtime;
     if (!runtime.compileProject(scene,true))
