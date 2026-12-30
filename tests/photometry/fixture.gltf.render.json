@@ -1,9 +1,0 @@
-{
-  "lighting": {
-    "sun": 0, "ambient": 0, "atmosphere": false,
-    "lights": [
-      {"type":"rect","size":[3,1],"intensity":8,"position":[0,3,1]},
-      {"type":"point","ies":"wash.ies","intensity":1,"position":[0,4,0],"direction":[0,-1,0]}
-    ]
-  }
-}
