@@ -19,7 +19,7 @@ C12,Project configuration and diagnostics,IN_PROGRESS,2a3ebd2b3d65c60a6c2e46888c
 G01,Independent per-entity Lua component/state,PASS,29938e4a1ccd970f4958b7e56a3d846a8f356ce3,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,"Independent properties and variables, destroy one script while another continues",G01 independent copies of one module received different properties. Signal removed only one instance,runs/G01,,
 G02,Lifecycle callbacks and script properties,IN_PROGRESS,045f0cff235a4d571c24ddfa69af899971427622,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,Lifecycle and editable property persistence,G02 all six callbacks on reopened scene containing typed properties passed,runs/G02,,Interactive inspector verification still required
 G03,"Safe script API to components, entities, resources, scenes",TODO,,,,,,,
-G04,"Script-to-script calls, typed events/signals",TODO,,,,,,,
+G04,"Script-to-script calls, typed events/signals",IN_PROGRESS,1ffdf4e4db46415ec461300bb73c9ca6de0f6960,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,Button to door and listener lifetime,"G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected",runs/G04,,P1 button scene still to be verified
 G05,"Timer, coroutine and state machine",TODO,,,,,,,
 G06,Input action/axis mapping and rebinding,TODO,,,,,,,
 G07,"Physics collision, trigger and Raycast events",TODO,,,,,,,
