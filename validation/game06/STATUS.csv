@@ -23,7 +23,7 @@ G04,"Script-to-script calls, typed events/signals",IN_PROGRESS,1ffdf4e4db46415ec
 G05,"Timer, coroutine and state machine",TODO,,,,,,,
 G06,Input action/axis mapping and rebinding,TODO,,,,,,,
 G07,"Physics collision, trigger and Raycast events",TODO,,,,,,,
-G08,"Lua hot reload, sandbox and exception/error isolation",TODO,,,,,,,
+G08,"Lua hot reload, sandbox and exception/error isolation",IN_PROGRESS,f00f308c44a10bad4b8ef8fb9443e7b945cb750c,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,Live edit retains previous script on syntax error and blocks unsafe IO,G08 invalid hot edit retained running state and Lua filesystem access was rejected,runs/G08,,Interactive watch test outstanding
 G09,Gameplay debug and telemetry,TODO,,,,,,,
 G10,Reusable game rules/UI state through components and scripts,TODO,,,,,,,
 S01,"UI component tree, canvas, layout and anchors",TODO,,,,,,,
