@@ -118,6 +118,29 @@ int main(int argc, char **argv) try {
     require(!job.finish(current));
     std::cout
         << "C05 async load committed, corrupt scene and cancelled replacement preserved current scene\n";
+
+    auto linked = p;
+    linked.title = "صحنه آزمایشی";
+    linked.actors.emplace_back();
+    linked.actors.back().id = linked.nextId();
+    linked.actors.back().parent = 1;
+    auto links = data;
+    links[0]["actor"] = 1;
+    links[1]["actor"] = linked.actors.back().id;
+    links[0]["components"]["Target"] = {{"uuid", links[1]["uuid"]}, {"version", 1}};
+    linked.gameData = Json{{"entities", links}, {"extension", {"آسمان", 7}}}.dump();
+    auto file = root / "آزمون 1.gaze";
+    linked.save(file);
+    job.begin(file);
+    require(job.finish(current) && current.actors.back().parent == 1 && current.title == linked.title &&
+            current.gameData == linked.gameData);
+    links[0]["actor"] = 777;
+    linked.gameData = Json{{"entities", links}}.dump();
+    linked.save(file);
+    job.begin(file);
+    reject([&] { job.finish(current); });
+    std::cout << "C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and "
+                 "extension data. Dangling actor rejected\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
