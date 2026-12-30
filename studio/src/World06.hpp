@@ -1,0 +1,47 @@
+#pragma once
+#include "Project.hpp"
+#include <map>
+#include <nlohmann/json.hpp>
+#include <set>
+#include <span>
+#include <stdexcept>
+
+namespace gaze::game {
+using Json = nlohmann::json;
+struct Handle {
+    uint32_t slot = 0, generation = 0;
+    bool operator==(const Handle &) const = default;
+};
+struct Entity {
+    std::string uuid;
+    int actor = 0;
+    Json components = Json::object();
+};
+class World {
+    struct Slot {
+        uint32_t generation = 1;
+        Entity value;
+    };
+    std::deque<Slot> slots;
+    std::vector<uint32_t> free;
+    std::map<std::string, Handle> identities;
+    std::map<std::string, std::function<bool(const Json &)>> types;
+    std::vector<Handle> order;
+    std::string newId();
+    Slot &checked(Handle);
+
+  public:
+    void define(std::string name, std::function<bool(const Json &)> check);
+    Handle create(std::string uuid = {}, int actor = 0);
+    void destroy(Handle);
+    bool valid(Handle h) const;
+    const Entity &get(Handle h) const;
+    void put(Handle h, const std::string &kind, Json value);
+    void remove(Handle h, const std::string &kind);
+    Handle find(const std::string &uuid) const;
+    size_t capacity() const { return slots.size(); }
+    const std::vector<Handle> &entities() const { return order; }
+    Json snapshot() const;
+    void load(const Json &entities);
+};
+} // namespace gaze::game

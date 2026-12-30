@@ -1,0 +1,99 @@
+#include "World06.hpp"
+#include <algorithm>
+#include <random>
+namespace gaze::game {
+std::string World::newId() {
+    static thread_local std::mt19937_64 random(std::random_device{}());
+    std::string s = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx";
+    for (auto &c : s)
+        if (c == 'x' || c == 'y')
+            c = "0123456789abcdef"[c == 'x' ? random() % 16 : 8 + random() % 4];
+    return s;
+}
+bool World::valid(Handle h) const {
+    return h.generation && h.slot < slots.size() && slots[h.slot].generation == h.generation &&
+           !slots[h.slot].value.uuid.empty();
+}
+const Entity &World::get(Handle h) const {
+    if (!valid(h))
+        throw std::invalid_argument("Stale entity handle");
+    return slots[h.slot].value;
+}
+World::Slot &World::checked(Handle h) {
+    get(h);
+    return slots[h.slot];
+}
+void World::define(std::string name, std::function<bool(const Json &)> check) {
+    if (name.empty() || !check || !types.emplace(name, check).second)
+        throw std::invalid_argument("Invalid component registration: " + name);
+}
+Handle World::find(const std::string &uuid) const {
+    auto i = identities.find(uuid);
+    return i == identities.end() ? Handle{} : i->second;
+}
+Handle World::create(std::string uuid, int actor) {
+    if (uuid.empty())
+        uuid = newId();
+    if (identities.contains(uuid))
+        throw std::invalid_argument("Duplicate entity UUID: " + uuid);
+    uint32_t i;
+    if (free.empty()) {
+        i = uint32_t(slots.size());
+        slots.emplace_back();
+    } else {
+        i = free.back();
+        free.pop_back();
+    }
+    auto &s = slots[i];
+    s.value = {uuid, actor};
+    Handle h{i, s.generation};
+    identities.emplace(uuid, h);
+    order.push_back(h);
+    return h;
+}
+void World::destroy(Handle h) {
+    auto &slot = checked(h);
+    identities.erase(slot.value.uuid);
+    slot.value = {};
+    if (++slot.generation)
+        free.push_back(h.slot);
+    std::erase(order, h);
+}
+void World::put(Handle h, const std::string &name, Json v) {
+    auto &s = checked(h);
+    auto i = types.find(name);
+    if (i == types.end() || !i->second(v))
+        throw std::invalid_argument("Invalid component: " + name);
+    s.value.components[name] = std::move(v);
+}
+void World::remove(Handle h, const std::string &name) { checked(h).value.components.erase(name); }
+Json World::snapshot() const {
+    auto list = Json::array();
+    for (auto h : order) {
+        auto &e = get(h);
+        list.push_back({{"uuid", e.uuid}, {"actor", e.actor}, {"components", e.components}});
+    }
+    return list;
+}
+void World::load(const Json &list) {
+    if (!list.is_array())
+        throw std::invalid_argument("Expected entities array");
+    World staged;
+    staged.types = types;
+    for (auto &item : list) {
+        auto id = item.at("uuid").get<std::string>();
+        if (id.empty() || !item.at("components").is_object() || item.size() != 3)
+            throw std::invalid_argument("Invalid entity fields");
+        auto h = staged.create(id, item.at("actor"));
+        for (auto &[key, v] : item.at("components").items())
+            staged.put(h, key, v);
+    }
+    while (!order.empty())
+        destroy(order.back());
+    for (auto h : staged.order) {
+        auto &e = staged.checked(h).value;
+        auto created = create(e.uuid, e.actor);
+        slots[created.slot].value.components = std::move(e.components);
+    }
+}
+} // namespace gaze::game
