@@ -155,4 +155,36 @@ void Lifecycle::tick() {
     }
     running = false;
 }
+
+Json instantiate(const Json &library, const Json &instance) {
+    std::set<std::string> path;
+    int budget = 4096;
+    std::function<Json(const Json &, int)> expand = [&](const Json &node, int depth) -> Json {
+        if (depth > 64 || --budget < 0 || !node.is_object())
+            throw std::invalid_argument("Invalid prefab structure");
+        Json result = Json::object();
+        auto name = node.value("prefab", std::string{});
+        if (!name.empty()) {
+            if (!path.insert(name).second)
+                throw std::invalid_argument("Cyclic prefab: " + name);
+            result = expand(library.at(name), depth + 1);
+            path.erase(name);
+        }
+        auto patch = node;
+        patch.erase("prefab");
+        result.merge_patch(patch);
+        if (result.contains("children")) {
+            auto &children = result.at("children");
+            if (!children.is_object())
+                throw std::invalid_argument("Prefab children need keys");
+            for (auto &[key, child] : children.items())
+                if (child.is_object() && (child.contains("prefab") || node.contains("children")))
+                    child = expand(child, depth + 1);
+                else if (!child.is_object())
+                    throw std::invalid_argument("Invalid prefab child");
+        }
+        return result;
+    };
+    return expand(instance, 0);
+}
 } // namespace gaze::game

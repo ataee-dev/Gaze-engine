@@ -62,4 +62,5 @@ class Lifecycle {
     void enable(Handle, bool);
     void tick();
 };
+Json instantiate(const Json &library, const Json &instance);
 } // namespace gaze::game

@@ -88,6 +88,22 @@ int main(int argc, char **argv) try {
     require(updates == 1);
     std::cout
         << "C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick\n";
+
+    auto library = Json::parse(
+        R"({"switch":{"components":{"range":4,"color":"gray"}},"gate":{"children":{"control":{"prefab":"switch"}}},"variant":{"prefab":"gate","components":{"delay":5}}})");
+    auto patch = Json::parse(R"({"prefab":"variant","children":{"control":{"components":{"color":"red"}}}})");
+    auto a = instantiate(library, patch);
+    require(a["children"]["control"]["components"]["color"] == "red");
+    library["switch"]["components"]["range"] = 9;
+    library["switch"]["components"]["color"] = "blue";
+    auto b = instantiate(library, Json{{"prefab", "variant"}});
+    a = instantiate(library, patch);
+    auto control = a["children"]["control"]["components"];
+    require(control["range"] == 9 && control["color"] == "red" &&
+            b["children"]["control"]["components"]["color"] == "blue");
+    library["switch"]["prefab"] = "gate";
+    reject([&] { instantiate(library, patch); });
+    std::cout << "C04 two variants retain independent nested overrides after base changes, cycle rejected\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
