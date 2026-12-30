@@ -272,6 +272,18 @@ int main(int argc, char **argv) try {
     require(!scripts.healthy());
     std::cout
         << "G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected\n";
+
+    scriptProject.script = "function on_frame() log('running prior version') end";
+    require(scripts.compileProject(scriptProject));
+    auto bad = scriptProject;
+    bad.script = "function on_frame(";
+    require(!scripts.compileProject(bad));
+    scripts.evaluate(scriptProject, 0);
+    require(scripts.healthy() && logged("running prior version"));
+    require(scripts.compile("function on_start() io.open('bad') end"));
+    scripts.evaluate(scriptProject, 0);
+    require(!scripts.healthy());
+    std::cout << "G08 invalid hot edit retained running state and Lua filesystem access was rejected\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
