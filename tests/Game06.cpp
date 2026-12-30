@@ -62,6 +62,32 @@ int main(int argc, char **argv) try {
     graph.eraseTree(2);
     require(nodes.size() == 1 && nodes.front().id == 1);
     std::cout << "C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed\n";
+
+    World actors;
+    std::vector<Phase> events;
+    int updates = 0;
+    Lifecycle loop(actors, [&](Handle h, Phase phase) {
+        if (actors.get(h).uuid == "next") {
+            updates += phase == Phase::Update;
+            return;
+        }
+        events.push_back(phase);
+        if (phase == Phase::Update) {
+            loop.destroy(h);
+            loop.destroy(h);
+            loop.spawn("next");
+            require(actors.valid(h));
+        }
+    });
+    loop.spawn("old");
+    loop.tick();
+    require(events ==
+                std::vector{Phase::Init, Phase::Enable, Phase::Update, Phase::Disable, Phase::Destroy} &&
+            updates == 0);
+    loop.tick();
+    require(updates == 1);
+    std::cout
+        << "C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

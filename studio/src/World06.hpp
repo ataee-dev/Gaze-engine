@@ -44,4 +44,22 @@ class World {
     Json snapshot() const;
     void load(const Json &entities);
 };
+
+enum class Phase { Init, Enable, Update, Disable, Destroy };
+class Lifecycle {
+    World &w;
+    std::deque<std::function<void()>> queue;
+    std::vector<Handle> active;
+    bool running = false;
+    void flush();
+
+  public:
+    using Listener = std::function<void(Handle, Phase)>;
+    Listener notify;
+    explicit Lifecycle(World &world, Listener fn) : w(world), notify(std::move(fn)) {}
+    void spawn(std::string uuid, int actor = 0);
+    void destroy(Handle);
+    void enable(Handle, bool);
+    void tick();
+};
 } // namespace gaze::game

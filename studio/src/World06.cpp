@@ -96,4 +96,63 @@ void World::load(const Json &list) {
         slots[created.slot].value.components = std::move(e.components);
     }
 }
+
+void Lifecycle::spawn(std::string uuid, int actor) {
+    queue.emplace_back([=, this] {
+        auto h = w.create(uuid, actor);
+        notify(h, Phase::Init);
+        active.push_back(h);
+        notify(h, Phase::Enable);
+    });
+}
+void Lifecycle::enable(Handle h, bool yes) {
+    queue.emplace_back([=, this] {
+        if (!w.valid(h))
+            return;
+        auto found = std::find(active.begin(), active.end(), h);
+        if (yes && found == active.end()) {
+            active.push_back(h);
+            notify(h, Phase::Enable);
+        }
+        if (!yes && found != active.end()) {
+            active.erase(found);
+            notify(h, Phase::Disable);
+        }
+    });
+}
+void Lifecycle::destroy(Handle h) {
+    queue.emplace_back([=, this] {
+        if (!w.valid(h))
+            return;
+        if (std::erase(active, h))
+            notify(h, Phase::Disable);
+        notify(h, Phase::Destroy);
+        w.destroy(h);
+    });
+}
+void Lifecycle::flush() {
+    for (size_t n = 0; !queue.empty(); n++) {
+        if (n == 65536)
+            throw std::runtime_error("Runaway lifecycle callbacks");
+        auto fn = std::move(queue.front());
+        queue.pop_front();
+        fn();
+    }
+}
+void Lifecycle::tick() {
+    if (running)
+        throw std::logic_error("Reentrant game update");
+    running = true;
+    try {
+        flush();
+        for (auto h : active)
+            if (w.valid(h))
+                notify(h, Phase::Update);
+        flush();
+    } catch (...) {
+        running = false;
+        throw;
+    }
+    running = false;
+}
 } // namespace gaze::game
