@@ -1,3 +1,4 @@
+#include "Runtime.hpp"
 #include "World06.hpp"
 #include <iostream>
 using namespace gaze;
@@ -220,6 +221,31 @@ int main(int argc, char **argv) try {
     configured.gameData = R"({"id":"../etc"})";
     reject([&] { Config::read(configured); });
     std::cout << "C12 configuration defaults, alternative keys and invalid save ID verified\n";
+
+    auto scriptProject = Project::read("studio/projects/Aerofoil.gaze");
+    scriptProject.script = "function on_frame(t,dt) if t==0 then signal('open',true) end end";
+    auto spec = Json::parse(
+        R"({"signals":{"open":"boolean"},"entities":[{"uuid":"left","actor":1,"components":{"Script":{"module":"item","properties":{"step":2}}}},{"uuid":"right","actor":1,"components":{"Script":{"module":"item","properties":{"step":5}}}}]})");
+    spec["modules"]["item"] = R"(
+        local n=0
+        function on_enable() log(self_uuid..' enabled') end
+        function on_update(dt) n=n+property('step'); log(self_uuid..' '..n) end
+        function on_signal(topic,value) if value and self_uuid=='left' then destroy_self() end end
+        function on_destroy() log(self_uuid..' destroyed') end
+    )";
+    scriptProject.gameData = spec.dump();
+    Runtime scripts;
+    require(scripts.compileProject(scriptProject));
+    scripts.evaluate(scriptProject, 0);
+    scripts.evaluate(scriptProject, .02f);
+    auto logged = [&](auto text) {
+        return std::find(scripts.messages.begin(), scripts.messages.end(), text) != scripts.messages.end();
+    };
+    for (auto &message : scripts.messages)
+        std::cerr << message << "\n";
+    require(scripts.healthy() && logged("left destroyed") && logged("right 10") && !logged("left 4"));
+    std::cout << "G01 independent copies of one module received different properties. Signal removed only "
+                 "one instance\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

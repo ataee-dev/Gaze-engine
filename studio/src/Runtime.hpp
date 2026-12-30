@@ -11,6 +11,7 @@ struct Frame {
     std::vector<MaterialEdit> materials;
 };
 struct ScriptState;
+struct GameHost;
 struct Simulation;
 struct Plugin {
     void *handle = nullptr;
@@ -26,6 +27,7 @@ struct Plugin {
 };
 class Runtime {
     std::unique_ptr<ScriptState> script;
+    std::unique_ptr<GameHost> session;
     float previous = -1;
     bool active = false;
 
@@ -40,6 +42,7 @@ class Runtime {
     Runtime();
     ~Runtime();
     void log(std::string text);
+    bool compileProject(const Project &,bool persistence=false);
     bool compile(const std::string &code);
     bool compile(const std::string &code, const std::function<void(lua_State*)> &bind);
     void load(const fs::path &);

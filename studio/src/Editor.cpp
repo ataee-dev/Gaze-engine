@@ -298,7 +298,7 @@ struct Editor {
         code = p.script;
         scriptDirty = false;
         watch = false;
-        rt.compile(code);
+        rt.compileProject(p);
         selected = p.actors.empty() ? -1 : p.actors.front().id;
     }
     void undo(bool redo) {
@@ -326,7 +326,7 @@ struct Editor {
     void load() {
         auto next = Project::read(file);
         Runtime probe;
-        if(!probe.compile(next.script))throw std::runtime_error(probe.messages.back());
+        if(!probe.compileProject(next))throw std::runtime_error(probe.messages.back());
         rebuild(next);
         mark();
         p = std::move(next);
@@ -335,7 +335,8 @@ struct Editor {
         rt.log("Project opened");
     }
     bool apply() {
-        if (!rt.compile(code))
+        auto staged=p; staged.script=code;
+        if (!rt.compileProject(staged))
             return false;
         if (p.script != code) {
             mark();

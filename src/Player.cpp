@@ -31,7 +31,7 @@ int main(int argc, char **argv) try {
     if(!map.empty()){scene.baseMap=map.string();scene.blank=false;}
     auto data=gaze::assemble(scene);
     gaze::Runtime runtime;
-    if (!runtime.compile(scene.script))
+    if (!runtime.compileProject(scene,true))
         throw std::runtime_error(runtime.messages.back());
     for(auto &file:plugins)runtime.load(file);
     Display display;

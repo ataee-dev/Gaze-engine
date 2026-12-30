@@ -1,4 +1,5 @@
 #include "Runtime.hpp"
+#include "World06.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
@@ -127,9 +128,47 @@ void Runtime::log(std::string text) {
         messages.pop_front();
     messages.push_back(text.substr(0, 1024));
 }
+using game::Json;
+struct GameHost {
+    game::Config config;
+    game::World world;
+    game::SaveStore storage;
+    Json saved=Json::object();
+    struct Signal {std::string topic;Json payload;};
+    std::deque<Signal> events;
+    std::map<std::string,std::string> types;
+    bool writable=false;
+    struct Instance {
+        game::Handle entity;
+        std::unique_ptr<ScriptState> vm;
+        bool started=false,enabled=true,remove=false;
+    };
+    std::vector<Instance> scripts;
+    double fixedTime=0;
+    GameHost();
+    ~GameHost();
+    void update(Frame&,float,float,Runtime&);
+    void close();
+};
+static void pushPrimitive(lua_State *L,const Json &v){
+    if(v.is_string())lua_pushstring(L,v.get_ref<const std::string&>().c_str());
+    else if(v.is_boolean())lua_pushboolean(L,v.get<bool>());
+    else if(v.is_number_integer())lua_pushinteger(L,v.get<lua_Integer>());
+    else if(v.is_number())lua_pushnumber(L,v.get<double>());
+    else lua_pushnil(L);
+}
+static Json primitive(lua_State *L,int at){
+    if(lua_isboolean(L,at))return bool(lua_toboolean(L,at));
+    if(lua_type(L,at)==LUA_TNUMBER && std::isfinite(lua_tonumber(L,at)))return lua_tonumber(L,at);
+    if(lua_type(L,at)==LUA_TSTRING && lua_rawlen(L,at)<4096)return std::string(lua_tostring(L,at));
+    throw std::invalid_argument("Expected primitive string, boolean or finite number");
+}
+
 struct Context {
     Frame *frame = nullptr;
     Runtime *runtime = nullptr;
+    GameHost *game=nullptr;
+    game::Handle self;
 };
 static Actor *actor(Context *c, int id) {
     if (c->frame)
@@ -168,6 +207,63 @@ static int api(lua_State *L) {
         return luaL_error(L, "Scene access requires a callback");
     auto &cam = c->frame->camera;
     auto &f=*c->frame;
+    if(op>=21) {
+        auto *g=c->game;
+        if(!g)return luaL_error(L,"Requires a game project");
+        if(op==21){
+            const auto code=luaL_checkstring(L,1);
+            auto it=g->config.actions.find(code);
+            bool pressed=false;
+            if(it!=g->config.actions.end() && c->runtime->key)
+                for(int key:it->second)pressed|=c->runtime->key(key);
+            lua_pushboolean(L,pressed);
+            return 1;
+        }
+        if(op==22 || op==23) {
+            const char *key=luaL_checkstring(L,1);
+            if(op==22) {
+                if(g->saved.contains(key))pushPrimitive(L,g->saved.at(key));else lua_pushnil(L);
+                return 1;
+            }
+            if(std::strlen(key)>128 || (!g->saved.contains(key) && g->saved.size()>=256))
+                return luaL_error(L,"Save key budget exceeded");
+            bool ok=true;
+            try{g->saved[key]=primitive(L,2);}catch(const std::exception&){ok=false;}
+            if(!ok)return luaL_error(L,"Invalid save value");
+            return 0;
+        }
+        if(op==24) {
+            bool ok=g->writable;
+            if(ok)try{g->storage.save(g->saved);}catch(const std::exception &e){c->runtime->log(e.what());ok=false;}
+            lua_pushboolean(L,ok);return 1;
+        }
+        if(op==25){
+            const auto name=luaL_checkstring(L,1);
+            if(g->events.size()>=256)return luaL_error(L,"Too many queued signals");
+            bool ok=true;
+            try{
+                auto payload=primitive(L,2);
+                auto it=g->types.find(name);
+                ok=it!=g->types.end() && it->second==payload.type_name();
+                if(ok)g->events.push_back({name,payload});
+            }catch(...){ok=false;}
+            if(!ok)return luaL_error(L,"Invalid signal or payload");
+            return 0;
+        }
+        if(op==26){
+            if(!g->world.valid(c->self))return luaL_error(L,"Stale entity handle");
+            for(auto &s:g->scripts)if(s.entity==c->self)s.remove=true;
+            return 0;
+        }
+        if(op==27){
+            auto *key=luaL_checkstring(L,1);
+            if(!g->world.valid(c->self))return luaL_error(L,"Stale entity handle");
+            const auto &script=g->world.get(c->self).components.at("Script");
+            if(script.contains("properties") && script.at("properties").contains(key))pushPrimitive(L,script.at("properties").at(key));
+            else lua_pushnil(L);
+            return 1;
+        }
+    }
     if(op==15) {
         auto name=luaL_checkstring(L,1);
         for(auto &a:f.actors)if(a.name==name){lua_pushinteger(L,a.id);return 1;}
@@ -367,7 +463,7 @@ struct ScriptState {
 #else
                                ,nullptr,nullptr,nullptr,nullptr
 #endif
-                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin"
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
             if(!names[i])continue;
@@ -428,10 +524,117 @@ struct ScriptState {
 void Runtime::renderHooks(Renderer &renderer,const Map &map,const Stats *finished) {
     for(auto &p:plugins)if(p->enabled && p->hooks && p->hooks->render)p->hooks->render(renderer,map,finished);
 }
+GameHost::GameHost()=default;
+GameHost::~GameHost()=default;
+static void invoke(ScriptState &s,const char *name){
+    if(s.begin(name))s.execute(0);
+}
+void GameHost::close(){
+    Frame last;
+    for(auto &item:scripts)if(item.started){
+        item.vm->host.frame=&last;
+        if(item.enabled)invoke(*item.vm,"on_disable");
+        invoke(*item.vm,"on_destroy");
+        item.vm->host.frame=nullptr;
+        item.started=false;
+    }
+    events.clear();
+    fixedTime=0;
+}
+void GameHost::update(Frame &f,float time,float delta,Runtime &runtime){
+    int steps=std::min(15,int((std::max(delta,0.f)+fixedTime)*60+1e-5));
+    fixedTime=std::max(0.,fixedTime+std::min(.25f,std::max(delta,0.f))-steps/60.);
+    for(auto &item:scripts){
+        auto &s=*item.vm;
+        s.host.frame=&f;
+        if(!item.started){
+            item.started=true;
+            invoke(s,"on_start");
+            if(item.enabled)invoke(s,"on_enable");
+        }
+        if(!item.enabled || item.remove)continue;
+        for(int i=0;i<steps && !item.remove;i++)if(s.begin("on_fixed_update")){
+            lua_pushnumber(s.L,1./60);
+            s.execute(1);
+        }
+        if(!item.remove && s.begin("on_update")){
+            lua_pushnumber(s.L,delta);
+            lua_pushnumber(s.L,time);
+            s.execute(2);
+        }
+    }
+    size_t count=events.size();
+    while(count--){
+        auto signal=std::move(events.front());events.pop_front();
+        runtime.log("Signal "+signal.topic);
+        for(auto &item:scripts)if(item.enabled && !item.remove && item.vm->begin("on_signal")){
+            auto &s=*item.vm;
+            lua_pushstring(s.L,signal.topic.c_str());
+            pushPrimitive(s.L,signal.payload);
+            s.execute(2);
+        }
+    }
+    for(auto &item:scripts) {
+        if(item.remove){
+            if(item.enabled)invoke(*item.vm,"on_disable");
+            invoke(*item.vm,"on_destroy");
+            world.destroy(item.entity);
+        }
+        item.vm->host.frame=nullptr;
+    }
+    std::erase_if(scripts,[](auto &s){return s.remove;});
+}
+bool Runtime::compileProject(const Project &p,bool persistence){
+    if(p.gameData=="{}")return compile(p.script);
+    try{
+        auto data=Json::parse(p.gameData);
+        auto host=std::make_unique<GameHost>();
+        host->config=game::Config::read(p);
+        if(data.contains("signals"))host->types=data.at("signals").get<decltype(host->types)>();
+        host->storage.file=host->config.saveFile();
+        host->writable=persistence && !host->storage.file.empty();
+        if(host->writable && fs::exists(host->storage.file)){
+            try{host->saved=host->storage.load();}catch(const std::exception&){log("Save corrupt, starting with defaults");}
+        }
+        auto &world=host->world;
+        world.define("Script",[](const Json& s){return s.is_object() && s.value("version",1)==1 && s.at("module").is_string();});
+        auto library=data.value("prefabs",Json::object());
+        auto list=data.value("entities",Json::array());
+        if(!list.is_array())throw std::invalid_argument("Expected game entity list");
+        for(auto &entry:list){
+            auto obj=game::instantiate(library,entry);
+            auto id=obj.at("uuid").get<std::string>();
+            int owner=obj.value("actor",0);
+            if(id.empty() || (owner && std::none_of(p.actors.begin(),p.actors.end(),[&](auto &a){return a.id==owner;})))
+                throw std::invalid_argument("Unknown actor or empty UUID");
+            auto h=world.create(id,owner);
+            auto &components=obj.at("components");
+            if(!components.contains("Script"))continue;
+            if(host->scripts.size()>=256)throw std::invalid_argument("Script count limit");
+            const auto &spec=components.at("Script");
+            world.put(h,"Script",spec);
+            auto source=data.at("modules").at(spec.at("module").get<std::string>()).get<std::string>();
+            if(source.size()>131072)throw std::invalid_argument("Component script too large");
+            auto vm=std::make_unique<ScriptState>(this);
+            vm->host.game=host.get();vm->host.self=h;
+            lua_pushinteger(vm->L,owner);lua_setglobal(vm->L,"self_id");
+            lua_pushstring(vm->L,id.c_str());lua_setglobal(vm->L,"self_uuid");
+            if(!vm->init(source))return false;
+            host->scripts.push_back({h,std::move(vm),false,spec.value("enabled",true)});
+        }
+        if(!compile(p.script))return false;
+        session=std::move(host);
+        script->host.game=session.get();
+        lua_pushstring(script->L,session->config.startup.c_str());lua_setglobal(script->L,"startup_scene");
+        return true;
+    } catch(const std::exception &e){log(e.what());return false;}
+}
+
 Runtime::Runtime() = default;
-Runtime::~Runtime() = default;
-bool Runtime::healthy() const { return !script || !script->failed; }
+Runtime::~Runtime() { if(session)session->close(); }
+bool Runtime::healthy() const { return (!script || !script->failed) && (!session || std::none_of(session->scripts.begin(),session->scripts.end(),[](auto &s){return s.vm->failed;})); }
 void Runtime::reset() {
+    if(session)session->close();
 #ifdef GAZE_PHYSICS
     sim.reset();
 #endif
@@ -453,8 +656,9 @@ bool Runtime::compile(const std::string &code, const std::function<void(lua_Stat
     }
     if (!next->init(code))
         return false;
-    script = std::move(next);
     reset();
+    session.reset();
+    script = std::move(next);
     log("Lua compiled");
     return true;
 }
@@ -513,6 +717,7 @@ Frame Runtime::evaluate(const Project &p, float time) {
         lua_pushnumber(L, p.duration);
         script->execute(3);
     }
+    if(session)session->update(f,time,delta,*this);
 #ifdef GAZE_PHYSICS
     if (sim) {
         constexpr double dt = 1. / 120.;

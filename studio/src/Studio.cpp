@@ -12,7 +12,7 @@ void Export::begin(const Project &p, Runtime &rt, const fs::path &path, int widt
         throw std::runtime_error("Invalid export parameters");
     if (fs::exists(path) && (!fs::is_directory(path) || !fs::is_empty(path)))
         throw std::runtime_error("Choose a new or empty output folder");
-    if (!rt.compile(p.script))
+    if (!rt.compileProject(p))
         throw std::runtime_error("Lua compile failed");
     fs::create_directories(path);
     directory = path;
@@ -136,7 +136,7 @@ int main(int argc, char **argv) try {
         project.script = readText(script);
     if(!build.empty()) {
         Runtime check;
-        if(!check.compile(project.script))throw std::runtime_error(check.messages.back());
+        if(!check.compileProject(project))throw std::runtime_error(check.messages.back());
         if(!plugin.empty())check.load(plugin);
         bundle(project,exe,build,windows,plugin.empty()?nullptr:&check);
         if(save.empty() && ui.empty() && out.empty())return 0;
@@ -149,7 +149,7 @@ int main(int argc, char **argv) try {
             return 0;
     }
     Runtime runtime;
-    if (!runtime.compile(project.script))
+    if (!runtime.compileProject(project))
         throw std::runtime_error(runtime.messages.back());
     if (!plugin.empty())
         runtime.load(plugin);

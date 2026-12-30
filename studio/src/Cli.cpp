@@ -21,7 +21,7 @@ static void replay(const Project &p, const fs::path &input, const fs::path &imag
     Runtime runtime;
     runtime.key = [&](int code) { return std::find(held.begin(), held.end(), code) != held.end(); };
     runtime.seed = seed;
-    if (!runtime.compile(p.script))
+    if (!runtime.compileProject(p))
         throw std::runtime_error(runtime.messages.back());
     Frame f;
     for (int tick = 0; tick < count; tick++) {
@@ -65,7 +65,7 @@ int main(int argc, char **argv) try {
     auto p = Project::read(fs::absolute(argv[2]));
     std::string op = argv[1];
     Runtime session;
-    if ((op == "check" || op == "bundle") && !session.compile(p.script))
+    if ((op == "check" || op == "bundle") && !session.compileProject(p))
         throw std::runtime_error(session.messages.back());
     if (op == "replay" && argc == 5) {
         replay(p, argv[3], argv[4]);
