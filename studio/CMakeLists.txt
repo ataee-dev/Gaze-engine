@@ -4,13 +4,6 @@ file(GLOB LUA_SOURCES CONFIGURE_DEPENDS "${VENDOR}/lua/*.c")
 list(FILTER LUA_SOURCES EXCLUDE REGEX "/(lua|luac|onelua)\\.c$")
 add_library(gaze_lua STATIC ${LUA_SOURCES})
 target_include_directories(gaze_lua PUBLIC ${VENDOR}/lua)
-add_library(gaze_ui STATIC
-    ${IM}/imgui.cpp ${IM}/imgui_draw.cpp ${IM}/imgui_widgets.cpp ${IM}/imgui_tables.cpp
-    ${IM}/misc/cpp/imgui_stdlib.cpp ${IM}/backends/imgui_impl_glfw.cpp ${IM}/backends/imgui_impl_opengl3.cpp
-    ${VENDOR}/ImGuizmo/ImGuizmo.cpp)
-target_include_directories(gaze_ui PUBLIC ${IM} ${IM}/backends ${VENDOR}/ImGuizmo ${VENDOR})
-target_compile_definitions(gaze_ui PRIVATE GLFW_INCLUDE_NONE)
-target_link_libraries(gaze_ui PUBLIC glfw ${CMAKE_DL_LIBS})
 add_library(gaze_runtime STATIC src/Project.cpp src/Runtime.cpp)
 target_include_directories(gaze_runtime PUBLIC src sdk ../src ${VENDOR})
 if(MSVC)
@@ -19,6 +12,17 @@ endif()
 target_link_libraries(gaze_runtime PUBLIC gaze_lua ${CMAKE_DL_LIBS})
 add_library(gaze_scene STATIC src/Scene.cpp)
 target_link_libraries(gaze_scene PUBLIC gaze_runtime gaze_render)
+target_compile_features(gaze_runtime PUBLIC cxx_std_20)
+if(GAZE_RUNTIME_ONLY)
+  return()
+endif()
+add_library(gaze_ui STATIC
+    ${IM}/imgui.cpp ${IM}/imgui_draw.cpp ${IM}/imgui_widgets.cpp ${IM}/imgui_tables.cpp
+    ${IM}/misc/cpp/imgui_stdlib.cpp ${IM}/backends/imgui_impl_glfw.cpp ${IM}/backends/imgui_impl_opengl3.cpp
+    ${VENDOR}/ImGuizmo/ImGuizmo.cpp)
+target_include_directories(gaze_ui PUBLIC ${IM} ${IM}/backends ${VENDOR}/ImGuizmo ${VENDOR})
+target_compile_definitions(gaze_ui PRIVATE GLFW_INCLUDE_NONE)
+target_link_libraries(gaze_ui PUBLIC glfw ${CMAKE_DL_LIBS})
 add_library(beacon MODULE plugins/Beacon.cpp)
 target_include_directories(beacon PRIVATE sdk src ../src ${VENDOR})
 set_target_properties(beacon PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/plugins")
