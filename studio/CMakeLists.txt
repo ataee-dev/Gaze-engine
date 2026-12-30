@@ -16,6 +16,10 @@ target_compile_features(gaze_runtime PUBLIC cxx_std_20)
 if(GAZE_RUNTIME_ONLY)
   return()
 endif()
+add_executable(gaze-cli src/Cli.cpp)
+target_link_libraries(gaze-cli PRIVATE gaze_scene)
+set_target_properties(gaze-cli PROPERTIES INSTALL_RPATH "$ORIGIN/lib" RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+install(TARGETS gaze-cli RUNTIME DESTINATION .)
 add_library(gaze_ui STATIC
     ${IM}/imgui.cpp ${IM}/imgui_draw.cpp ${IM}/imgui_widgets.cpp ${IM}/imgui_tables.cpp
     ${IM}/misc/cpp/imgui_stdlib.cpp ${IM}/backends/imgui_impl_glfw.cpp ${IM}/backends/imgui_impl_opengl3.cpp

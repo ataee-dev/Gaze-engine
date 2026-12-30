@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(ExternalConsumer LANGUAGES C CXX)
+find_package(Gaze 0.6.0 EXACT REQUIRED CONFIG)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE Gaze::Runtime)
