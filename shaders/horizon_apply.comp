@@ -1,0 +1,49 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D depthTex;
+layout(binding=1) uniform sampler2D geometry;
+layout(binding=2) uniform sampler2D visibility;
+layout(binding=3) uniform sampler2D diffuse;
+layout(binding=4) uniform sampler2D environment;
+layout(binding=5) uniform sampler2D incident;
+layout(binding=6) uniform sampler2D reveal;
+layout(binding=7) uniform sampler2D raw;
+layout(binding=0,rgba16f) uniform image2D frame;
+layout(location=0) uniform mat3 normalToView;
+layout(location=3) uniform float focalLength;
+layout(location=4) uniform vec4 controls; // strength, debug, reflection replacement, transparency
+layout(location=5) uniform bool specular;
+#include "view_position.glsl"
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),size=imageSize(frame);
+    if(any(greaterThanEqual(p,size)))return;
+    vec4 value=texelFetch(visibility,p,0);
+    vec4 g=texelFetch(geometry,p,0);
+    vec4 color=imageLoad(frame,p);
+    float occlusion=clamp((1.-value.w)*controls.x,0.,.86);
+    float occSpec=0.;
+    if(occlusion>0. && dot(g.xyz,g.xyz)>.25) {
+        vec3 r=reflect(normalize(positionAt(p,size)),normalize(normalToView*g.xyz));
+        float alignment=dot(r,normalToView*value.xyz);
+        // Approximate the visible cone by its cosine-weighted solid angle.
+        float edge=sqrt(occlusion);
+        float width=.08+.82*g.w*g.w;
+        float blocked=1.-smoothstep(edge-width,edge+width,alignment);
+        occSpec=min(1.35*occlusion,mix(.8*blocked,occlusion,g.w*g.w));
+    }
+    if(controls.y==1.)color.rgb=vec3(1.-occlusion);
+    else if(controls.y==2.)color.rgb=.5+.5*value.xyz;
+    else if(controls.y==3.)color.rgb=vec3(1.-occSpec);
+    else if(controls.y==4.)color.rgb=vec3(texelFetch(raw,p,0).w);
+    else if(occlusion>0.) {
+        float trans=controls.w>0.?texelFetch(reveal,p,0).r:1.;
+        vec3 block=texelFetch(diffuse,p,0).rgb*(trans*occlusion);
+        if(specular) {
+            vec3 spec=trans*texelFetch(environment,p,0).rgb;
+            if(controls.z>0.)spec+=color.rgb-texelFetch(incident,p,0).rgb;
+            block+=max(vec3(0),spec)*occSpec;
+        }
+        color.rgb=max(vec3(0),color.rgb-block);
+    }
+    imageStore(frame,p,color);
+}

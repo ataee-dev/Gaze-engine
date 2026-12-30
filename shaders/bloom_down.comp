@@ -1,0 +1,31 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D source;
+layout(binding=1) uniform sampler2D exposureState;
+layout(binding=0,rgba16f) writeonly uniform image2D destination;
+layout(location=0) uniform vec3 settings; // threshold, exposure compensation, automatic or physical metering
+layout(location=1) uniform bool first;
+#include "scatter.glsl"
+void main() {
+    ivec2 at=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(at,imageSize(destination))))return;
+    vec3 sum=vec3(0);
+    if(first) {
+        float gain=exp2(settings.y+(settings.z>0.?texelFetch(exposureState,ivec2(0),0).r:0.));
+        ivec2 last=textureSize(source,0)-1;
+        // Extract before averaging to retain subpixel highlights.
+        for(int j=0;j<2;j++)for(int i=0;i<2;i++)
+            sum+=.25*scatterSource(texelFetch(source,min(last,at*2+ivec2(i,j)),0).rgb,gain,settings.x);
+    } else {
+        vec2 uv=(vec2(at)+.5)/vec2(imageSize(destination));
+        vec2 stepUV=1./vec2(textureSize(source,0));
+        // Five overlapping four-tap boxes, half of the weight on the centre box.
+        for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++) {
+            vec2 d=vec2(i,j);
+            float weight=(i==0?2.:1.)*(j==0?2.:1.)/32.;
+            sum+=weight*textureLod(source,uv+2.*stepUV*d,0).rgb;
+            if(i!=0 && j!=0)sum+=.125*textureLod(source,uv+stepUV*d,0).rgb;
+        }
+    }
+    imageStore(destination,at,vec4(sum,1));
+}

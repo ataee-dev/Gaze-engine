@@ -46,11 +46,31 @@ struct Cue {
     float time = 0, duration = 2;
     std::string text = "Subtitle", event;
 };
+struct Model {
+    std::string file;
+    int clip=0;
+    float speed=1, start=0;
+    bool loop=true;
+};
+struct Emitter {
+    std::string name="Sparks";
+    V origin{0,1,0}, velocity{0,3,0}, gravity{0,-4,0};
+    V color{6,1.8f,.3f}, endColor{1,.05f,0};
+    float spread=1.5f, size=.055f, stretch=3, life=1, start=0;
+    int rate=90, seed=1, parent=0;
+    bool burst=false, enabled=true;
+};
 struct Project {
+    bool blank=false;
+    std::string baseMap;
+    std::vector<Model> models;
+    std::vector<Emitter> effects;
+    static Project empty();
     std::string title = "Solis Fjord", script;
     float duration = 12;
     int fps = 24;
     std::vector<Actor> actors;
+    std::vector<MaterialEdit> materials;
     std::vector<Shot> shots;
     std::vector<Cue> cues;
     std::vector<Motion> motion;

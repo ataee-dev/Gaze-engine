@@ -1,5 +1,5 @@
 #pragma once
-#include "Runtime.hpp"
+#include "Scene.hpp"
 struct GLFWwindow;
 namespace gaze {
 struct Export {
@@ -8,8 +8,8 @@ struct Export {
     float start = 0, rate = 1;
     bool running = false;
     void begin(const Project &, Runtime &, const fs::path &, int, int, int, float, float, float speed = 1);
-    void step(const Project &, Runtime &, Renderer &);
+    void step(const Project &, Runtime &, Renderer &, const Map &);
 };
-int edit(GLFWwindow *, Renderer &, const Map &, Project &, Runtime &, const fs::path &, const fs::path &, int,
+int edit(GLFWwindow *, std::unique_ptr<Renderer> &, Map &, Settings, Project &, Runtime &, const fs::path &, const fs::path &, int,
          int, const fs::path &, int, float);
 } // namespace gaze

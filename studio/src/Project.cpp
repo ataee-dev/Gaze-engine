@@ -1,3 +1,4 @@
+#include "GraphicsJson.hpp"
 #include "Project.hpp"
 #include <algorithm>
 #include <fstream>
@@ -19,7 +20,6 @@ void from_json(const json &j, vec3 &v) {
 } // namespace glm
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Grade, exposure, saturation, warmth, bloom, focus, blur, bars, fade)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(SkyKey, hour, rain, snow, fog, wet, cover)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Graphics, ao, radius, contrast, vignette, water, quality, clouds, wind, sharpen, taa)
 static void to_json(json &j, const Camera &c) {
     j = {{"eye", c.eye}, {"target", c.target}, {"fov", c.fov}, {"grade", c.grade}, {"sky", c.sky}, {"graphics", c.graphics}};
 }
@@ -39,7 +39,12 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Actor, id, source, parent, name,
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Shot, time, camera, ease, label)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Motion, time, actor, pose, ease)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Cue, time, duration, text, event)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Project, title, script, duration, fps, actors, shots, cues, motion)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(MaterialEdit, id, base, sheen, extinction, roughness, metallic, ior,
+    normalScale, occlusion, coat, coatRoughness, anisotropy, rotation, sheenRoughness, subsurface,
+    radius, thickness, alpha, cutoff, mode, unlit, transmission)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Model,file,clip,speed,start,loop)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Emitter,name,origin,velocity,gravity,color,endColor,spread,size,stretch,life,start,rate,seed,parent,burst,enabled)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Project, blank, baseMap, models, effects, title, script, duration, fps, actors, shots, cues, motion, materials)
 std::string readText(const fs::path &p) {
     std::ifstream in(p, std::ios::binary);
     if (!in || fs::file_size(p) > 16000000)
@@ -75,6 +80,7 @@ Actor *Project::find(int id) {
     return nullptr;
 }
 void Project::erase(int id) {
+    for(auto &e:effects)if(e.parent==id)e.parent=0;
     for (auto &a : actors)
         if (a.parent == id)
             a.parent = 0;
@@ -126,7 +132,7 @@ std::vector<Placement> placements(const std::vector<Actor> &actors) {
                 break;
             }
         if (show)
-            out.push_back({a.source, a.single, glm::translate(m, -a.pivot), glm::vec4(a.tint, a.rough)});
+            out.push_back({a.source, a.single, glm::translate(m, -a.pivot), glm::vec4(a.tint, a.rough),uint64_t(a.id)});
     }
     return out;
 }
@@ -140,12 +146,47 @@ void safeCamera(Camera &c) {
     if (!valid(c.eye) || !valid(c.target) || !finite(c.fov))
         throw std::runtime_error("Non-finite camera");
     c.fov = std::clamp(c.fov, 8.f, 120.f);
-    c.eye.y = std::max(.12f, c.eye.y);
+    if(!c.graphics.interfaceWater.enabled)c.eye.y = std::max(.12f, c.eye.y);
     if (glm::length(glm::cross(c.target - c.eye, V(0, 1, 0))) < .001f)
         c.target.z = c.eye.z - .01f;
     auto &g = c.grade;
     auto clamp = [](float &f, float lo, float hi) { f = finite(f) ? std::clamp(f, lo, hi) : lo; };
     auto &o=c.graphics;
+    o.heightLimit=HeightMode(std::clamp(int(o.heightLimit),0,3));
+    clamp(o.environmentYaw,-10000,10000);
+    o.transparencyLayers=std::clamp(o.transparencyLayers,0,8);
+    o.tileDebug=std::clamp(o.tileDebug,0,2);
+    o.tileAnisotropy=std::clamp(o.tileAnisotropy,1,8);
+    o.geometryDebug=std::clamp(o.geometryDebug,0,4);
+    o.decalDebug=std::clamp(o.decalDebug,0,3);
+    clamp(o.meshError,0,8);
+    clamp(o.terrainRange,0,128);
+    o.terrainDebug=std::clamp(o.terrainDebug,0,2);
+    o.aoDebug=std::clamp(o.aoDebug,0,4);
+    clamp(o.shutterAngle,0,360);clamp(o.sensorHeight,4,70);
+    o.lensDebug=std::clamp(o.lensDebug,0,2);
+    clamp(o.bloomThreshold,.01f,32);clamp(o.bloomStretch,1,2.5f);
+    auto &meter=o.metering;
+    meter.mode=std::clamp(meter.mode,0,3);meter.look=std::clamp(meter.look,0,2);
+    clamp(meter.aperture,.5f,64);clamp(meter.shutter,.00001f,60);clamp(meter.iso,1,204800);
+    clamp(meter.rise,.01f,20);clamp(meter.fall,.01f,20);clamp(meter.local,0,1);
+    clamp(meter.peak,400,10000);clamp(meter.white,80,400);
+    o.antialias=std::clamp(o.antialias,0,5);
+    o.temporalDebug=std::clamp(o.temporalDebug,0,2);
+    clamp(o.renderScale,.5f,1.f);
+    auto &water=o.interfaceWater;
+    clamp(water.level,-10000,10000);clamp(water.ior,1,1.6f);clamp(water.waves,0,2);
+    for(auto &value:water.extinction)clamp(value,0,5);
+    for(auto &value:water.scattering)clamp(value,0,10);
+    water.waveMode=std::clamp(water.waveMode,0,2);
+    clamp(water.windSpeed,1,24);clamp(water.windHeading,-3.141593f,3.141593f);
+    water.debug=std::clamp(water.debug,0,3);
+    clamp(o.precipitation.temperature,-30.f,55.f);
+    clamp(o.cloudCover,0.f,1.f);
+    clamp(o.fogDensity,0.f,1.f);
+    clamp(o.fogAnisotropy,-.9f,.9f);
+    o.fogDebug=std::clamp(o.fogDebug,0,2);
+    o.areaSamples=std::clamp(o.areaSamples,1,16);
     clamp(o.ao,0,2);
     clamp(o.radius,.05f,4);
     clamp(o.contrast,.5f,1.5f);
@@ -166,6 +207,7 @@ void safeCamera(Camera &c) {
     clamp(g.focus, .1, 1000);
 }
 void Project::validate() const {
+    MaterialEdit::validate(materials);
     auto check = [](bool ok) {
         if (!ok)
             throw std::runtime_error("Invalid project data");
@@ -187,6 +229,12 @@ void Project::validate() const {
               b.damping>=0 && b.damping<=1);
         worldOf(actors, a.id);
     }
+    check(models.size()<=64 && effects.size()<=64);
+    for(auto &m:models)check(!m.file.empty() && m.clip>=0 && m.speed>=0 && m.speed<=20 && m.start>=0 && m.start<=3600);
+    for(auto &e:effects)check(valid(e.origin) && valid(e.velocity) && valid(e.gravity) &&
+        valid(e.color) && valid(e.endColor) && e.rate>=1 && e.rate<=2048 && e.life>=.01f &&
+        e.life<=30 && e.size>=.001f && e.size<=50 && e.stretch>=1 && e.stretch<=50 &&
+        e.spread>=0 && e.spread<=100 && e.start>=0 && e.start<=3600 && (!e.parent || ids.contains(e.parent)));
     auto time = [&](float t) { return t >= 0 && t <= duration; };
     for (auto k : shots) {
         check(time(k.time) && k.ease >= 0 && k.ease < 4);
@@ -199,7 +247,16 @@ void Project::validate() const {
 }
 void Project::save(const fs::path &path) const {
     validate();
-    json j = *this;
+    auto local=*this;
+    auto relative=[&](std::string &name) {
+        if(name.empty())return;
+        auto abs=fs::absolute(name).lexically_normal();
+        auto rel=abs.lexically_relative(fs::absolute(path).parent_path().lexically_normal());
+        name=(rel.empty()?abs:rel).generic_string();
+    };
+    relative(local.baseMap);
+    for(auto &m:local.models)relative(m.file);
+    json j = local;
     j["format"] = 2;
     writeText(path, j.dump(2));
 }
@@ -207,8 +264,25 @@ Project Project::read(const fs::path &path) {
     auto j = json::parse(readText(path));
     if (j.at("format") != 2)
         throw std::runtime_error("Unsupported project version");
+    if(!j.contains("materials"))j["materials"]=json::array();
+    if(!j.contains("blank"))j["blank"]=false;
+    if(!j.contains("baseMap"))j["baseMap"]="";
+    for(auto name:{"models","effects"})if(!j.contains(name))j[name]=json::array();
     auto p = j.get<Project>();
+    auto resolve=[&](std::string &name){
+        if(!name.empty())name=(fs::absolute(path).parent_path()/name).lexically_normal().string();
+    };
+    resolve(p.baseMap);
+    for(auto &m:p.models)resolve(m.file);
     p.validate();
+    return p;
+}
+Project Project::empty() {
+    Project p;
+    p.title="Untitled";
+    p.blank=true;
+    p.shots={{0,{{0,2,6},{0,1,0},50},Smooth,"Main"}};
+    p.script="function on_frame(t, dt, duration)\n    -- Scene controls go here\nend\n";
     return p;
 }
 Project Project::demo(const Map &map) {
@@ -272,18 +346,18 @@ template <class T, class F> static auto interpolate(std::vector<T> track, float 
 Camera Project::camera(float t) const {
     if (shots.empty())
         throw std::runtime_error("Missing camera key");
+    const Shot *key=&shots.front();
+    for(auto &s:shots) if(s.time<=t && (key->time>t || s.time>=key->time)) key=&s;
     Camera c{};
+    c.graphics=key->camera.graphics;
 #define SAMPLE(field) c.field = interpolate(shots, t, [](const Shot &s) { return s.camera.field; })
     SAMPLE(graphics.clouds); SAMPLE(graphics.wind); SAMPLE(graphics.sharpen);
+    SAMPLE(graphics.environmentYaw);
     SAMPLE(graphics.ao);
     SAMPLE(graphics.radius);
     SAMPLE(graphics.water);
     SAMPLE(graphics.contrast);
     SAMPLE(graphics.vignette);
-    const Shot *key=&shots.front();
-    for(auto &s:shots) if(s.time<=t && (key->time>t || s.time>=key->time)) key=&s;
-    c.graphics.taa=key->camera.graphics.taa;
-    c.graphics.quality=key->camera.graphics.quality;
     SAMPLE(eye);
     SAMPLE(target);
     SAMPLE(fov);

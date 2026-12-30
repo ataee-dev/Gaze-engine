@@ -1,0 +1,21 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0,rgba16f) uniform image2D hdrScene;
+layout(binding=0) uniform sampler2D firstHit;
+layout(location=0) uniform mat4 invView;
+layout(location=4) uniform vec4 viewer; // position and height of water
+layout(location=5) uniform vec3 extinction;
+layout(location=6) uniform vec3 source;
+void main() {
+    ivec2 id=ivec2(gl_GlobalInvocationID.xy),size=imageSize(hdrScene);
+    if(any(greaterThanEqual(id,size)))return;
+    vec2 ndc=2.*(vec2(id)+.5)/vec2(size)-1.;
+    float depth=texelFetch(firstHit,id,0).r;
+    vec4 q=invView*vec4(ndc,2.*depth-1.,1.);
+    vec3 delta=q.xyz/max(.000001,q.w)-viewer.xyz;
+    float path=length(delta);
+    if(delta.y>0.)path*=min(1.,(viewer.w-viewer.y)/delta.y);
+    vec3 transmittance=exp(-extinction*min(120.,path));
+    vec4 L=imageLoad(hdrScene,id);
+    imageStore(hdrScene,id,vec4(mix(source,L.rgb,transmittance),L.a));
+}

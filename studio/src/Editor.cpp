@@ -92,8 +92,13 @@ bool button(const char *s, bool primary = false, float width = 0) {
 }
 const char *curves = "Linear\0Smooth\0Hold / cut\0Catmull-Rom\0";
 struct Editor {
-    Renderer &renderer;
-    const Map &map;
+    std::unique_ptr<Renderer> &renderer;
+    Map &map;
+    Settings settings;
+    fs::path binaryDir;
+    std::string modelPath,buildPath="build/MyGame",dropped;
+    int asset=0,emitter=0;
+    bool bundlePlugins=false;
     Project &p;
     Runtime &rt;
     History history;
@@ -116,19 +121,18 @@ struct Editor {
     Camera camera;
     std::map<int, std::string> meshes;
     float W = 0, H = 0, L = 0, R = 0, T = 0, B = 0;
-    Editor(Renderer &r, const Map &m, Project &data, Runtime &runtime, fs::path project, fs::path exe,
+    Editor(std::unique_ptr<Renderer> &r, Map &m, Settings options, Project &data, Runtime &runtime, fs::path project, fs::path exe,
            float at)
-        : renderer(r), map(m), p(data), rt(runtime) {
+        : renderer(r), map(m),settings(options),binaryDir(exe),p(data), rt(runtime) {
         file = project.empty() ? "studio/projects/Untitled.gaze" : project.string();
 #ifdef _WIN32
         plugin = (exe / "plugins/halation.dll").string();
 #else
         plugin = (exe / "plugins/halation.so").string();
 #endif
-        for (auto &b : m.batches) {
-            meshes[b.source] = b.meshName;
-            outdoor |= b.name == "Asphalt";
-        }
+        outdoor = m.outdoor;
+        for (auto &b : m.batches)
+            if(b.source!=particleSource)meshes[b.source] = b.meshName;
         selected = p.actors.empty() ? -1 : p.actors.back().id;
         for (auto &a : p.actors)
             if (a.name == "Fjord lodge")
@@ -141,6 +145,140 @@ struct Editor {
         renderFps = p.fps;
         camera = p.camera(t);
         rt.log("Scene ready");
+    }
+    void rebuild(const Project &next) {
+        auto data=assemble(next);
+        auto fresh=createOpenGL(data,settings);
+        renderer=std::move(fresh);
+        map=std::move(data);
+        outdoor=map.outdoor;
+        meshes.clear();
+        for(auto &b:map.batches)if(b.source!=particleSource)meshes[b.source]=b.meshName;
+        lastTime=-1;
+        previous.clear();
+    }
+    void addModel(const fs::path &path) {
+        if(scriptDirty)throw std::runtime_error("Apply the Lua draft before importing");
+        Project next=p;
+        importModel(next,path);
+        rebuild(next);
+        mark();
+        p=std::move(next);
+        recover();
+        selected=p.actors.back().id;asset=int(p.models.size())-1;
+        tab=7;
+        rt.log("Imported "+path.filename().string());
+    }
+    void assetsUI() {
+        panel("##assets",0,T+2,L,H-T-B-4,true);
+        title("MODEL LIBRARY");
+        faint("GLB  /  glTF 2.0");
+        SetNextItemWidth(-1);
+        InputTextWithHint("##source","Path to model",&modelPath);
+        if(button("Import model",true,-1))addModel(modelPath);
+        TextWrapped("Or drop a model onto the editor.");
+        Separator();
+        for(size_t i=0;i<p.models.size();++i) {
+            PushID(int(i));
+            if(Selectable(fs::path(p.models[i].file).filename().string().c_str(),asset==int(i)))asset=int(i);
+            PopID();
+        }
+        End();
+        panel("##clips",W-R,T+2,R,H-T-B-4,true);
+        title("ANIMATION");
+        if(!p.models.empty()) {
+            asset=std::clamp(asset,0,int(p.models.size())-1);
+            auto &m=p.models[asset];
+            TextWrapped("Model %d   /   %s",asset+1,fs::path(m.file).filename().string().c_str());
+            auto &animation=map.tracks[asset].animation;
+            if(animation) {
+                Project before=p;
+                bool changed=false;
+                const auto &clips=animation->list();
+                for(size_t i=0;i<clips.size();i++) {
+                    auto label=std::to_string(i+1)+"   "+clips[i].name;
+                    if(Selectable(label.c_str(),int(i)==m.clip)){m.clip=int(i);changed=true;}
+                }
+                Separator();
+                Text("Length   %.2f seconds",clips[m.clip].duration);
+                changed|=SliderFloat("Speed",&m.speed,0,4,"%.2fx",ImGuiSliderFlags_AlwaysClamp);
+                changed|=SliderFloat("Start",&m.start,0,p.duration,"%.2f s",ImGuiSliderFlags_AlwaysClamp);
+                changed|=Checkbox("Loop clip",&m.loop);
+                changedEdit(before,changed);
+                if(button("Play from start",true)){seek(m.start);rt.reset();play();}
+            } else TextWrapped("Static mesh. Use the Scene inspector to record motion keys.");
+        } else TextWrapped("Import a model with embedded animation clips to select and preview a take.");
+        End();
+    }
+    void changedEdit(const Project &before,bool changed) {
+        if(changed) {
+            if(!editing)history.push(before);
+            dirty=true;
+            lastTime=-1;
+        }
+        editing=IsAnyItemActive() && (changed || editing);
+    }
+    void effectsUI() {
+        panel("##emitters",0,T+2,L,H-T-B-4,true);
+        title("PARTICLES");
+        faint("Add a preset");
+        for(int i=0;i<3;i++) {
+            const char *names[]={"Sparks","Fireflies","Burst"};
+            if(button(names[i],i==0,-1) && p.effects.size()<64) {
+                mark();
+                auto &e=p.effects.emplace_back();
+                e.name=names[i];e.seed=int(p.effects.size());
+                e.origin=camera.target;
+                if(i==1){e.spread=.6f;e.velocity={0,.25f,0};e.gravity={0,0,0};e.color={1,5,2};e.endColor={0,1,1};e.stretch=1;e.life=3;e.rate=30;}
+                if(i==2){e.velocity={0,1,0};e.burst=true;e.spread=4;e.rate=200;e.start=t;}
+                emitter=int(p.effects.size())-1;
+                lastTime=-1;
+            }
+        }
+        Separator();
+        for(size_t i=0;i<p.effects.size();i++) {
+            PushID(int(i));
+            if(Selectable((std::to_string(i+1)+"   "+p.effects[i].name).c_str(),int(i)==emitter))emitter=int(i);
+            PopID();
+        }
+        End();
+        panel("##vfx",W-R,T+2,R,H-T-B-4,true);
+        title("EMITTER");
+        if(p.effects.empty())TextWrapped("Add a preset on the left. Scrub or play the timeline to preview.");
+        else {
+            emitter=std::clamp(emitter,0,int(p.effects.size())-1);
+            auto &e=p.effects[emitter];
+            Project before=p;
+            bool changed=InputText("Name",&e.name);
+            changed|=Checkbox("Enabled",&e.enabled);SameLine();changed|=Checkbox("Burst",&e.burst);
+            if(BeginCombo("Attach",e.parent && p.find(e.parent)?p.find(e.parent)->name.c_str():"World")) {
+                if(Selectable("World",!e.parent)){e.parent=0;changed=true;}
+                for(auto &a:p.actors) {
+                    PushID(a.id);
+                    if(Selectable(a.name.c_str(),e.parent==a.id)){e.parent=a.id;changed=true;}
+                    PopID();
+                }
+                EndCombo();
+            }
+            changed|=DragFloat3("Origin",&e.origin.x,.02f);
+            changed|=DragFloat3("Velocity",&e.velocity.x,.02f);
+            changed|=DragFloat3("Gravity",&e.gravity.x,.02f);
+            auto slide=[&](const char *name,float &v,float a,float b){changed|=SliderFloat(name,&v,a,b,"%.3f",ImGuiSliderFlags_AlwaysClamp);};
+            slide("Start",e.start,0,p.duration);
+            slide("Life",e.life,.01f,30);
+            changed|=SliderInt(e.burst?"Count":"Rate",&e.rate,1,2048,"%d",ImGuiSliderFlags_AlwaysClamp);
+            slide("Size",e.size,.001f,1);
+            slide("Stretch",e.stretch,1,20);
+            slide("Spread",e.spread,0,12);
+            changed|=ColorEdit3("Birth",&e.color.x,ImGuiColorEditFlags_HDR|ImGuiColorEditFlags_Float);
+            changed|=ColorEdit3("End",&e.endColor.x,ImGuiColorEditFlags_HDR|ImGuiColorEditFlags_Float);
+            changed|=InputInt("Seed",&e.seed);
+            changedEdit(before,changed);
+            if(button("Replay",true)){seek(e.start);rt.reset();play();}
+            SameLine();
+            if(button("Remove")){mark();p.effects.erase(p.effects.begin()+emitter);}
+        }
+        End();
     }
     void mark() {
         history.push(p);
@@ -163,22 +301,32 @@ struct Editor {
         selected = p.actors.empty() ? -1 : p.actors.front().id;
     }
     void undo(bool redo) {
+        auto &stack=redo?history.future:history.past;
+        if(!stack.empty()) {
+            auto &q=stack.back();
+            if(q.blank!=p.blank || q.baseMap!=p.baseMap || q.models.size()!=p.models.size() ||
+               !std::equal(q.models.begin(),q.models.end(),p.models.begin(),[](auto &a,auto &b){return a.file==b.file;}))
+                rebuild(q);
+        }
         if (redo ? history.redo(p) : history.undo(p)) {
             recover();
             dirty = true;
         }
     }
     void save() {
+        if(scriptDirty && !apply())return;
         if (fs::path(file).extension() != ".gaze")
             throw std::runtime_error("Choose a .gaze filename");
+        fs::create_directories(fs::absolute(file).parent_path());
         p.save(file);
         dirty = false;
         rt.log("Saved " + file);
     }
     void load() {
         auto next = Project::read(file);
-        if (!rt.compile(next.script))
-            return;
+        Runtime probe;
+        if(!probe.compile(next.script))throw std::runtime_error(probe.messages.back());
+        rebuild(next);
         mark();
         p = std::move(next);
         recover();
@@ -334,14 +482,15 @@ struct Editor {
         PopFont();
         SameLine(127);
         SetCursorPosY(18);
-        TextColored(dim, "STUDIO   /   0.4");
-        SameLine(271);
-        const char *tabs[] = {"Scene", "Lua", "Plugins", "Export"};
-        for (int i = 0; i < 4; i++) {
+        TextColored(dim, "STUDIO   /   0.5");
+        SameLine(230);
+        const char *tabs[] = {"Scene","Assets","VFX","Lua","Plugins","Export"};
+        const int pages[]={0,7,8,1,2,3};
+        for (int i = 0; i < 6; i++) {
             if (i)
                 SameLine();
-            if (button(tabs[i], tab == i, 82))
-                tab = i;
+            if (button(tabs[i], tab == pages[i], 73))
+                tab = pages[i];
         }
         SameLine(W - 353);
         if (button("Project", tab == 4, 92))
@@ -453,11 +602,14 @@ struct Editor {
         if (freePose)
             frame.actors = p.actors;
         safeCamera(camera);
-        auto visible = placements(frame.actors);
+        auto visible = instances(frame,t);
         int rw = std::max(96, int(imgW * scaleFactor)), rh = std::max(54, int(imgH * scaleFactor));
-        if (lastTime != t || lastW != rw || lastH != rh || lastCamera != camera || visible != previous) {
-            renderer.sync(visible);
-            stats = renderer.draw(camera, rw, rh, t);
+        if (renderer->materials(frame.materials) || !rt.plugins.empty() || lastTime != t || lastW != rw || lastH != rh || lastCamera != camera || visible != previous) {
+            playClips(*renderer,map,frame,t);
+            renderer->sync(visible);
+            rt.renderHooks(*renderer,map,nullptr);
+            stats = renderer->draw(camera, rw, rh, t);
+            rt.renderHooks(*renderer,map,&stats);
             lastTime = t;
             lastCamera = camera;
             lastW = rw;
@@ -465,7 +617,7 @@ struct Editor {
             previous = std::move(visible);
         }
         SetCursorScreenPos(at);
-        ImGui::Image((ImTextureID)renderer.preview(), {imgW, imgH}, {0, 1}, {1, 0});
+        ImGui::Image((ImTextureID)renderer->preview(), {imgW, imgH}, {0, 1}, {1, 0});
         bool hover = IsItemHovered();
         auto dl = GetWindowDrawList();
         if (grid)
@@ -619,15 +771,138 @@ struct Editor {
                 o.quality=preset-1;
                 changed=true;
             }
+            changed |= Checkbox("Volumetric fog",&o.volumetricFog);
+            changed |= SliderFloat("Fog extinction",&o.fogDensity,0.f,.2f,"%.4f /m");
+            changed |= SliderFloat("Fog anisotropy",&o.fogAnisotropy,-.9f,.9f);
+            changed |= Checkbox("Local fog volumes",&o.fogVolumes);
+            changed |= Checkbox("Shadowed fog",&o.fogShadows);
+            changed |= Checkbox("Fog history",&o.fogTemporal);
+            changed |= Combo("Fog output",&o.fogDebug,"Composite\0Transmission\0Scattering\0");
+            changed |= Checkbox("Glass transmission",&o.transmission);
+            changed |= SliderInt("Ordered transparency layers",&o.transparencyLayers,0,8);
+            changed |= Checkbox("Surface precipitation",&o.precipitation.enabled);
+            changed |= SliderFloat("Temperature",&o.precipitation.temperature,-30,55,"%.1f C");
+            changed |= Checkbox("Rain and snow particles",&o.precipitation.particles);
+            changed |= Checkbox("Splash and ripple impacts",&o.precipitation.impacts);
+            changed |= Checkbox("Local lights on precipitation",&o.precipitation.lighting);
+            changed |= Checkbox("Physical sky (outdoor)",&o.physicalSky);
+            changed |= Checkbox("Volumetric clouds",&o.volumetricClouds);
+            changed |= SliderFloat("Cloud cover",&o.cloudCover,0,1);
+            changed |= Checkbox("Cloud shadows",&o.cloudShadows);
+            changed |= Checkbox("Cloud history",&o.cloudHistory);
             changed |= SliderFloat("Cloud density",&o.clouds,0,2);
             changed |= SliderFloat("Wind",&o.wind,0,8);
-            changed |= Checkbox("TAA (High+)",&o.taa);
+            changed |= Checkbox("Vegetation wind and leaf shading",&o.vegetation);
+            changed |= Checkbox("Motion blur",&o.motionBlur);
+            if(o.motionBlur)changed |= SliderFloat("Shutter angle",&o.shutterAngle,0,360,"%.0f degrees");
+            changed |= Checkbox("Thin lens depth of field",&o.depthOfField);
+            if(o.depthOfField) {
+                changed |= SliderFloat("Sensor height",&o.sensorHeight,4,70,"%.1f mm");
+                changed |= SliderFloat("Lens aperture",&o.metering.aperture,.5f,64,"f/%.1f",ImGuiSliderFlags_Logarithmic);
+            }
+            if(o.depthOfField || o.motionBlur)
+                changed |= Combo("Lens view",&o.lensDebug,"Image\0Shutter displacement\0Focus planes\0");
+            changed |= Checkbox("Multiscale lens bloom",&o.lensBloom);
+            if(o.lensBloom) {
+                changed |= SliderFloat("Bloom threshold",&o.bloomThreshold,.01f,32,"%.2f",ImGuiSliderFlags_Logarithmic);
+                changed |= SliderFloat("Horizontal stretch",&o.bloomStretch,1,2.5f);
+                changed |= Checkbox("Isolate scattered light",&o.bloomDebug);
+            }
+            auto &meter=o.metering;
+            changed |= Combo("Exposure model",&meter.mode,"Legacy\0Calibrated\0Physical EV100\0Automatic\0");
+            if(meter.mode) {
+                if(meter.mode==2) {
+                    changed |= SliderFloat("Aperture",&meter.aperture,.5f,64,"f/%.1f",ImGuiSliderFlags_Logarithmic);
+                    changed |= SliderFloat("Shutter",&meter.shutter,.00001f,60,"%.5f s",ImGuiSliderFlags_Logarithmic);
+                    changed |= SliderFloat("ISO",&meter.iso,1,204800,"%.0f",ImGuiSliderFlags_Logarithmic);
+                }
+                if(meter.mode==3) {
+                    changed |= SliderFloat("Adapt to dark",&meter.rise,.01f,20);
+                    changed |= SliderFloat("Adapt to light",&meter.fall,.01f,20);
+                }
+                changed |= SliderFloat("Local exposure",&meter.local,0,1);
+                changed |= Combo("Colour LUT",&meter.look,"None\0Amber\0Cool\0");
+                changed |= Checkbox("Export HDR PNG",&meter.hdr);
+                if(meter.hdr) {
+                    changed |= SliderFloat("Display peak",&meter.peak,400,10000,"%.0f nit");
+                    changed |= SliderFloat("Diffuse white",&meter.white,80,400,"%.0f nit");
+                }
+            }
+            changed |= Combo("Anti-aliasing",&o.antialias,"Preset\0Off\0FXAA\0SMAA (analytic)\0Temporal HDR\0Temporal upscale\0");
+            if(!o.antialias)changed |= Checkbox("TAA (High+)",&o.taa);
+            if(o.antialias==5)changed |= SliderFloat("Shading scale",&o.renderScale,.5f,1.f);
+            if(o.antialias>=4 || (!o.antialias && o.taa))
+                changed |= Combo("Temporal view",&o.temporalDebug,"Composite\0Velocity\0Rejection and reactive mask\0");
             changed |= SliderFloat("TAA sharpness",&o.sharpen,0,.7f);
+            changed |= Checkbox("Material decals",&o.decals);
+            if(o.decals)changed |= Combo("Decal view",&o.decalDebug,"Shaded\0Coverage\0Normals\0Roughness, metal, coverage\0");
+            changed |= SliderFloat("Terrain range",&o.terrainRange,0,128,"%.1f");
+            changed |= Checkbox("Triplanar terrain",&o.terrainTriplanar);
+            changed |= Checkbox("Terrain height blending",&o.terrainHeights);
+            changed |= Checkbox("Stream texture tiles",&o.streamTextures);
+            changed |= SliderInt("Tile anisotropy",&o.tileAnisotropy,1,8);
+            changed |= Combo("Texture view",&o.tileDebug,"Shaded\0Mip level\0Residency\0");
+            changed |= Checkbox("Stream cluster detail",&o.streamGeometry);
+            if(o.streamGeometry)changed |= Combo("Geometry view",&o.geometryDebug,"Shaded\0Clusters\0Triangles\0Selected LOD\0Residency\0");
+            changed |= SliderFloat("Mesh error budget",&o.meshError,0,8,"%.2f px");
+            changed |= Checkbox("Horizon ambient occlusion",&o.horizonAO);
+            if(o.horizonAO) {
+                changed |= Checkbox("Temporal AO",&o.aoHistory);
+                changed |= Checkbox("Occlude indirect specular",&o.aoSpecular);
+                changed |= Combo("Occlusion view",&o.aoDebug,"Image\0Visibility\0Bent normals\0Specular visibility\0Raw visibility\0");
+            }
             changed |= SliderFloat("Occlusion",&o.ao,0,2);
             changed |= SliderFloat("AO radius",&o.radius,.05f,4,"%.2f m");
             changed |= SliderFloat("Contrast",&o.contrast,.5f,1.5f);
             changed |= SliderFloat("Vignette",&o.vignette,0,1.5f);
             changed |= SliderFloat("Turbidity",&o.water,.1f,4);
+            auto &waterOptions=o.interfaceWater;
+            changed |= Checkbox("Physical water interface",&waterOptions.enabled);
+            changed |= Checkbox("Contact foam",&waterOptions.foam);
+            changed |= DragFloat("Surface height",&waterOptions.level,.02f);
+            changed |= SliderFloat("Water IOR",&waterOptions.ior,1,1.6f);
+            changed |= Combo("Wave model",&waterOptions.waveMode,"Ripples\0Coastal Gerstner\0Open ocean FFT\0");
+            if(waterOptions.waveMode)changed |= Checkbox("Solar caustics",&waterOptions.caustics);
+            if(waterOptions.waveMode==2) {
+                changed |= SliderFloat("Ocean wind",&waterOptions.windSpeed,1,24,"%.1f m/s");
+                changed |= SliderAngle("Wind direction",&waterOptions.windHeading);
+            }
+            changed |= SliderFloat("Wave amplitude",&waterOptions.waves,0,2);
+            changed |= DragFloat3("Water extinction",waterOptions.extinction.data(),.002f,0,5,"%.3f /m",ImGuiSliderFlags_AlwaysClamp);
+            changed |= ColorEdit3("Deep colour",waterOptions.scattering.data(),ImGuiColorEditFlags_Float);
+            changed |= Combo("Water view",&waterOptions.debug,"Composite\0Fresnel\0Path length\0Foam\0");
+            changed |= Combo("Sun shadows",&o.sunFilter,"Preset\0Hard\0PCSS\0");
+            changed |= SliderFloat("Sun radius",&o.sunRadius,.0005f,.06f,"%.4f rad");
+            changed |= SliderFloat("Normal bias",&o.sunNormalBias,0.f,2.f,"%.2f texels");
+            changed |= SliderFloat("Depth bias",&o.sunDepthBias,0.f,1.f,"%.2f texels");
+            changed |= Checkbox("Show cascades",&o.shadowDebug);
+            changed |= Checkbox("Contact shadows",&o.contactShadows);
+            changed |= SliderFloat("Contact reach",&o.contactDistance,.02f,1.f,"%.2f m");
+            changed |= Checkbox("Contact visibility",&o.contactDebug);
+            changed |= Checkbox("Local shadows",&o.localShadows);
+            changed |= Checkbox("Filter local shadows",&o.softLocalShadows);
+            int height=int(o.heightLimit);
+            if(Combo("Relief",&height,"Flat\0Normal\0Parallax\0Displaced\0")){
+                o.heightLimit=HeightMode(height);
+                changed=true;
+            }
+            changed |= Checkbox("Relief shadows",&o.heightShadows);
+            changed |= Checkbox("Wet road interface",&o.hybridRoad);
+            changed |= Checkbox("Road mirror",&o.planarRoad);
+            changed |= Checkbox("Puddle coverage",&o.roadDebug);
+            changed |= Checkbox("Ray reflections (opaque solids)",&o.rayReflections);
+            changed |= Checkbox("Denoise world rays",&o.rayDenoise);
+            changed |= Checkbox("Screen reflections",&o.screenReflections);
+            changed |= Checkbox("Reflection history",&o.reflectionHistory);
+            changed |= Checkbox("Reflection confidence",&o.reflectionDebug);
+            changed |= Checkbox("Local reflections",&o.localReflections);
+            changed |= Checkbox("Box projection",&o.boxProjection);
+            changed |= Checkbox("GGX sky filter",&o.filteredIBL);
+            changed |= Checkbox("Multiple scattering",&o.multipleScattering);
+            changed |= Checkbox("Layered coat",&o.layeredCoat);
+            changed |= Checkbox("Metal flakes",&o.flakes);
+            changed |= Checkbox("Anisotropy and sheen",&o.fabric);
+            changed |= Checkbox("Subsurface diffusion",&o.diffusion);
             Text("CPU submission %.2f ms",stats.cpuMs);
             if(stats.gpuMs>=0) Text("GPU %.2f ms",stats.gpuMs);
         }
@@ -637,10 +912,63 @@ struct Editor {
         changed |= SliderFloat("Warmth", &g.warmth, -1, 1, "%.2f");
         changed |= SliderFloat("Saturation", &g.saturation, 0, 2, "%.2f");
         changed |= SliderFloat("Bloom", &g.bloom, 0, 4, "%.2f");
-        changed |= SliderFloat("Focus", &g.focus, .1, 150, "%.1f m");
+        changed |= SliderFloat("Focus", &g.focus, .1, 150, "%.3f m", ImGuiSliderFlags_Logarithmic);
         changed |= SliderFloat("Defocus", &g.blur, 0, 20, "%.1f px");
         changed |= SliderFloat("Matte", &g.bars, 0, .25f, "%.3f");
         changed |= SliderFloat("Fade", &g.fade, 0, 1, "%.2f");
+        return changed;
+    }
+    bool openMaterial=false;
+    bool surfaceEditor(int source) {
+        bool changed=false;
+        std::map<int,const Batch*> unique;
+        for(const auto &b:map.batches)if(b.source==source && b.materialId>=0)unique.emplace(b.materialId,&b);
+        for(auto &[id,b]:unique) {
+            PushID(id);
+            if(openMaterial)SetNextItemOpen(true,ImGuiCond_Once);
+            if(CollapsingHeader(("Surface / "+b->name).c_str())) {
+                if(openMaterial){SetScrollHereY(0);openMaterial=false;}
+                auto it=std::find_if(p.materials.begin(),p.materials.end(),[&](auto &e){return e.id==id;});
+                auto e=it==p.materials.end()?MaterialEdit::from(*b):*it;
+                TextDisabled("Shared material %d",id);
+                bool edit=ColorEdit3("Base",&e.base.x,ImGuiColorEditFlags_Float);
+                edit|=Checkbox("Unlit",&e.unlit);
+                if(!e.unlit) {
+                    edit|=SliderFloat("Metal",&e.metallic,0,1);
+                    edit|=SliderFloat("Roughness",&e.roughness,0,1);
+                    edit|=SliderFloat("IOR",&e.ior,1,3);
+                    edit|=SliderFloat("Normal",&e.normalScale,0,3);
+                    edit|=SliderFloat("Occlusion",&e.occlusion,0,1);
+                    edit|=SliderFloat("Coat",&e.coat,0,1);
+                    edit|=SliderFloat("Coat width",&e.coatRoughness,0,1);
+                    edit|=SliderFloat("Anisotropy",&e.anisotropy,0,1);
+                    edit|=SliderAngle("Rotation",&e.rotation,-180,180);
+                    edit|=ColorEdit3("Sheen",&e.sheen.x,ImGuiColorEditFlags_Float);
+                    edit|=SliderFloat("Fuzz width",&e.sheenRoughness,0,1);
+                    edit|=SliderFloat("Scatter",&e.subsurface,0,1);
+                    edit|=SliderFloat("Transmission",&e.transmission,0,1);
+                    if(e.subsurface>0)edit|=SliderFloat("Radius",&e.radius,0,.2f,"%.4f m");
+                    if(e.subsurface>0 || e.transmission>0) {
+                        edit|=DragFloat("Thickness",&e.thickness,.001f,0,100,"%.4f m",ImGuiSliderFlags_AlwaysClamp);
+                        edit|=DragFloat3("Extinction",&e.extinction.x,.1f,0,1000,"%.2f",ImGuiSliderFlags_AlwaysClamp);
+                    }
+                }
+                int mode=int(e.mode);
+                edit|=Combo("Coverage",&mode,"Opaque\0Mask\0Blend\0");
+                e.mode=AlphaMode(mode);
+                if(e.mode!=AlphaMode::Opaque)edit|=SliderFloat("Opacity",&e.alpha,0,1);
+                if(e.mode==AlphaMode::Mask)edit|=SliderFloat("Cutoff",&e.cutoff,0,1);
+                if(it!=p.materials.end() && button("Restore imported surface")) {
+                    p.materials.erase(it);
+                    changed=true;
+                } else if(edit) {
+                    if(it==p.materials.end())p.materials.push_back(e);
+                    else *it=e;
+                    changed=true;
+                }
+            }
+            PopID();
+        }
         return changed;
     }
     void inspector() {
@@ -720,6 +1048,7 @@ struct Editor {
                 title("MATERIAL");
                 changed |= ColorEdit3("Tint", &a->tint.x, ImGuiColorEditFlags_Float);
                 changed |= SliderFloat("Roughness", &a->rough, -.75, .75, "%.2f");
+                changed |= surfaceEditor(a->source);
                 DragFloat("Snap step", &increment, .01f, .01f, 10.f);
                 Separator();
                 if (button("Duplicate"))
@@ -1017,7 +1346,7 @@ struct Editor {
                         "duration)\n\nposition(id)\nmove(id, x, y, z)\nrotate(id, x, y, z)\nscale(id, x, y, "
                         "z)\nvisible(id, bool)\ntint(id, r, g, b)\n\ncamera(x, y, z, tx, ty, tz, "
                         "fov)\noffset_camera(dx, dy, dz)\nweather(hour, rain, snow, fog, wet, "
-                        "cover)\ngrade(name [, value])\nlog(message)");
+                        "cover)\ngrade(name [, value])\nlog(message)\nfind_actor(name)   key_down(code)\nemitter(i, enabled [, x, y, z])\nfx_color(i, r, g, b)\nplay_clip(model, clip, speed)\nplugin(name, command, value)\nforce / impulse / raycast / velocity");
             EndChild();
             if (playing)
                 frame = rt.evaluate(p, t);
@@ -1036,6 +1365,14 @@ struct Editor {
                 Separator();
                 title(item.api->name);
                 TextWrapped("%s", item.api->description ? item.api->description : "");
+                if(item.hooks && item.hooks->panel) {
+                    sdk::Panel tools{
+                        [](const char *s){TextUnformatted(s);},
+                        [](const char *s,float *v,float l,float h){return SliderFloat(s,v,l,h);},
+                        [](const char *s){return button(s);}
+                    };
+                    item.hooks->panel(tools);
+                }
                 bool enabled = item.enabled;
                 if (Checkbox("Enabled", &enabled)) {
                     item.toggle(enabled);
@@ -1059,6 +1396,21 @@ struct Editor {
                 }
             }
         } else if (tab == 3) {
+            title("BUILD GAME  /  X64");
+            SetNextItemWidth(W*.42f);
+            InputText("##target",&buildPath);
+            SameLine();
+            auto buildGame=[&](bool windows) {
+                if(scriptDirty)throw std::runtime_error("Apply Lua changes first");
+                bundle(p,binaryDir,buildPath,windows,bundlePlugins?&rt:nullptr);
+                rt.log("Built "+buildPath);
+            };
+            if(button("Build Windows",true))buildGame(true);
+            SameLine();
+            if(button("Build Linux"))buildGame(false);
+            Checkbox("Include enabled native plugins (trusted, same OS only)",&bundlePlugins);
+            faint("Choose a new folder. Start the build with Play.cmd or sh Play.sh.");
+            Separator();
             title("DELIVER  /  PNG SEQUENCE");
             TextWrapped("Use an empty output directory. Frame 0 is the first camera sample. Captions are "
                         "exported separately.");
@@ -1098,9 +1450,19 @@ struct Editor {
             if (button("Save to path", true))
                 save();
             SameLine();
-            if (button("New from map")) {
+            if(button("New empty project")) {
+                t=0;
+                auto next=Project::empty();
+                rebuild(next);
+                mark();p=std::move(next);recover();
+                file="studio/projects/Untitled.gaze";
+            }
+            SameLine();
+            if (button("New Solis demo")) {
+                auto next=Project::demo(Map("assets/Solis.glb"));
+                rebuild(next);
                 mark();
-                p = Project::demo(map);
+                p = std::move(next);
                 recover();
                 file = "studio/projects/Untitled.gaze";
             }
@@ -1155,22 +1517,25 @@ struct Editor {
             End();
             lastTime = -1;
             if (job.running)
-                job.step(p, rt, renderer);
+                job.step(p,rt,*renderer,map);
             return;
         }
+        if(!dropped.empty()){auto path=dropped;dropped.clear();addModel(path);}
         tick(dt);
         toolbar();
         if (tab == 0) {
             hierarchy();
             viewport();
             inspector();
-        } else
-            workspace();
+        } else if(tab==7 || tab==8) {
+            if(tab==7)assetsUI();else effectsUI();
+            viewport();
+        } else workspace();
         timeline();
     }
 };
 } // namespace
-int edit(GLFWwindow *win, Renderer &renderer, const Map &map, Project &p, Runtime &rt, const fs::path &uiFile,
+int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Settings settings, Project &p, Runtime &rt, const fs::path &uiFile,
          const fs::path &project, int w, int h, const fs::path &exe, int page, float at) {
     IMGUI_CHECKVERSION();
     CreateContext();
@@ -1179,9 +1544,18 @@ int edit(GLFWwindow *win, Renderer &renderer, const Map &map, Project &p, Runtim
         throw std::runtime_error("GLFW input initialization failed");
     if (!ImGui_ImplOpenGL3_Init("#version 450 core"))
         throw std::runtime_error("ImGui GL initialization failed");
-    Editor editor(renderer, map, p, rt, project, exe, at);
-    if (page == 5)
+    Editor editor(renderer,map,settings,p,rt,project,exe,at);
+    if(win) {
+        glfwSetWindowUserPointer(win,&editor);
+        glfwSetDropCallback(win,[](GLFWwindow *window,int n,const char **paths){
+            if(n>0)static_cast<Editor*>(glfwGetWindowUserPointer(window))->dropped=paths[0];
+        });
+        rt.key=[win](int code){return !GetIO().WantTextInput && code>=32 && code<=GLFW_KEY_LAST && glfwGetKey(win,code)==GLFW_PRESS;};
+    }
+    if (page == 5 || page == 6) {
         editor.choose(editor.selected);
+        editor.openMaterial=page==6;
+    }
     else
         editor.tab = page;
     bool shot = !uiFile.empty();
@@ -1268,8 +1642,12 @@ int edit(GLFWwindow *win, Renderer &renderer, const Map &map, Project &p, Runtim
     glDeleteTextures(1, &tex);
     glDeleteFramebuffers(1, &fbo);
     ImGui_ImplOpenGL3_Shutdown();
-    if (win)
+    if (win) {
+        glfwSetDropCallback(win,nullptr);
+        glfwSetWindowUserPointer(win,nullptr);
+        rt.key={};
         ImGui_ImplGlfw_Shutdown();
+    }
     DestroyContext();
     return 0;
 }

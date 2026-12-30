@@ -1,3 +1,4 @@
+#include "Canopy.hpp"
 #include "Display.hpp"
 #include "Audio.hpp"
 #include <imgui.h>
@@ -55,6 +56,8 @@ struct Model {
                 }
             }
         }
+        // The player and each pace car always emit one body and four wheels.
+        for(size_t j=n;j<scene.size();++j)scene[j].id=1+j-n;
         graphics.sync(scene);
         scene.resize(n);
         graphics.atmosphere(race.frame());
@@ -223,7 +226,7 @@ struct Hud {
 int main(int argc, char **argv) try {
     int w = 1280, h = 720, id = 1, climate = 0, frames = 1, fps = 24;
     float hour = 17.25f, seconds = 0, meters = 0;
-    bool traffic=false;
+    bool traffic=false,vegetation=false;
     int quality=-1;
     bool hud = true, demo = false, cycle = false, full = false;
     fs::path file, wav;
@@ -236,6 +239,7 @@ int main(int argc, char **argv) try {
             return std::string(argv[i]);
         };
         if (flag == "--traffic") traffic=true;
+        else if (flag == "--vegetation") vegetation=true;
         else if (flag == "--quality") quality=qualityIndex(next());
         else if (flag == "--capture")
             file = fs::absolute(next());
@@ -300,6 +304,7 @@ int main(int argc, char **argv) try {
     Display display;
     display.start(w, h, !file.empty());
     Map data("assets/Vesper.glb");
+    if(vegetation)gaze::prepareConifers(data);
     Model model(data);
     auto renderer = createOpenGL(data, {!full, true, quality});
     Hud overlay;

@@ -17,5 +17,7 @@ struct Atmosphere {
     float distance = 0, length = 1;
     std::span<const float> waves, tracks;
     std::span<const glm::vec4> particles;
+    // Point locations and radiance scale for transient warm lights.
+    std::span<const glm::vec4> flashes;
     static constexpr int grid = 128, bins = 2048;
 };

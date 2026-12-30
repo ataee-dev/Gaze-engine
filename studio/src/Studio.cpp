@@ -34,16 +34,24 @@ void Export::begin(const Project &p, Runtime &rt, const fs::path &path, int widt
     writeText(path / "fps.txt", std::to_string(fps));
     running = true;
 }
-void Export::step(const Project &p, Runtime &rt, Renderer &renderer) {
+void Export::step(const Project &p, Runtime &rt, Renderer &renderer,const Map &map) {
     float t = start + number * rate / fps;
     auto frame = rt.evaluate(p, t);
     if (!rt.healthy())
         throw std::runtime_error(rt.messages.back());
-    renderer.sync(placements(frame.actors));
-    renderer.draw(frame.camera, w, h, t);
+    renderer.materials(frame.materials);
+    playClips(renderer,map,frame,t);
+    renderer.sync(instances(frame,t));
+    rt.renderHooks(renderer,map,nullptr);
+    auto stats=renderer.draw(frame.camera, w, h, t);
+    rt.renderHooks(renderer,map,&stats);
     std::ostringstream name;
     name << "frame-" << std::setw(6) << std::setfill('0') << number << ".png";
     renderer.save(directory / name.str());
+    if(stats.hdrOutput) {
+        fs::create_directories(directory/"HDR");
+        renderer.saveHDR(directory/"HDR"/name.str());
+    }
     if (++number >= total) {
         running = false;
         rt.log("Sequence saved to " + directory.string());
@@ -54,6 +62,9 @@ int main(int argc, char **argv) try {
     int w = 1600, h = 960, fps = 0, page = 0;
     float from = -1, to = -1, speed = 1;
     Settings settings{true, true};
+    fs::path build;
+    bool empty=false,windows=false,sparks=false;
+    std::vector<fs::path> imports;
     for (int i = 1; i < argc; i++) {
         std::string arg = argv[i];
         auto next = [&]() {
@@ -61,7 +72,11 @@ int main(int argc, char **argv) try {
                 throw std::runtime_error("Missing argument for " + arg);
             return std::string(argv[i]);
         };
-        if (arg == "--quality") settings.quality=qualityIndex(next());
+        if(arg=="--new")empty=true;
+        else if(arg=="--import")imports.push_back(fs::absolute(next()));
+        else if(arg=="--sparks")sparks=true;
+        else if(arg=="--bundle"){auto os=next();if(os!="windows" && os!="linux")throw std::runtime_error("Expected windows or linux");windows=os=="windows";build=fs::absolute(next());}
+        else if (arg == "--quality") settings.quality=qualityIndex(next());
         else if (arg == "--ui-shot")
             ui = fs::absolute(next());
         else if (arg == "--export")
@@ -78,10 +93,11 @@ int main(int argc, char **argv) try {
             script = fs::absolute(next());
         else if (arg == "--page") {
             std::string name = next();
-            page = name == "lua"       ? 1
+            page = name=="assets"?7:name=="vfx"?8:name == "lua"       ? 1
                    : name == "plugins" ? 2
                    : name == "export"  ? 3
                    : name == "project" ? 4
+                   : name == "material"? 6
                    : name == "object"  ? 5
                    : name == "scene"   ? 0
                                        : -1;
@@ -110,14 +126,25 @@ int main(int argc, char **argv) try {
     auto exe = fs::absolute(argv[0]).parent_path();
     if (!fs::exists("assets/Solis.glb"))
         fs::current_path(exe);
-    if (map.empty())
-        map = "assets/Solis.glb";
-    Map data(map);
-    Project project = file.empty() ? Project::demo(data) : Project::read(file);
+    if(empty && !file.empty())throw std::runtime_error("Choose --new or --project");
+    Project project=empty?Project::empty():file.empty()?Project::demo(Map(map.empty()?fs::path("assets/Solis.glb"):map)):Project::read(file);
+    if(!map.empty()){project.blank=false;project.baseMap=map.string();}
+    for(auto &path:imports)importModel(project,path);
+    if(sparks)project.effects.emplace_back();
+    auto data=assemble(project);
     if (!script.empty())
         project.script = readText(script);
+    if(!build.empty()) {
+        Runtime check;
+        if(!check.compile(project.script))throw std::runtime_error(check.messages.back());
+        if(!plugin.empty())check.load(plugin);
+        bundle(project,exe,build,windows,plugin.empty()?nullptr:&check);
+        if(save.empty() && ui.empty() && out.empty())return 0;
+    }
     if (!save.empty()) {
+        fs::create_directories(save.parent_path());
         project.save(save);
+        file=save;
         if (ui.empty() && out.empty())
             return 0;
     }
@@ -136,16 +163,16 @@ int main(int argc, char **argv) try {
         job.begin(project, runtime, out, w, h, fps ? fps : project.fps, from, to < 0 ? project.duration : to,
                   speed);
         while (job.running) {
-            job.step(project, runtime, *renderer);
+            job.step(project, runtime, *renderer,data);
             std::cout << job.number << "/" << job.total << std::endl;
         }
         return 0;
     }
     if (display.win) {
-        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.4");
+        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.5");
         glfwSetWindowSizeLimits(display.win, 1100, 700, GLFW_DONT_CARE, GLFW_DONT_CARE);
     }
-    return edit(display.win, *renderer, data, project, runtime, ui, file, w, h, exe, page, from);
+    return edit(display.win, renderer, data,settings, project, runtime, ui, file, w, h, exe, page, from);
 } catch (const std::exception &e) {
     std::cerr << "Gaze: " << e.what() << '\n';
     return 1;

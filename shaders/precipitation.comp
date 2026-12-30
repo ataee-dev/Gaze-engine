@@ -1,0 +1,33 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D topDepth;
+layout(binding=1) uniform sampler2D previous;
+layout(rgba32f,binding=0) writeonly uniform image2D deposit;
+layout(location=0) uniform ivec2 offset;
+layout(location=1) uniform vec3 grid; // centre height, cell size, previous field valid
+layout(location=2) uniform vec4 balance; // liquid and solid input, potential evaporation and melt in mm
+layout(location=3) uniform vec4 initial; // background reservoir and authored minimum
+float top(ivec2 cell) {
+    return grid.x+256.*(.5-texelFetch(topDepth,clamp(cell,ivec2(0),textureSize(topDepth,0)-1),0).r);
+}
+void main() {
+    ivec2 cell=ivec2(gl_GlobalInvocationID.xy),size=imageSize(deposit);
+    if(any(greaterThanEqual(cell,size)))return;
+    float h=top(cell);
+    if(h<=grid.x-127.99) {imageStore(deposit,cell,vec4(0,0,h,0));return;}
+    // One-sided gradients avoid treating the top of a kerb as a wall.
+    float dx=min(abs(top(cell+ivec2(1,0))-h),abs(top(cell-ivec2(1,0))-h));
+    float dz=min(abs(top(cell+ivec2(0,1))-h),abs(top(cell-ivec2(0,1))-h));
+    float slope=grid.y/length(vec3(dx,grid.y,dz));
+    vec2 retention=vec2(smoothstep(.15,.98,slope),smoothstep(.66,.97,slope));
+    ivec2 oldCell=cell+offset;
+    vec2 mass=initial.xy*retention;
+    if(grid.z>0. && all(greaterThanEqual(oldCell,ivec2(0))) && all(lessThan(oldCell,size))) {
+        vec4 old=texelFetch(previous,oldCell,0);
+        if(old.w>0. && abs(h-old.z)<max(.035,grid.y*.55))mass=old.xy;
+    }
+    mass+=balance.xy*retention;
+    float melt=min(mass.y,balance.w);
+    mass+=vec2(melt-balance.z,-melt);
+    imageStore(deposit,cell,vec4(clamp(mass,initial.zw*retention,retention),h,slope));
+}

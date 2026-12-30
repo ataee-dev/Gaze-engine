@@ -1,16 +1,20 @@
 #pragma once
-#include "Gaze.h"
+#include "StudioPlugin.hpp"
 #include "Project.hpp"
 namespace gaze {
 struct Frame {
     Camera camera;
     std::vector<Actor> actors;
+    std::vector<Emitter> effects;
+    std::vector<Model> models;
+    std::vector<MaterialEdit> materials;
 };
 struct ScriptState;
 struct Simulation;
 struct Plugin {
     void *handle = nullptr;
     const GazePlugin *api = nullptr;
+    const sdk::Hooks *hooks=nullptr;
     fs::path file;
     bool enabled = true;
     float strength = 1;
@@ -30,11 +34,13 @@ class Runtime {
 #endif
     std::vector<std::unique_ptr<Plugin>> plugins;
     std::deque<std::string> messages;
+    std::function<bool(int)> key;
     Runtime();
     ~Runtime();
     void log(std::string text);
     bool compile(const std::string &code);
     void load(const fs::path &);
+    void renderHooks(Renderer &,const Map &,const Stats *);
     void reset();
     bool healthy() const;
     Frame evaluate(const Project &, float time);

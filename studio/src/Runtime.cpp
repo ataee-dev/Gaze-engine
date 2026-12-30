@@ -87,6 +87,18 @@ Plugin::Plugin(fs::path path) : file(fs::canonical(path)) {
         release(handle);
         throw std::runtime_error("Cannot load plugin or unsupported ABI: " + file.string());
     }
+#ifdef _WIN32
+    auto extra=(sdk::Entry)GetProcAddress((HMODULE)handle,"gaze_studio");
+#else
+    auto extra=(sdk::Entry)dlsym(handle,"gaze_studio");
+#endif
+    if(extra) {
+        hooks=extra(sdk::version);
+        if(!hooks || hooks->size<sizeof(sdk::Hooks)) {
+            release(handle);
+            throw std::runtime_error("Incompatible Studio SDK");
+        }
+    }
     if (api->start)
         api->start();
 }
@@ -155,8 +167,48 @@ static int api(lua_State *L) {
     if (!c->frame)
         return luaL_error(L, "Scene access requires a callback");
     auto &cam = c->frame->camera;
+    auto &f=*c->frame;
+    if(op==15) {
+        auto name=luaL_checkstring(L,1);
+        for(auto &a:f.actors)if(a.name==name){lua_pushinteger(L,a.id);return 1;}
+        lua_pushnil(L);return 1;
+    }
+    if(op==16) {
+        int key=int(luaL_checkinteger(L,1));
+        lua_pushboolean(L,c->runtime->key && c->runtime->key(key));return 1;
+    }
+    if(op==17 || op==18) {
+        auto index=luaL_checkinteger(L,1);
+        if(index<1 || size_t(index)>f.effects.size())return luaL_error(L,"Unknown emitter");
+        auto &e=f.effects[index-1];
+        if(op==17) {
+            e.enabled=lua_toboolean(L,2);
+            if(lua_gettop(L)>2)e.origin=vec(L,3);
+        } else e.color=vec(L,2);
+        return 0;
+    }
+    if(op==19) {
+        auto index=luaL_checkinteger(L,1);
+        if(index<1 || size_t(index)>f.models.size())return luaL_error(L,"Unknown model");
+        auto &m=f.models[index-1];
+        auto clip=luaL_checkinteger(L,2);
+        if(clip<1 || clip>100000)return luaL_error(L,"Unknown clip");
+        m.clip=int(clip-1);
+        m.speed=std::clamp(number(L,3),0.f,20.f);
+        return 0;
+    }
+    if(op==20) {
+        auto name=luaL_checkstring(L,1);
+        auto method=luaL_checkstring(L,2);
+        auto value=number(L,3);
+        for(auto &p:c->runtime->plugins)if(p->enabled && p->hooks && p->hooks->command &&
+                !std::strcmp(p->api->name,name)) {
+            lua_pushnumber(L,p->hooks->command(method,value));return 1;
+        }
+        lua_pushnil(L);return 1;
+    }
 #ifdef GAZE_PHYSICS
-    if (op >= 11) {
+    if (op >= 11 && op<=14) {
         auto *sim = c->runtime->sim.get();
         if (!sim) {
             lua_pushnil(L);
@@ -279,6 +331,10 @@ struct ScriptState {
         L = lua_newstate(allocate, this);
         if (!L)
             throw std::bad_alloc();
+        luaL_requiref(L,"table",luaopen_table,1);
+        lua_pop(L,1);
+        luaL_requiref(L,"string",luaopen_string,1);
+        lua_pop(L,1);
         luaL_requiref(L, "math", luaopen_math, 1);
         lua_pop(L, 1);
         luaL_requiref(L, "_G", luaopen_base, 1);
@@ -305,9 +361,13 @@ struct ScriptState {
                                "force",
                                "raycast",
                                "velocity"
+#else
+                               ,nullptr,nullptr,nullptr,nullptr
 #endif
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
+            if(!names[i])continue;
             lua_pushlightuserdata(L, &host);
             lua_pushinteger(L, i);
             lua_pushcclosure(L, api, 2);
@@ -361,6 +421,9 @@ struct ScriptState {
         return false;
     }
 };
+void Runtime::renderHooks(Renderer &renderer,const Map &map,const Stats *finished) {
+    for(auto &p:plugins)if(p->enabled && p->hooks && p->hooks->render)p->hooks->render(renderer,map,finished);
+}
 Runtime::Runtime() = default;
 Runtime::~Runtime() = default;
 bool Runtime::healthy() const { return !script || !script->failed; }
@@ -385,7 +448,7 @@ bool Runtime::compile(const std::string &code) {
     return true;
 }
 Frame Runtime::evaluate(const Project &p, float time) {
-    Frame f{p.camera(time), p.sample(time)};
+    Frame f{p.camera(time), p.sample(time),p.effects,p.models,p.materials};
     if (time < previous)
         reset();
     float delta = active ? time - previous : 0;
@@ -509,6 +572,32 @@ Frame Runtime::evaluate(const Project &p, float time) {
                  a.sky,
                  a.graphics};
         }
+    for(auto &module:plugins)if(module->enabled && module->hooks && module->hooks->update) {
+        sdk::Scene scene{p,f.camera,f.actors,f.models,f.effects,f.materials,time,delta,module->strength,this,
+            [](void *host,int code){auto &key=static_cast<Runtime*>(host)->key;return key && key(code);},
+            [](void *host,int actor,V v){
+#ifdef GAZE_PHYSICS
+                auto &sim=static_cast<Runtime*>(host)->sim;
+                if(sim && sim->bodies.contains(actor) && sim->definitions.at(actor).mode==2 && sane(v.x) && sane(v.y) && sane(v.z)) {
+                    sim->world.impulse(sim->bodies.at(actor),v);return true;
+                }
+#endif
+                return false;
+            },
+            [](void *host,V origin,V direction,float *fraction){
+#ifdef GAZE_PHYSICS
+                auto &sim=static_cast<Runtime*>(host)->sim;
+                if(sim && fraction) {
+                    auto id=sim->world.ray(origin,direction,*fraction);
+                    if(sim->actors.contains(id))return sim->actors.at(id);
+                }
+#endif
+                return 0;
+            },
+            [](void *host,const char *s){if(s)static_cast<Runtime*>(host)->log(s);}
+        };
+        module->hooks->update(scene);
+    }
     previous = time;
     safeCamera(f.camera);
     return f;

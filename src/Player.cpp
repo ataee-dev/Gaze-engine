@@ -1,8 +1,9 @@
 #include "Display.hpp"
-#include "Runtime.hpp"
+#include "Scene.hpp"
 
 int main(int argc, char **argv) try {
     fs::path map, project, capture;
+    std::vector<fs::path> plugins;
     Settings settings{true, true};
     for (int i = 1; i < argc; ++i) {
         std::string flag = argv[i];
@@ -10,6 +11,7 @@ int main(int argc, char **argv) try {
             throw std::runtime_error("Missing value for " + flag);
         if (flag == "--quality")
             settings.quality = qualityIndex(argv[i]);
+        else if(flag=="--plugin")plugins.push_back(fs::absolute(argv[i]));
         else if (flag == "--map")
             map = fs::absolute(argv[i]);
         else if (flag == "--project")
@@ -19,18 +21,24 @@ int main(int argc, char **argv) try {
         else
             throw std::runtime_error("Unknown option " + flag);
     }
-    if (!fs::exists("assets/Solis.glb"))
-        fs::current_path(fs::absolute(argv[0]).parent_path());
-    Map data(map.empty() ? fs::path("assets/Solis.glb") : map);
-    auto scene = project.empty() ? gaze::Project::demo(data) : gaze::Project::read(project);
+    auto exe=fs::absolute(argv[0]).parent_path();
+    if(project.empty() && map.empty() && fs::exists(exe/"game.gaze")) {
+        project=exe/"game.gaze";
+        fs::current_path(exe);
+    } else if(!fs::exists("assets/sky.hdr"))fs::current_path(exe);
+    auto scene=project.empty()?gaze::Project::demo(Map(map.empty()?fs::path("assets/Solis.glb"):map)):gaze::Project::read(project);
+    if(!map.empty()){scene.baseMap=map.string();scene.blank=false;}
+    auto data=gaze::assemble(scene);
     gaze::Runtime runtime;
     if (!runtime.compile(scene.script))
         throw std::runtime_error(runtime.messages.back());
+    for(auto &file:plugins)runtime.load(file);
     Display display;
     int w = 1280, h = 720;
     display.start(w, h, !capture.empty());
     auto renderer = createOpenGL(data, settings);
     auto window = display.win;
+    runtime.key=[window](int key){return window && key>=32 && key<=GLFW_KEY_LAST && glfwGetKey(window,key)==GLFW_PRESS;};
     if (window)
         glfwSetWindowTitle(window, "Gaze Engine");
     double start = window ? glfwGetTime() : 0;
@@ -54,8 +62,12 @@ int main(int argc, char **argv) try {
         auto frame = runtime.evaluate(scene, t);
         if (!runtime.healthy())
             throw std::runtime_error(runtime.messages.back());
-        renderer->sync(gaze::placements(frame.actors));
-        renderer->draw(frame.camera, w, h, t);
+        renderer->materials(frame.materials);
+        gaze::playClips(*renderer,data,frame,t);
+        renderer->sync(gaze::instances(frame,t));
+        runtime.renderHooks(*renderer,data,nullptr);
+        auto stats=renderer->draw(frame.camera, w, h, t);
+        runtime.renderHooks(*renderer,data,&stats);
         if (!capture.empty()) {
             renderer->save(capture);
             break;

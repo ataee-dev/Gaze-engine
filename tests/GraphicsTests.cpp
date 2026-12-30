@@ -42,9 +42,11 @@ int main(int argc, char **argv) try {
         << R"({"asset":{"version":"2.0"},"buffers":[{"uri":"triangle.bin","byteLength":72}],
     "bufferViews":[{"buffer":0,"byteLength":72}],
     "accessors":[{"bufferView":0,"componentType":5126,"type":"VEC3","count":3},{"bufferView":0,"byteOffset":36,"componentType":5126,"type":"VEC3","count":3}],
-    "materials":[{"pbrMetallicRoughness":{"metallicFactor":0.76,"roughnessFactor":0.3},"alphaMode":"MASK","alphaCutoff":0.45,"emissiveFactor":[1,0,0],"extensions":{"KHR_materials_emissive_strength":{"emissiveStrength":4}}}],
+    "materials":[{"name":"Asphalt","pbrMetallicRoughness":{"metallicFactor":0.76,"roughnessFactor":0.3},"alphaMode":"MASK","alphaCutoff":0.45,"emissiveFactor":[1,0,0],"extensions":{"KHR_materials_emissive_strength":{"emissiveStrength":4}}}],
     "meshes":[{"primitives":[{"attributes":{"POSITION":0,"NORMAL":1},"material":0}]}],"nodes":[{"mesh":0}]})";
     Map m(dir / "triangle.gltf");
+    check(!m.outdoor && m.lighting.lights.empty() && m.batches.front().response == Response::Standard,
+          "Material names must not change shader routing");
     auto &mat = m.batches.front();
     check(mat.metallic == .76f && mat.roughness == .3f && mat.emissive.x == 4 && mat.cutoff == .45f,
           "material");

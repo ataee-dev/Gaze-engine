@@ -33,10 +33,29 @@ void main(){
         int k=(id-counts.x-counts.y)*2;
         vec4 a=particles[k],v=particles[k+1];
         p=a.xyz;kind=2;
+#ifdef GAZE_CITY
+        // A negative extent encodes a custom soft billboard with linear RGBA.
+        if(a.w<0.){
+            width=height=-a.w;
+            tint=v;
+            kind=3;
+        }else{
+            width=(v.w>1.5?.118:.07)+a.w*(v.w>1.5?.43:.69);
+            height=width;
+            tint=vec4(vec3(.66,.73,.76)*day,(1.-a.w)*(v.w>1.5?.094:.124+params.z*.3));
+        }
+#else
         width=(v.w>1.5?.118:.07)+a.w*(v.w>1.5?.43:.69);
         height=width;
         tint=vec4(vec3(.66,.73,.76)*day,(1.-a.w)*(v.w>1.5?.094:.124+params.z*.3));
+#endif
     }
+#ifdef GAZE_HIGHWAY
+    if(kind==2 && particles[(id-counts.x-counts.y)*2+1].w>2.5){
+        width=.032;height=.077;
+        tint=vec4(18.,4.,.23,1.-particles[(id-counts.x-counts.y)*2].w);
+    }
+#endif
     vec3 dir=normalize(eye-p);
     vec3 right=normalize(cross(vec3(0,1,0),dir)),up=cross(dir,right);
     if(kind==0)up=normalize(vec3(-.2,1,-.068));

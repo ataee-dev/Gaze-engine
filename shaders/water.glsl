@@ -14,5 +14,10 @@ vec3 lakeScatter(vec3 base,vec2 wave,float distanceToEye){
     vec3 through=texture(opaqueColor,bend).rgb;
     vec3 transmission=exp(-vec3(.62,.24,.17)*turbidity*min(80.,path));
     float foam=(1.-smoothstep(.025,.34,path))*smoothstep(.05,.46,wave.x+wave.y);
-    return mix(base*(1.-transmission)+through*transmission,vec3(.55,.65,.66),foam*.54);
+    vec3 foamLight=vec3(.55,.65,.66);
+#ifdef GAZE_PLANET
+    if(planetState.x>0.)
+        foamLight*=diffuseSky(vec3(0,1,0),skySource(solar.xyz))+sunRGB*max(0.,sun.y);
+#endif
+    return mix(base*(1.-transmission)+through*transmission,foamLight,foam*.54);
 }

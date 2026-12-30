@@ -1,0 +1,50 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2D depthTex;
+layout(binding=1) uniform sampler2D geometry;
+layout(binding=2) uniform sampler2D horizons;
+layout(binding=3) uniform sampler2D velocity;
+layout(binding=4) uniform sampler2D history;
+layout(binding=5) uniform sampler2D oldSurface;
+layout(binding=0,rgba16f) writeonly uniform image2D filtered;
+layout(binding=1,rgba16f) writeonly uniform image2D surface;
+layout(location=0) uniform bool continuous;
+layout(location=1) uniform float focalLength;
+#include "view_position.glsl"
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),size=imageSize(filtered);
+    if(any(greaterThanEqual(p,size)))return;
+    vec3 n=texelFetch(geometry,p,0).xyz;
+    vec3 pos=positionAt(p,size);
+    imageStore(surface,p,vec4(n,-pos.z));
+    vec4 centre=texelFetch(horizons,p,0);
+    if(-pos.z>120. || dot(n,n)<.25) {imageStore(filtered,p,centre);return;}
+    vec4 sum=vec4(0);
+    float mass=0.,lo=centre.w,hi=centre.w;
+    for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++) {
+        ivec2 d=ivec2(i,j),q=clamp(p+d,ivec2(0),size-1);
+        vec3 other=texelFetch(geometry,q,0).xyz;
+        float z=positionAt(q,size).z;
+        float w=exp2(-.43*float(i*i+j*j)-abs(z-pos.z)*60./max(.1,-pos.z));
+        w*=smoothstep(.75,.99,dot(n,other));
+        vec4 s=texelFetch(horizons,q,0);
+        sum+=w*s;mass+=w;
+        if(w>.08) {lo=min(lo,s.w);hi=max(hi,s.w);}
+    }
+    vec4 result=mass>.001?sum/mass:centre;
+    if(continuous) {
+        vec4 flow=texelFetch(velocity,p,0);
+        vec2 uv=(vec2(p)+.5)/vec2(size)-flow.xy;
+        if(flow.w>.5 && all(greaterThanEqual(uv,vec2(0))) && all(lessThan(uv,vec2(1)))) {
+            vec4 old=textureLod(oldSurface,uv,0);
+            if(abs(old.w-flow.z)<max(.012,.012*flow.z) && dot(n,old.xyz)>.93) {
+                vec4 past=textureLod(history,uv,0);
+                past.w=clamp(past.w,lo-.012,hi+.012);
+                float trust=.84*(1.-smoothstep(.08,.38,abs(past.w-result.w)));
+                result=mix(result,past,trust);
+            }
+        }
+    }
+    if(dot(result.xyz,result.xyz)>.0001)result.xyz=normalize(result.xyz);
+    imageStore(filtered,p,result);
+}

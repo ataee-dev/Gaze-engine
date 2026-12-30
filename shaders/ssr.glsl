@@ -4,7 +4,7 @@ layout(location=7) uniform int raySteps;
 // View-space ray marching over the opaque HDR result. Invalid rays keep the environment.
 vec3 reflectedScene(vec3 base){
     if(raySteps==0)return base;
-    ivec2 size=textureSize(depthTex,0),pixel=ivec2(gl_FragCoord.xy);
+    ivec2 size=textureSize(depthTex,0),pixel=min(ivec2(coord*vec2(size)),size-1);
     vec4 data=texelFetch(geometry,pixel,0);
     if(data.w>.55||dot(data.xyz,data.xyz)<.2||texelFetch(depthTex,pixel,0).r>=1.)return base;
     vec3 n=normalize(normalToView*data.xyz);
