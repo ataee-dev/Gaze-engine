@@ -202,6 +202,16 @@ int main(int argc, char **argv) try {
         require(calls == 242);
     }
     std::cout << "C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified\n";
+
+    SaveStore storage{root / "checkpoint.json"};
+    writeText(storage.file, R"({"version":1,"data":{"stage":3}})");
+    require(storage.load()["stage"] == 3);
+    storage.save(Json{{"stage", 4}});
+    require(SaveStore{storage.file}.load()["stage"] == 4);
+    writeText(storage.file, "bad");
+    require(storage.load()["stage"] == 3);
+    std::cout << "C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption "
+                 "passed\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

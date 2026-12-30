@@ -316,4 +316,38 @@ void FixedClock::advance(double delta, const std::function<void(double)> &simula
         simulate(seconds());
     }
 }
+
+static Json readSave(const fs::path &file) {
+    auto doc = Json::parse(readText(file));
+    auto version = doc.at("version").get<int>();
+    if (version != 1 && version != 2)
+        throw std::runtime_error("Unsupported save version");
+    auto state = doc.at(version == 1 ? "data" : "state");
+    if (!state.is_object())
+        throw std::runtime_error("Invalid save");
+    return state;
+}
+void SaveStore::save(const Json &data) const {
+    if (!data.is_object() || data.dump().size() > 1024 * 1024)
+        throw std::invalid_argument("Invalid save payload");
+    fs::create_directories(fs::absolute(file).parent_path());
+    if (fs::is_regular_file(file)) {
+        bool valid = false;
+        try {
+            readSave(file);
+            valid = true;
+        } catch (const std::exception &) {
+        }
+        if (valid)
+            writeText(file.string() + ".bak", readText(file));
+    }
+    writeText(file, Json{{"version", 2}, {"state", data}}.dump());
+}
+Json SaveStore::load() const {
+    try {
+        return readSave(file);
+    } catch (const std::exception &) {
+        return readSave(file.string() + ".bak");
+    }
+}
 } // namespace gaze::game

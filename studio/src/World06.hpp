@@ -105,4 +105,10 @@ struct FixedClock {
     double seconds() const { return ticks * step; }
     void advance(double dt, const std::function<void(double)> &simulate, bool single = false);
 };
+
+struct SaveStore {
+    fs::path file;
+    void save(const Json &state) const;
+    Json load() const;
+};
 } // namespace gaze::game
