@@ -219,13 +219,31 @@ static int api(lua_State *L) {
             f.canvas.push_back({x,y,w,h,color,text});
             return 0;
         }
-        if(op==21){
+        if(op==30){
+            auto pos=lua_gettop(L)>=6?vec(L,4):cam.eye;
+            if(f.sounds.size()<32)f.sounds.push_back({std::clamp(number(L,1),20.f,10000.f),
+                std::clamp(number(L,2),.005f,3.f),std::clamp(number(L,3),0.f,1.f),pos});
+            return 0;
+        }
+        if(op==32){
+            auto *key=luaL_checkstring(L,1);
+            int code=int(luaL_checkinteger(L,2));
+            if(code<32 || code>607 || !g->config.actions.contains(key))return luaL_error(L,"Invalid action binding");
+            auto &codes=g->config.actions.at(key);
+            if(codes.empty())codes.push_back(code);else codes[0]=code;
+            g->saved[std::string("binding_")+key]=code;
+            return 0;
+        }
+        if(op==33){cam.graphics.quality=std::clamp(int(luaL_checkinteger(L,1)),0,4);return 0;}
+        if(op==21 || op==31){
             const auto code=luaL_checkstring(L,1);
             auto it=g->config.actions.find(code);
-            bool pressed=false;
-            if(it!=g->config.actions.end() && c->runtime->key)
-                for(int key:it->second)pressed|=c->runtime->key(key);
-            lua_pushboolean(L,pressed);
+            float value=0;
+            if(it!=g->config.actions.end())for(int key:it->second){
+                float v=c->runtime->input?c->runtime->input(key):(c->runtime->key && c->runtime->key(key)?1.f:0.f);
+                value=std::max(value,v);
+            }
+            if(op==21)lua_pushboolean(L,value>.15f);else lua_pushnumber(L,value);
             return 1;
         }
         if(op==22 || op==23) {
@@ -472,7 +490,7 @@ struct ScriptState {
 #else
                                ,nullptr,nullptr,nullptr,nullptr
 #endif
-                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label"
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label","sound","axis","bind_key","quality"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
             if(!names[i])continue;
@@ -604,6 +622,11 @@ bool Runtime::compileProject(const Project &p,bool persistence){
         host->writable=persistence && !host->storage.file.empty();
         if(host->writable && fs::exists(host->storage.file)){
             try{host->saved=host->storage.load();}catch(const std::exception&){log("Save corrupt, starting with defaults");}
+        }
+        for(auto &[key,codes]:host->config.actions){
+            auto id="binding_"+key;
+            if(host->saved.contains(id) && host->saved.at(id).is_number_integer() && !codes.empty())
+                codes[0]=std::clamp(host->saved.at(id).get<int>(),32,607);
         }
         auto &world=host->world;
         world.define("Script",[](const Json& s){return s.is_object() && s.value("version",1)==1 && s.at("module").is_string();});

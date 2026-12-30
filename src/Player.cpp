@@ -1,5 +1,6 @@
 #include "Display.hpp"
 #include "Scene.hpp"
+#include "Controls.hpp"
 #include "World06.hpp"
 
 int main(int argc, char **argv) try {
@@ -39,9 +40,11 @@ int main(int argc, char **argv) try {
     display.start(w, h, !capture.empty());
     auto renderer = createOpenGL(data, settings);
     auto window = display.win;
+    gaze::AudioOutput audio;
+    runtime.input=[window](int key){return gaze::control(window,key);};
     runtime.key=[window](int key){return window && key>=32 && key<=GLFW_KEY_LAST && glfwGetKey(window,key)==GLFW_PRESS;};
     if (window)
-        glfwSetWindowTitle(window, "Gaze Engine");
+        glfwSetWindowTitle(window, scene.title.c_str());
     double start = window ? glfwGetTime() : 0;
     gaze::game::FixedClock clock;
     const bool game=gaze::game::Json::parse(scene.gameData).value("fixedStep",false);
@@ -68,7 +71,7 @@ int main(int argc, char **argv) try {
         if(game){
             double now=window?glfwGetTime():0;
             clock.paused=window && !glfwGetWindowAttrib(window,GLFW_FOCUSED);
-            clock.advance(now-previous,[&](double seconds){frame=runtime.evaluate(scene,float(seconds));});
+            clock.advance(now-previous,[&](double seconds){frame=runtime.evaluate(scene,float(seconds)); if(window)audio.play(frame);});
             previous=now;
             t=float(clock.seconds());
         } else frame = runtime.evaluate(scene, t);

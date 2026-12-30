@@ -3,6 +3,7 @@
 #include "Project.hpp"
 struct lua_State;
 namespace gaze {
+struct EffectSound {float hz=0,seconds=0,volume=0;V position{};};
 struct Widget {float x,y,w,h;glm::vec4 color;std::string text;};
 struct Frame {
     Camera camera;
@@ -11,6 +12,7 @@ struct Frame {
     std::vector<Model> models;
     std::vector<MaterialEdit> materials;
     std::vector<Widget> canvas;
+    std::vector<EffectSound> sounds;
 };
 struct ScriptState;
 struct GameHost;
@@ -40,6 +42,7 @@ class Runtime {
     std::vector<std::unique_ptr<Plugin>> plugins;
     std::deque<std::string> messages;
     std::function<bool(int)> key;
+    std::function<float(int)> input;
     unsigned seed = 1;
     Runtime();
     ~Runtime();

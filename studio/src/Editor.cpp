@@ -3,6 +3,7 @@
 #include <glad/gl.h>
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
+#include "Controls.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -109,6 +110,7 @@ struct Editor {
     fs::file_time_type stamp{};
     int selected = -1, shot = 0, cue = -1, motion = -1, tab = 0, mode = 0, inspect = 1;
     int width = 1280, height = 720, renderFps = 24;
+    AudioOutput output;
     bool keepWorld = true, deleteTree = false;
     bool playing = false, loop = true, follow = true, grid = false, snap = false, local = false, drag = false,
          dirty = false, watch = false, freePose = false;
@@ -600,6 +602,7 @@ struct Editor {
         at.x += (w - imgW) / 2;
         at.y += (h - imgH) / 2;
         frame = rt.evaluate(p, t);
+        if(playing)output.play(frame);
         if (follow)
             camera = frame.camera;
         if (freePose)
@@ -1602,6 +1605,7 @@ int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Setting
         glfwSetDropCallback(win,[](GLFWwindow *window,int n,const char **paths){
             if(n>0)static_cast<Editor*>(glfwGetWindowUserPointer(window))->dropped=paths[0];
         });
+        rt.input=[win](int code){return GetIO().WantTextInput?0.f:control(win,code);};
         rt.key=[win](int code){return !GetIO().WantTextInput && code>=32 && code<=GLFW_KEY_LAST && glfwGetKey(win,code)==GLFW_PRESS;};
     }
     if (page == 5 || page == 6) {
