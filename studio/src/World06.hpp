@@ -81,4 +81,19 @@ class SceneJob {
     void cancel();
     bool finish(Project &target);
 };
+
+class Catalog {
+    fs::path root;
+    Json assets;
+    std::map<std::string, std::weak_ptr<const std::string>> cache;
+    fs::path resolve(const std::string &key) const;
+
+  public:
+    Catalog(fs::path base, Json records) : root(fs::canonical(base)), assets(std::move(records)) {}
+    void move(const std::string &key, const fs::path &destination);
+    std::vector<std::string> reachable(const std::string &key) const;
+    std::shared_ptr<const std::string> bytes(const std::string &key);
+    size_t resident() const;
+    const Json &manifest() const { return assets; }
+};
 } // namespace gaze::game

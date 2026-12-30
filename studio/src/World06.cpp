@@ -238,4 +238,63 @@ bool SceneJob::finish(Project &target) {
     target = std::move(next);
     return true;
 }
+
+static fs::path contained(const fs::path &root, const fs::path &path) {
+    auto absolute = fs::weakly_canonical(root / path);
+    auto relative = absolute.lexically_relative(root);
+    if (path.is_absolute() || relative.empty() || *relative.begin() == "..")
+        throw std::invalid_argument("Outside asset root");
+    return absolute;
+}
+fs::path Catalog::resolve(const std::string &key) const {
+    auto path = contained(root, assets.at(key).at("file").get<std::string>());
+    if (!fs::is_regular_file(path))
+        throw std::runtime_error("Missing asset: " + key);
+    return path;
+}
+std::vector<std::string> Catalog::reachable(const std::string &key) const {
+    std::vector<std::string> list;
+    std::set<std::string> visited;
+    std::vector<std::string> todo{key};
+    while (!todo.empty()) {
+        auto k = todo.back();
+        todo.pop_back();
+        if (!visited.insert(k).second)
+            continue;
+        resolve(k);
+        list.push_back(k);
+        const auto &deps = assets.at(k).at("depends");
+        if (!deps.is_array())
+            throw std::invalid_argument("Expected dependency array");
+        for (auto &id : deps)
+            todo.push_back(id.get<std::string>());
+    }
+    return list;
+}
+void Catalog::move(const std::string &key, const fs::path &destination) {
+    auto src = resolve(key), dst = contained(root, destination);
+    if (fs::exists(dst))
+        throw std::invalid_argument("Asset already exists");
+    Json stage = assets;
+    stage.at(key)["file"] = destination.generic_string();
+    fs::create_directories(dst.parent_path());
+    fs::rename(src, dst);
+    assets.swap(stage);
+    cache.clear();
+}
+std::shared_ptr<const std::string> Catalog::bytes(const std::string &key) {
+    auto path = resolve(key);
+    if (auto p = cache[key].lock())
+        return p;
+    auto p = std::make_shared<const std::string>(readText(path));
+    cache[key] = p;
+    return p;
+}
+size_t Catalog::resident() const {
+    size_t count = 0;
+    for (auto &[key, ref] : cache)
+        if (auto p = ref.lock())
+            count += p->size();
+    return count;
+}
 } // namespace gaze::game

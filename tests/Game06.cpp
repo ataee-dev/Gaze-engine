@@ -158,6 +158,22 @@ int main(int argc, char **argv) try {
     }
     require(notifications == 10000);
     std::cout << "C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates\n";
+
+    auto records = Json::parse(
+        R"({"level":{"file":"copy.gaze","depends":["mesh"]},"mesh":{"file":"wing.gltf","importer":"glTF2","depends":[]}})");
+    writeText(root / "wing.gltf", readText("tests/assets/wing/wing.gltf"));
+    Catalog cat(root, records);
+    require(cat.reachable("level").size() == 2);
+    auto original = cat.bytes("mesh");
+    reject([&] { cat.move("mesh", "../outside"); });
+    cat.move("mesh", "relocated/نام.gltf");
+    auto moved = cat.bytes("mesh");
+    require(cat.reachable("level").size() == 2 && original != moved && *original == *moved);
+    cat.move("mesh", "wing.gltf");
+    records["mesh"]["file"] = "missing";
+    reject([&] { Catalog(root, records).reachable("level"); });
+    std::cout << "C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency "
+                 "checked\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
