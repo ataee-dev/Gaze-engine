@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /workspace/scratch/build
+Test project /workspace/scratch/build
+    Start 68: cinematic-export
+    Start  6: player
+1/9 Test  #6: player ...........................   Passed    6.36 sec
+    Start 48: world-rays
+2/9 Test #68: cinematic-export .................   Passed    7.35 sec
+    Start 67: studio-ui
+3/9 Test #48: world-rays .......................   Passed    2.32 sec
+    Start 15: camera-visibility
+4/9 Test #67: studio-ui ........................   Passed    2.26 sec
+    Start 11: mesh-animation
+5/9 Test #15: camera-visibility ................   Passed    1.10 sec
+    Start 73: physics-world
+6/9 Test #73: physics-world ....................   Passed    0.02 sec
+    Start 66: studio-runtime
+7/9 Test #66: studio-runtime ...................   Passed    0.02 sec
+    Start 69: studio-scene
+8/9 Test #69: studio-scene .....................   Passed    0.03 sec
+9/9 Test #11: mesh-animation ...................   Passed    0.27 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   9.89 sec
