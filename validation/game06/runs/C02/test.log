@@ -1,0 +1,14 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/g06/dev
+[0/2] Re-checking globbed directories...
+[1/9] Building CXX object studio/CMakeFiles/gaze_runtime.dir/src/Runtime.cpp.o
+[2/9] Building CXX object studio/CMakeFiles/gaze_runtime.dir/src/World06.cpp.o
+[3/9] Building CXX object studio/CMakeFiles/gaze_scene.dir/src/Scene.cpp.o
+[4/9] Building CXX object studio/CMakeFiles/game-tests.dir/__/tests/Game06.cpp.o
+[5/9] Building CXX object studio/CMakeFiles/gaze_runtime.dir/src/Project.cpp.o
+[6/9] Linking CXX static library studio/libgaze_runtime.a
+[7/9] Linking CXX static library studio/libgaze_scene.a
+[8/9] Linking CXX executable studio/game-tests
+C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed
+C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed

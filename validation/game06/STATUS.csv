@@ -5,7 +5,7 @@ F03,"Separate runtime, editor, player and CLI; project SDK",PASS,ea6a10e6123684c
 F04,"Schema/version/migration, maintain backward compatibility",PASS,f994d64da8848afaa16be2be466535926cd31ae8,python3 tests/migration06.py BUILD/gaze-cli ../BW06,"Migrate v2 projects, round trip v3, reject invalid versions","8/8 round trips, including both Breakwater projects, preserved originals, UTF-8 filenames and metadata. Three bad documents rejected.",runs/F04,,
 F05,"Test harness, seeded replay, deterministic scene runner",PASS,bc0f2d1eb0b4d46ac67ba109e6ce8ca5eb218b3d,ctest -R replay-seeded and docs/GameSDK.md,"Seeded Aerofoil at tick 60, x=1 and visible. Repeat capture on same renderer.",4 CTests passed. Replay assertions passed and the two PNG files are byte-identical.,runs/F05,,
 C01,"Entity IDs, generation handles and ECS/component registry",PASS,d13b0adffe235abdbe68cc94b3708de838040244,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,"1000 entities, register, attach and remove components, round trip and reject stale handles","C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed",runs/C01,,
-C02,"Scene graph, hierarchy and transforms",TODO,,,,,,,
+C02,"Scene graph, hierarchy and transforms",PASS,9824b62aca4e6c6ce5d031f8715b45e91ad8b4d4,cmake --build BUILD --target game-tests && ctest --test-dir BUILD -R game-systems -V,"Round trip hierarchy, reject cycles, preserve local or world, delete children","C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed",runs/C02,,
 C03,"Component lifecycle/ordering, deferred mutations",TODO,,,,,,,
 C04,"Prefab asset, instance, overrides, variants and nested prefab",TODO,,,,,,,
 C05,Scene manager and transitions,TODO,,,,,,,
