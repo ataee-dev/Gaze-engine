@@ -111,4 +111,11 @@ struct SaveStore {
     void save(const Json &state) const;
     Json load() const;
 };
+
+struct Config {
+    std::string id, startup;
+    std::map<std::string, std::vector<int>> actions;
+    static Config read(const Project &p);
+    fs::path saveFile() const;
+};
 } // namespace gaze::game

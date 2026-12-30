@@ -350,4 +350,42 @@ Json SaveStore::load() const {
         return readSave(file.string() + ".bak");
     }
 }
+
+Config Config::read(const Project &p) {
+    auto j = Json::parse(p.gameData);
+    Config c;
+    c.id = j.value("id", std::string{});
+    if (c.id.size() > 64 ||
+        c.id.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") !=
+            std::string::npos)
+        throw std::invalid_argument("Invalid game identifier");
+    c.startup = j.value("startup", "main");
+    if (j.contains("actions"))
+        c.actions = j.at("actions").get<decltype(c.actions)>();
+    for (auto &[key, codes] : c.actions)
+        for (auto code : codes)
+            if (code < 0 || code > 999)
+                throw std::invalid_argument("Invalid input code for " + key);
+    return c;
+}
+fs::path Config::saveFile() const {
+    if (id.empty())
+        return {};
+    auto dir = std::getenv("GAZE_USER_DATA");
+    if (dir && *dir)
+        return fs::absolute(dir) / id / "save.json";
+#ifdef _WIN32
+    dir = std::getenv("LOCALAPPDATA");
+    if (dir && *dir)
+        return fs::path(dir) / "Gaze" / id / "save.json";
+#else
+    dir = std::getenv("XDG_DATA_HOME");
+    if (dir && *dir)
+        return fs::path(dir) / "gaze" / id / "save.json";
+    dir = std::getenv("HOME");
+    if (dir && *dir)
+        return fs::path(dir) / ".local/share/gaze" / id / "save.json";
+#endif
+    return {};
+}
 } // namespace gaze::game

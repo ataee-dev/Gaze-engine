@@ -212,6 +212,14 @@ int main(int argc, char **argv) try {
     require(storage.load()["stage"] == 3);
     std::cout << "C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption "
                  "passed\n";
+
+    auto configured = p;
+    configured.gameData = R"({"id":"example","actions":{"accept":[32,257]}})";
+    require(Config::read(configured).actions.at("accept").size() == 2 &&
+            Config::read(configured).startup == "main");
+    configured.gameData = R"({"id":"../etc"})";
+    reject([&] { Config::read(configured); });
+    std::cout << "C12 configuration defaults, alternative keys and invalid save ID verified\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
