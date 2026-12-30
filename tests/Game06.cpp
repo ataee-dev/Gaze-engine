@@ -265,6 +265,13 @@ int main(int argc, char **argv) try {
     for (auto label : {"left start", "left on", "left update", "left step", "left off", "left gone"})
         require(logged(label));
     std::cout << "G02 all six callbacks on reopened scene containing typed properties passed\n";
+
+    scriptProject.script = "function on_frame() signal('open',5) end";
+    require(scripts.compileProject(scriptProject));
+    scripts.evaluate(scriptProject, 0);
+    require(!scripts.healthy());
+    std::cout
+        << "G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
