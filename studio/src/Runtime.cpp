@@ -384,10 +384,11 @@ struct ScriptState {
         failed = true;
         return false;
     }
-    bool execute(int args) {
+    bool trustedBuilder = false;
+    bool execute(int args, bool building=false) {
         lua_sethook(
             L, [](lua_State *s, lua_Debug *) { luaL_error(s, "Lua instruction limit"); }, LUA_MASKCOUNT,
-            150000);
+            building && trustedBuilder ? 8000000 : 150000);
         bool ok = check(lua_pcall(L, args, 0, 0));
         lua_sethook(L, nullptr, 0, 0);
         if (used > 7 * 1024 * 1024) {
@@ -443,7 +444,10 @@ bool Runtime::compile(const std::string &code, const std::function<void(lua_Stat
         return false;
     }
     auto next = std::make_unique<ScriptState>(this);
-    if (bind) bind(next->L);
+    if (bind) {
+        next->trustedBuilder = true;
+        bind(next->L);
+    }
     if (!next->init(code))
         return false;
     script = std::move(next);
@@ -476,7 +480,7 @@ Frame Runtime::evaluate(const Project &p, float time) {
         script->host.frame = &f;
     if (!active) {
         if (script && script->begin("on_start"))
-            script->execute(0);
+            script->execute(0, true);
         for (auto &module : plugins)
             if (module->enabled && module->api->start) {
                 module->toggle(false);
