@@ -1,0 +1,11 @@
+import json,pathlib
+p=pathlib.Path('studio/projects/Aerofoil.gaze').resolve()
+j=json.loads(p.read_bytes())
+j['models'][0]['file']=str((p.parent/j['models'][0]['file']).resolve())
+j.update(format=3,game={'id':'ui-test'},script='''function on_frame()
+ panel(40,40,750,210,.05,.1,.18,.94)
+ panel(40,40,6,210,.15,.9,.82,1)
+ label(75,65,685,46,1,1,1,1,"Gaze Studio   /   06")
+ label(75,140,685,42,.35,.92,.79,1,"شروع بازی ۱۲۳   Gaze 2026")
+end''')
+pathlib.Path('../scratch/g06/ui.gaze').write_text(json.dumps(j))
