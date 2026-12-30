@@ -29,7 +29,7 @@ local function update(dt,hit)
     end
 end
 local function render(t)
-    local r=s.room
+    local r=floor(s.room)
     signal("lock",r-1+(s.open and 1 or 0))
     local gate=r==1 and -4 or -18
     if r==2 then move(id("Cube1"),0,.6,0) end

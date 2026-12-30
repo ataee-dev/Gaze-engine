@@ -159,6 +159,7 @@ static void pushPrimitive(lua_State *L,const Json &v){
 }
 static Json primitive(lua_State *L,int at){
     if(lua_isboolean(L,at))return bool(lua_toboolean(L,at));
+    if(lua_isinteger(L,at))return lua_tointeger(L,at);
     if(lua_type(L,at)==LUA_TNUMBER && std::isfinite(lua_tonumber(L,at)))return lua_tonumber(L,at);
     if(lua_type(L,at)==LUA_TSTRING && lua_rawlen(L,at)<4096)return std::string(lua_tostring(L,at));
     throw std::invalid_argument("Expected primitive string, boolean or finite number");
@@ -756,7 +757,7 @@ Frame Runtime::evaluate(const Project &p, float time) {
         lua_pushnumber(L, p.duration);
         script->execute(3);
     }
-    if(session)session->update(f,time,delta,*this);
+    if(session && (!script || !script->failed))session->update(f,time,delta,*this);
 #ifdef GAZE_PHYSICS
     if (sim) {
         constexpr double dt = 1. / 120.;

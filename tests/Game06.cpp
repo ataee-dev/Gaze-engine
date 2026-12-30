@@ -284,6 +284,30 @@ int main(int argc, char **argv) try {
     scripts.evaluate(scriptProject, 0);
     require(!scripts.healthy());
     std::cout << "G08 invalid hot edit retained running state and Lua filesystem access was rejected\n";
+
+    auto persistence=Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
+    auto savePath=fs::absolute(root/"persist").string();
+#ifdef _WIN32
+    _putenv_s("GAZE_USER_DATA",savePath.c_str());
+#else
+    setenv("GAZE_USER_DATA",savePath.c_str(),1);
+#endif
+    Runtime one;
+    int key=257;
+    one.key=[&](int k){return k==key;};
+    require(one.compileProject(persistence,true));
+    one.evaluate(persistence,0);
+    key=87;
+    auto frame=one.evaluate(persistence,.05f);
+    key=75;one.evaluate(persistence,.06f);
+    require(one.healthy());
+    Runtime two;key=76;two.key=one.key;
+    require(two.compileProject(persistence,true));
+    auto reloaded=two.evaluate(persistence,0);
+    require(two.healthy() && frame.camera.eye==reloaded.camera.eye);
+    auto saved=SaveStore{Config::read(persistence).saveFile()}.load();
+    require(saved.at("game.room").is_number_integer());
+    std::cout<<"Save regression retained integer room identity and camera coordinates across sessions\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
