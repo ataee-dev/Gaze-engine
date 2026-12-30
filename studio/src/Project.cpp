@@ -257,18 +257,28 @@ void Project::save(const fs::path &path) const {
     relative(local.baseMap);
     for(auto &m:local.models)relative(m.file);
     json j = local;
-    j["format"] = 2;
+    j["format"] = 3;
+    j["game"] = json::parse(local.gameData);
+    if (!j["game"].is_object()) throw std::runtime_error("Expected game object");
     writeText(path, j.dump(2));
 }
 Project Project::read(const fs::path &path) {
     auto j = json::parse(readText(path));
-    if (j.at("format") != 2)
+    if (!j.at("format").is_number_integer() || (j.at("format") != 2 && j.at("format") != 3))
         throw std::runtime_error("Unsupported project version");
     if(!j.contains("materials"))j["materials"]=json::array();
     if(!j.contains("blank"))j["blank"]=false;
     if(!j.contains("baseMap"))j["baseMap"]="";
     for(auto name:{"models","effects"})if(!j.contains(name))j[name]=json::array();
     auto p = j.get<Project>();
+    if (j.at("format")==3) {
+        if (!j.at("game").is_object()) throw std::runtime_error("Expected game object");
+        auto known = json(p);
+        for (auto &[key, value] : j.items())
+            if (key!="format" && key!="game" && !known.contains(key))
+                throw std::runtime_error("Unknown project field: "+key);
+        p.gameData = j.at("game").dump();
+    }
     auto resolve=[&](std::string &name){
         if(!name.empty())name=(fs::absolute(path).parent_path()/name).lexically_normal().string();
     };

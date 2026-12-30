@@ -74,6 +74,7 @@ struct Project {
     std::vector<Shot> shots;
     std::vector<Cue> cues;
     std::vector<Motion> motion;
+    std::string gameData = "{}";  // JSON extension object, preserved by editing and export
     int nextId() const;
     Actor *find(int id);
     void erase(int id);

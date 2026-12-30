@@ -6,7 +6,7 @@ int main(int argc,char **argv) try {
     auto p=Project::read(fs::absolute(argv[2]));
     std::string op=argv[1];
     Runtime session;
-    if(!session.compile(p.script))throw std::runtime_error(session.messages.back());
+    if(op!="migrate" && !session.compile(p.script))throw std::runtime_error(session.messages.back());
     if(op=="bundle" && argc==5) {
         std::string platform=argv[3];
         if(platform!="windows" && platform!="linux")throw std::invalid_argument("Expected windows or linux");
