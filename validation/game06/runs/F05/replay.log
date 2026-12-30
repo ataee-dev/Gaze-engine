@@ -1,0 +1,33 @@
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/g06/dev
+[0/2] Re-checking globbed directories...
+[1/16] Building CXX object CMakeFiles/gaze-player.dir/src/Player.cpp.o
+[2/16] Building CXX object studio/CMakeFiles/gaze_runtime.dir/src/Runtime.cpp.o
+[3/16] Linking CXX static library studio/libgaze_runtime.a
+[4/16] Building CXX object studio/CMakeFiles/gaze_scene.dir/src/Scene.cpp.o
+[5/16] Linking CXX static library studio/libgaze_scene.a
+[6/16] Linking CXX executable GazeEngine
+[7/16] Building CXX object studio/CMakeFiles/beacon.dir/plugins/Beacon.cpp.o
+[8/16] Linking CXX shared module plugins/beacon.so
+[9/16] Building CXX object studio/CMakeFiles/gaze-studio.dir/src/Studio.cpp.o
+[10/16] Building CXX object studio/CMakeFiles/studio-scene-tests.dir/__/tests/StudioScene.cpp.o
+[11/16] Linking CXX executable studio/studio-scene-tests
+[12/16] Building CXX object studio/CMakeFiles/gaze-cli.dir/src/Cli.cpp.o
+[13/16] Linking CXX executable gaze-cli
+[14/16] Building CXX object studio/CMakeFiles/gaze-studio.dir/src/Editor.cpp.o
+[15/16] Linking CXX executable gaze-studio
+Internal ctest changing into directory: /workspace/scratch/g06/dev
+Test project /workspace/scratch/g06/dev
+    Start  6: player
+1/4 Test  #6: player ...........................   Passed    2.65 sec
+    Start 67: studio-ui
+2/4 Test #67: studio-ui ........................   Passed    2.31 sec
+    Start 69: studio-scene
+3/4 Test #69: studio-scene .....................   Passed    0.03 sec
+    Start 70: replay-seeded
+4/4 Test #70: replay-seeded ....................   Passed    0.21 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   5.21 sec

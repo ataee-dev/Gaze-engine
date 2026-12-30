@@ -1,0 +1,5 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seed 4242 ticks 61 actors 1 draws 3 triangles 9824
+Aerofoil / 1 actors
+c1b087b782863f9153e5b825c39e4d84e2e4038b38a88c09a9a1d41ccef5b1d7  validation/game06/runs/F05/repeat.png
+c1b087b782863f9153e5b825c39e4d84e2e4038b38a88c09a9a1d41ccef5b1d7  validation/game06/runs/F05/replay.png
