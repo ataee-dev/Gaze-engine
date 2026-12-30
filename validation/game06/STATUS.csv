@@ -1,5 +1,5 @@
 ﻿id,title,status,commit,reproduction,expected,observed,evidence,perf,blocker
-F01,"Current repository audit, SHAs, builds and existing regression tests",TODO,,,,,,,
+F01,"Current repository audit, SHAs, builds and existing regression tests",PASS,bd8f8f5d49cbb8acf67e386bf10964b1d75b4667,runs/F01/build.sh then replay.sh as documented,"Both unmodified builds, six smoke checks and four real captures",6/6 passed. Legacy Breakwater defines no tests. Caldera and Aurelia rendered alongside Vesper and Studio.,runs/F01,,
 F02,"Unified canonical CMake runtime/renderer package, version/pin",TODO,,,,,,,
 F03,"Separate runtime, editor, player and CLI; project SDK",TODO,,,,,,,
 F04,"Schema/version/migration, maintain backward compatibility",TODO,,,,,,,
