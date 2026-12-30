@@ -187,4 +187,55 @@ Json instantiate(const Json &library, const Json &instance) {
     };
     return expand(instance, 0);
 }
+
+void SceneJob::begin(fs::path file) {
+    if (job.valid())
+        throw std::logic_error("Scene load in progress");
+    state = std::make_shared<State>();
+    job = std::async(std::launch::async, [s = state, file = std::move(file)] {
+        s->progress = 5;
+        auto p = Project::read(file);
+        s->progress = 60;
+        auto data = Json::parse(p.gameData);
+        if (data.contains("entities")) {
+            const auto &list = data.at("entities");
+            if (!list.is_array())
+                throw std::runtime_error("Expected entity list");
+            std::set<std::string> seen;
+            for (auto &e : list) {
+                if (s->cancel)
+                    break;
+                auto obj = instantiate(data.value("prefabs", Json::object()), e);
+                auto id = obj.at("uuid").get<std::string>();
+                if (id.empty() || !seen.insert(id).second)
+                    throw std::runtime_error("Duplicate or empty UUID");
+                int owner = obj.value("actor", 0);
+                if (owner && !p.find(owner))
+                    throw std::runtime_error("Unknown referenced actor");
+                s->progress = 60 + int(35 * seen.size() / list.size());
+            }
+        }
+        s->progress = 100;
+        return p;
+    });
+}
+bool SceneJob::ready() const {
+    return job.valid() && job.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
+}
+void SceneJob::cancel() {
+    if (state)
+        state->cancel = true;
+}
+bool SceneJob::finish(Project &target) {
+    if (!job.valid())
+        throw std::logic_error("No pending scene");
+    if (state->cancel) {
+        job.wait();
+        job = {};
+        return false;
+    }
+    auto next = job.get();
+    target = std::move(next);
+    return true;
+}
 } // namespace gaze::game

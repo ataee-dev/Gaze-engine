@@ -104,6 +104,20 @@ int main(int argc, char **argv) try {
     library["switch"]["prefab"] = "gate";
     reject([&] { instantiate(library, patch); });
     std::cout << "C04 two variants retain independent nested overrides after base changes, cycle rejected\n";
+
+    SceneJob job;
+    Project current = Project::empty();
+    job.begin(root / "copy.gaze");
+    require(job.finish(current) && current.title == p.title && job.progress() == 100);
+    writeText(root / "broken.gaze", "{");
+    job.begin(root / "broken.gaze");
+    reject([&] { job.finish(current); });
+    require(current.title == p.title);
+    job.begin(root / "copy.gaze");
+    job.cancel();
+    require(!job.finish(current));
+    std::cout
+        << "C05 async load committed, corrupt scene and cancelled replacement preserved current scene\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

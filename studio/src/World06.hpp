@@ -1,5 +1,7 @@
 #pragma once
 #include "Project.hpp"
+#include <atomic>
+#include <future>
 #include <map>
 #include <nlohmann/json.hpp>
 #include <set>
@@ -63,4 +65,20 @@ class Lifecycle {
     void tick();
 };
 Json instantiate(const Json &library, const Json &instance);
+
+class SceneJob {
+    struct State {
+        std::atomic<int> progress{0};
+        std::atomic<bool> cancel{false};
+    };
+    std::shared_ptr<State> state;
+    std::future<Project> job;
+
+  public:
+    void begin(fs::path);
+    int progress() const { return state ? state->progress.load() : 0; }
+    bool ready() const;
+    void cancel();
+    bool finish(Project &target);
+};
 } // namespace gaze::game
