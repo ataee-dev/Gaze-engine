@@ -435,11 +435,15 @@ void Runtime::reset() {
     active = false;
 }
 bool Runtime::compile(const std::string &code) {
+    return compile(code, {});
+}
+bool Runtime::compile(const std::string &code, const std::function<void(lua_State*)> &bind) {
     if (code.size() > 131072) {
         log("Script too large");
         return false;
     }
     auto next = std::make_unique<ScriptState>(this);
+    if (bind) bind(next->L);
     if (!next->init(code))
         return false;
     script = std::move(next);

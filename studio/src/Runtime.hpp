@@ -1,6 +1,7 @@
 #pragma once
 #include "StudioPlugin.hpp"
 #include "Project.hpp"
+struct lua_State;
 namespace gaze {
 struct Frame {
     Camera camera;
@@ -39,6 +40,7 @@ class Runtime {
     ~Runtime();
     void log(std::string text);
     bool compile(const std::string &code);
+    bool compile(const std::string &code, const std::function<void(lua_State*)> &bind);
     void load(const fs::path &);
     void renderHooks(Renderer &,const Map &,const Stats *);
     void reset();
