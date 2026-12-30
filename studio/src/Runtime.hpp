@@ -36,6 +36,7 @@ class Runtime {
     std::vector<std::unique_ptr<Plugin>> plugins;
     std::deque<std::string> messages;
     std::function<bool(int)> key;
+    unsigned seed = 1;
     Runtime();
     ~Runtime();
     void log(std::string text);

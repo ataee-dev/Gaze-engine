@@ -336,6 +336,9 @@ struct ScriptState {
         luaL_requiref(L,"string",luaopen_string,1);
         lua_pop(L,1);
         luaL_requiref(L, "math", luaopen_math, 1);
+        lua_getfield(L,-1,"randomseed");
+        lua_pushinteger(L,r->seed);
+        lua_call(L,1,0);
         lua_pop(L, 1);
         luaL_requiref(L, "_G", luaopen_base, 1);
         lua_pop(L, 1);

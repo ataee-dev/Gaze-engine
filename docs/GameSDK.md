@@ -15,3 +15,7 @@ Only gaze-studio links editor tools. The standalone player GazeEngine and gaze-c
 ## Project format 3
 
 Read format 2 as a legacy project with empty game metadata. Save as format 3. Use `gaze-cli migrate old.gaze copy.gaze` to update paths relative to the copy and validate it without executing scripts. Keep assets in place. The command refuses to overwrite a file. Put custom JSON data inside the game object. Unknown top-level keys in v3 produce an error. Older binaries need the format 2 original.
+
+## Replaying a project
+
+Run `gaze-cli replay studio/projects/Aerofoil.gaze tests/replay06.json capture.png` from the engine root. Every input entry replaces the held GLFW key codes at its tick. Tick zero starts at time zero. Simulation steps advance at 60 Hz with the declared Lua RNG seed. Final actor assertions run before rendering. Linux CI runs the same example with `ctest -R replay-seeded`. PNG byte comparisons are local to the same build and driver.
