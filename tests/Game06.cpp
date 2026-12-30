@@ -141,6 +141,23 @@ int main(int argc, char **argv) try {
     reject([&] { job.finish(current); });
     std::cout << "C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and "
                  "extension data. Dangling actor rejected\n";
+
+    World pool;
+    int notifications = 0;
+    Lifecycle reuse(pool, [&](Handle h, Phase phase) {
+        if (phase == Phase::Update) {
+            notifications++;
+            reuse.destroy(h);
+        }
+    });
+    for (int round = 0; round < 100; round++) {
+        for (int i = 0; i < 100; i++)
+            reuse.spawn(std::to_string(i));
+        reuse.tick();
+        require(pool.entities().empty() && pool.capacity() == 100);
+    }
+    require(notifications == 10000);
+    std::cout << "C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';
