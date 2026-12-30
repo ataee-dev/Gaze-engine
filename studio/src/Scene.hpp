@@ -2,6 +2,7 @@
 #include "Runtime.hpp"
 #include "Animation.hpp"
 namespace gaze {
+void drawCanvas(Renderer &,const Frame &,int,int);
 constexpr int particleSource=10001;
 Map assemble(const Project &project,Project *addLast=nullptr);
 void importModel(Project &,const fs::path &);

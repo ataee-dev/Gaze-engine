@@ -53,6 +53,7 @@ static void replay(const Project &p, const fs::path &input, const fs::path &imag
     playClips(*renderer, data, f, time);
     renderer->sync(instances(f, time));
     auto stats = renderer->draw(f.camera, w, h, time);
+    drawCanvas(*renderer,f,w,h);
     renderer->save(image);
     std::cout << "seed " << seed << " ticks " << count << " actors " << f.actors.size() << " draws "
               << stats.draws << " triangles " << stats.triangles << '\n';

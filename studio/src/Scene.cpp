@@ -172,6 +172,9 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
         }
         writeText(tmp/(windows?"Play.cmd":"Play.sh"),launch+(windows?" %*\r\n":" \"$@\"\n"));
         copy("assets/sky.hdr",tmp/"assets/sky.hdr");
+        if(p.gameData!="{}"){
+            for(auto name:{"DejaVuSans.ttf","LICENSE.txt"})copy(fs::path("assets/fonts")/name,tmp/"assets/fonts"/name);
+        }
         Project local=p;
         auto pack=[&](std::string &name,fs::path folder) {
             auto file=fs::canonical(name);

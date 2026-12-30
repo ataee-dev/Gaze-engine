@@ -45,6 +45,7 @@ void Export::step(const Project &p, Runtime &rt, Renderer &renderer,const Map &m
     rt.renderHooks(renderer,map,nullptr);
     auto stats=renderer.draw(frame.camera, w, h, t);
     rt.renderHooks(renderer,map,&stats);
+    drawCanvas(renderer,frame,w,h);
     std::ostringstream name;
     name << "frame-" << std::setw(6) << std::setfill('0') << number << ".png";
     renderer.save(directory / name.str());

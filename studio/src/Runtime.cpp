@@ -210,6 +210,15 @@ static int api(lua_State *L) {
     if(op>=21) {
         auto *g=c->game;
         if(!g)return luaL_error(L,"Requires a game project");
+        if(op==28 || op==29){
+            if(f.canvas.size()>=256)return luaL_error(L,"Canvas budget exceeded");
+            float x=number(L,1),y=number(L,2),w=number(L,3),h=number(L,4);
+            auto color=glm::vec4(vec(L,5),number(L,8));
+            const char *text=op==29?luaL_checkstring(L,9):"";
+            if(op==29 && (!*text || lua_rawlen(L,9)>1024))return 0;
+            f.canvas.push_back({x,y,w,h,color,text});
+            return 0;
+        }
         if(op==21){
             const auto code=luaL_checkstring(L,1);
             auto it=g->config.actions.find(code);
@@ -463,7 +472,7 @@ struct ScriptState {
 #else
                                ,nullptr,nullptr,nullptr,nullptr
 #endif
-                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property"
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
             if(!names[i])continue;

@@ -3,12 +3,14 @@
 #include "Project.hpp"
 struct lua_State;
 namespace gaze {
+struct Widget {float x,y,w,h;glm::vec4 color;std::string text;};
 struct Frame {
     Camera camera;
     std::vector<Actor> actors;
     std::vector<Emitter> effects;
     std::vector<Model> models;
     std::vector<MaterialEdit> materials;
+    std::vector<Widget> canvas;
 };
 struct ScriptState;
 struct GameHost;

@@ -613,6 +613,7 @@ struct Editor {
             rt.renderHooks(*renderer,map,nullptr);
             stats = renderer->draw(camera, rw, rh, t);
             rt.renderHooks(*renderer,map,&stats);
+            drawCanvas(*renderer,frame,rw,rh);
             lastTime = t;
             lastCamera = camera;
             lastW = rw;

@@ -80,6 +80,7 @@ int main(int argc, char **argv) try {
         runtime.renderHooks(*renderer,data,nullptr);
         auto stats=renderer->draw(frame.camera, w, h, t);
         runtime.renderHooks(*renderer,data,&stats);
+        gaze::drawCanvas(*renderer,frame,w,h);
         if (!capture.empty()) {
             renderer->save(capture);
             break;
