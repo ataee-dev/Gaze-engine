@@ -1,0 +1,10 @@
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+Model name:                              AMD EPYC 9V45 96-Core Processor
+cmake version 3.31.10
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c++ (Debian 14.2.0-19) 14.2.0
+1.13.2.git.kitware.jobserver-pipe-1
+9af9cbc7eb3d45de5dcbd39a3dc91bb764610a3d7b7390a59e2d9acf2dad1341  BW06/Aurelia/assets/F458.glb

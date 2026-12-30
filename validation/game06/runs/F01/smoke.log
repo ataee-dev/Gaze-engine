@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /workspace/scratch/g06/linux
+Test project /workspace/scratch/g06/linux
+    Start  6: player
+    Start 66: studio-runtime
+1/6 Test #66: studio-runtime ...................   Passed    0.01 sec
+    Start 67: studio-ui
+2/6 Test #67: studio-ui ........................   Passed    3.80 sec
+    Start 68: cinematic-export
+3/6 Test  #6: player ...........................   Passed    6.65 sec
+    Start 69: studio-scene
+4/6 Test #69: studio-scene .....................   Passed    0.02 sec
+    Start 73: physics-world
+5/6 Test #73: physics-world ....................   Passed    0.02 sec
+6/6 Test #68: cinematic-export .................   Passed    6.39 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =  10.20 sec

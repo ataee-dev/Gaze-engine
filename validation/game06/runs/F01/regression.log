@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /workspace/scratch/g06/linux
+Test project /workspace/scratch/g06/linux
+      Start  6: player
+      Start 68: cinematic-export
+ 1/74 Test  #6: player ...........................   Passed    2.71 sec
+      Start 67: studio-ui
+ 2/74 Test #67: studio-ui ........................   Passed    1.94 sec
+      Start 69: studio-scene
+ 3/74 Test #69: studio-scene .....................   Passed    0.03 sec
+      Start 73: physics-world
+ 4/74 Test #73: physics-world ....................   Passed    0.05 sec
+      Start 66: studio-runtime
+ 5/74 Test #66: studio-runtime ...................   Passed    0.03 sec
+      Start  1: capture
+ 6/74 Test #68: cinematic-export .................   Passed    5.79 sec
+      Start  2: visibility
+ 7/74 Test  #1: capture ..........................   Passed    1.42 sec
+      Start  3: invalid_view
+ 8/74 Test  #3: invalid_view .....................   Passed    0.00 sec
+      Start  4: graphics-data
+ 9/74 Test  #4: graphics-data ....................   Passed    0.00 sec
+      Start  5: cascades
