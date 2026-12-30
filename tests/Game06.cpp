@@ -41,6 +41,27 @@ int main(int argc, char **argv) try {
     require(!world.valid(first) && world.valid(world.find(id)) && world.snapshot() == data);
     reject([&] { world.get(first); });
     std::cout << "C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed\n";
+
+    auto graph = Project::empty();
+    for (int i = 1; i <= 3; i++) {
+        Actor a;
+        a.id = i;
+        a.parent = i - 1;
+        a.transform.position = {float(i), 0, 0};
+        graph.actors.push_back(a);
+    }
+    auto &nodes = graph.actors;
+    require(worldOf(nodes, 3)[3].x == 6 && !reparent(nodes, 1, 3));
+    nodes[0].transform.rotation = {0, 42, 0};
+    nodes[0].transform.scale = V(2);
+    auto pose = worldOf(nodes, 3);
+    require(reparent(nodes, 3, 0, true));
+    for (int i = 0; i < 4; i++)
+        require(glm::length(worldOf(nodes, 3)[i] - pose[i]) < .001f);
+    require(reparent(nodes, 3, 2) && nodes[2].transform.position == V(pose[3]));
+    graph.eraseTree(2);
+    require(nodes.size() == 1 && nodes.front().id == 1);
+    std::cout << "C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed\n";
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

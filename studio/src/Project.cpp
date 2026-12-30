@@ -87,13 +87,32 @@ void Project::erase(int id) {
     std::erase_if(actors, [=](auto &a) { return a.id == id; });
     std::erase_if(motion, [=](auto &a) { return a.actor == id; });
 }
+void Project::eraseTree(int id) {
+    if (!find(id)) return;
+    std::unordered_set<int> removed{id};
+    bool more=true;
+    while (more) {
+        more=false;
+        for (auto &a:actors)
+            if (removed.contains(a.parent) && removed.insert(a.id).second) more=true;
+    }
+    auto game=json::parse(gameData);
+    if(game.contains("entities")){
+        auto &list=game.at("entities").get_ref<json::array_t &>();
+        std::erase_if(list,[&](auto &e){return removed.contains(e.value("actor",0));});
+        gameData=game.dump();
+    }
+    std::erase_if(actors,[&](auto &a){return removed.contains(a.id);});
+    std::erase_if(effects,[&](auto &e){return removed.contains(e.parent);});
+    std::erase_if(motion,[&](auto &m){return removed.contains(m.actor);});
+}
 static const Actor *lookup(const std::vector<Actor> &actors, int id) {
     for (auto &a : actors)
         if (a.id == id)
             return &a;
     return nullptr;
 }
-bool reparent(std::vector<Actor> &actors, int child, int parent) {
+bool reparent(std::vector<Actor> &actors, int child, int parent, bool preserveWorld) {
     int id = parent;
     for (size_t n = 0; id; n++) {
         auto a = lookup(actors, id);
@@ -103,6 +122,22 @@ bool reparent(std::vector<Actor> &actors, int child, int parent) {
     }
     for (auto &a : actors)
         if (a.id == child) {
+            if (preserveWorld) {
+                auto m = glm::inverse(worldOf(actors, parent))*worldOf(actors, child);
+                Transform t;
+                t.position = V(m[3]);
+                glm::mat3 rotation(m);
+                for (int i=0;i<3;i++) {
+                    t.scale[i]=glm::length(rotation[i]);
+                    if (!(t.scale[i]>=.001f)) return false;
+                    rotation[i]/=t.scale[i];
+                }
+                t.rotation=glm::degrees(glm::eulerAngles(glm::quat_cast(rotation)));
+                auto delta=glm::abs(t.matrix()[0]-m[0]);
+                for(int i=1;i<4;i++)delta=glm::max(delta,glm::abs(t.matrix()[i]-m[i]));
+                if(!glm::all(glm::lessThan(delta,glm::vec4(.0005f))))return false;
+                a.transform=t;
+            }
             a.parent = parent;
             return true;
         }

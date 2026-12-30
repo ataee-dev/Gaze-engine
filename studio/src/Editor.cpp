@@ -108,6 +108,7 @@ struct Editor {
     fs::file_time_type stamp{};
     int selected = -1, shot = 0, cue = -1, motion = -1, tab = 0, mode = 0, inspect = 1;
     int width = 1280, height = 720, renderFps = 24;
+    bool keepWorld = true, deleteTree = false;
     bool playing = false, loop = true, follow = true, grid = false, snap = false, local = false, drag = false,
          dirty = false, watch = false, freePose = false;
     bool scriptDirty = false, outdoor = false;
@@ -540,7 +541,7 @@ struct Editor {
                             if (auto payload = AcceptDragDropPayload("actor")) {
                                 int child = *(int *)payload->Data;
                                 mark();
-                                if (!reparent(p.actors, child, a.id))
+                                if (!reparent(p.actors, child, a.id, keepWorld))
                                     rt.log("Hierarchy cycle blocked");
                             }
                             EndDragDropTarget();
@@ -990,18 +991,19 @@ struct Editor {
                 changed |= Checkbox("Visible", &a->enabled);
                 SameLine();
                 TextColored(dim, "ID %d", a->id);
+                Checkbox("Preserve world pose", &keepWorld);
                 if (BeginCombo("Parent",
                                a->parent && p.find(a->parent) ? p.find(a->parent)->name.c_str() : "Scene")) {
                     if (Selectable("Scene")) {
-                        a->parent = 0;
-                        changed = true;
+                        if(reparent(p.actors,selected,0,keepWorld))changed=true;
+                        else rt.log("Cannot preserve world pose with shear");
                     }
                     for (auto &par : p.actors)
                         if (par.id != selected) {
                             PushID(par.id);
                             if (Selectable(par.name.c_str(), par.id == a->parent)) {
-                                if (!reparent(p.actors, selected, par.id))
-                                    rt.log("Cannot create cycle");
+                                if (!reparent(p.actors, selected, par.id, keepWorld))
+                                    rt.log("Invalid parent or pose cannot preserve shear");
                                 else
                                     changed = true;
                             }
@@ -1051,12 +1053,13 @@ struct Editor {
                 changed |= surfaceEditor(a->source);
                 DragFloat("Snap step", &increment, .01f, .01f, 10.f);
                 Separator();
+                Checkbox("Delete children too", &deleteTree);
                 if (button("Duplicate"))
                     copyActor(selected);
                 SameLine();
                 if (button("Delete")) {
                     mark();
-                    p.erase(selected);
+                    if(deleteTree)p.eraseTree(selected); else p.erase(selected);
                     selected = -1;
                     motion = -1;
                 }

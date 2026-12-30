@@ -78,6 +78,7 @@ struct Project {
     int nextId() const;
     Actor *find(int id);
     void erase(int id);
+    void eraseTree(int id);
     void validate() const;
     void save(const fs::path &path) const;
     static Project read(const fs::path &path);
@@ -89,7 +90,7 @@ struct Project {
 };
 void safeCamera(Camera &);
 std::vector<Placement> placements(const std::vector<Actor> &);
-bool reparent(std::vector<Actor> &, int child, int parent);
+bool reparent(std::vector<Actor> &, int child, int parent, bool preserveWorld=false);
 glm::mat4 worldOf(const std::vector<Actor> &, int id);
 struct History {
     std::deque<Project> past, future;
