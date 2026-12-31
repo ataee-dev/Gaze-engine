@@ -1,3 +1,9 @@
+# Gaze Studio 0.6 development preview
+
+[Getting started in Persian](docs/Studio-06-fa.md) · [C++ and Lua SDK](docs/GameSDK.md) · [Editable games](samples/game06) · [Acceptance ledger](validation/game06/STATUS.csv)
+
+Build the Studio and CLI from this source tree. The versioned preview uses game projects in format 3, reads format 2 and supplies one runtime for all five samples. In Studio, open Project, choose a sample and press F5. The Windows binaries are cross-built. Native Windows verification, manual controls, GPU measurements and remaining feature work are tracked separately. Earlier links below refer to the previous published builds.
+
 # Gaze Studio 0.5 Preview
 
 ویرایشگر، موتور اجرایی، انیمیشن، Lua، فیزیک Jolt، افکت‌های ذره‌ای و SDK افزونه.
