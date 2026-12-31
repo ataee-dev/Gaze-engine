@@ -1,0 +1,29 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     A I R    W I N G
+label Objective clear
+label 067   SEC       /       00981   PTS
+label DRONES    0 / 3          BEST    00981
+label 01
+label Restart
+label >
+label 02
+label Load checkpoint
+label 03
+label Main menu
+label W / S    Select       ENTER    Confirm
+label M    Main menu          R    Restart
+Lua compiled
+state/menu
+state/play
+phase/1  time 0.18  x 0.0  h 0.0  z 0.0
+phase/2  time 3.55  x 0.0  h 0.0  z 0.0
+phase/3  time 3.78  x 0.0  h 0.0  z 0.0
+phase/4  time 6.98  x 0.0  h 0.0  z 0.0
+phase/5  time 10.17  x 0.0  h 0.0  z -26.8
+phase/7  time 29.75  x 13.0  h 27.0  z -574.2
+phase/8  time 35.35  x 0.0  h 24.0  z -574.2
+phase/9  time 46.60  x 0.0  h 3.2  z -325.7
+phase/10  time 65.52  x -0.0  h 0.0  z -115.9
+state/victory
+capture 87.4833 cpu_ms 165.176 gpu_ms -1 elapsed_ms 1205.75 draws 28 triangles 65282
+seed 71 ticks 5250 actors 975 draws 28 triangles 65282

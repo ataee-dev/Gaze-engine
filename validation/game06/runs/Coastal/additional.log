@@ -1,0 +1,12 @@
+clear
+rain
+storm
+mist
+damage
+shield
+hangar peak 0.0229 rms 0.00365 stereo difference 0.00273
+ignition peak 0.1135 rms 0.01772 stereo difference 0.00702
+weather peak 0.1813 rms 0.03983 stereo difference 0.01559
+boost peak 0.2042 rms 0.04404 stereo difference 0.01749
+drones peak 0.2091 rms 0.03011 stereo difference 0.0104
+landing peak 0.0928 rms 0.01864 stereo difference 0.00329

@@ -1,0 +1,22 @@
+menu Start mission 6 ticks 32.42 s
+inspect Inspection 25 ticks 4.52 s
+pause Paused 10 ticks 3.63 s
+fa شروع مأموریت 8 ticks 3.84 s
+fa-reopen تنظیمات پرواز 8 ticks 4.37 s
+engine-stop Start engine 470 ticks 4.47 s
+runway Try again 1180 ticks 4.86 s
+retry Board cockpit 1194 ticks 0.8 s
+save Pause 825 ticks 0.63 s
+resume Pause 9 ticks 0.83 s
+backup Pause 9 ticks 0.51 s
+school Objective clear 5250 ticks 1.61 s
+mission-low Objective clear 5500 ticks 1.6 s
+landed low time 88.12 score 1860 health 100
+mission-medium Objective clear 5500 ticks 12.08 s
+landed medium time 88.12 score 1860 health 100
+mission-high Objective clear 5500 ticks 40.23 s
+landed high time 88.12 score 1860 health 100
+reopen Objective clear 24 ticks 0.84 s
+restart Board cockpit 14 ticks 1.13 s
+no-gear Try again 5400 ticks 2.25 s
+All cases passed, bundle scene unchanged 8861f7eb36040a58232a0df8fa1b3d3030bb62043cfdb040983bdb432c6ecba8
