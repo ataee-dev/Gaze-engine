@@ -32,7 +32,7 @@ local function update(dt,hit)
         local desired=clamp((-s.z-42)*.31,0,19)+axis("jump")*5-axis("down")*4
         s.pitch=clamp((desired-s.h)*1.8,-11,11)
         s.h=s.h+(desired-s.h)*dt*1.6
-        if hit.interact and s.z< -123 and s.z> -300 then
+        if hit.interact and s.burst<=0 and s.points<3 and s.z< -123 and s.z> -300 then
             s.points=s.points+1;s.burst=.4;ping(620)
             log("mission/pulse")
         end
@@ -85,7 +85,8 @@ local function render(t)
     elseif s.stage==1 then camera(6-s.seq*1.95,4.6,-6.8,0,2.64,-3.3,59)
     elseif s.view==1 then
         local c=cos(a)
-        camera(x,y+1.55,z-3.68*c,x-10*sin(a),y+1+s.pitch*.1,z-14*c,75)
+        local forward=sin(a)
+        camera(x-3.68*forward,y+1.8,z-3.68*c,x-14*forward,y+1.25+s.pitch*.08,z-14*c,78)
     elseif s.view==2 then camera(x+14,y+3,z+5,x,y,z,52)
     else camera(x+sin(a)*17,y+5.4,z+cos(a)*17,x-8*sin(a),y+.3,z-8*cos(a),59) end
     if state=="play" then

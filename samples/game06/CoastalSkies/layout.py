@@ -50,13 +50,42 @@ plane("Instrument panel",0,1.09,-4.96,1.22,.6,.16,"1A2835")
 plane("Display",0,1.12,-4.86,.89,.34,.08,"195663")
 for i in range(7):plane("Readout",-.37+i*.119,1.11,-4.81,.071,.15+.09*m.sin(i),.03,[.15,1.3,1.11])
 plane("Stick",.32,1.06,-4.1,.08,.51,.08,"263B45",1,(-15,0,0))
-add("Sea",0,-3.5,-170,1900,1,1900,"237587")
+# The coast is built in an arbitrary local coordinate system. No map or survey data.
+def patch(nx,nz,point):
+    vertices=[[point(i/nx,j/nz) for j in range(nz+1)] for i in range(nx+1)]
+    result=[]
+    for i in range(nx):
+        for j in range(nz):
+            a,b,c,d=vertices[i][j],vertices[i][j+1],vertices[i+1][j+1],vertices[i+1][j]
+            result.extend([(a,b,c),(a,c,d)])
+    return result
+def terrain(u,v):
+    z=v*1160-760
+    x=(u-.5)*1210
+    coast=75+18*m.cos(z*.047)+22*m.sin(z*.031)
+    edge=abs(x)-coast
+    k=max(0,edge)
+    ridge=abs(m.sin(.026*z+1.1*m.cos(.035*x))+.61*m.cos(.049*x-.013*z))
+    rough=1.7*m.sin(x*81.21+z*75)+3*m.cos(88.65*x)
+    h=-13+min(1,k/30)*20+min(1,k/116)*(17+40*ridge+9*m.cos(.151*x+.094*z)+rough)
+    h+=max(0,min(1,(-z-510)/90))*(67+24*m.sin(.028*x)+13*m.cos(.064*z))
+    return [x,round(h,3),z]
+water=patch(38,38,lambda u,v:(2000*(u-.5),0,2000*(v-.5)-160))
+p.extra.extend([('Bay',water),('Ridgeline',patch(77,77,terrain))])
+add("Tidal bay",0,-3,-0.1,1,1,1,"4F9FA1",11)
+add("Highlands",0,0,0,1,1,1,"62827C",12)
+for i in range(56):
+    z=-221+5.05*i
+    side=[-1,1][i%2]
+    add("Shore rock",side*(67+5*m.sin(9*i)), -3.22,z,16+6*m.sin(7*i),6.5+3*m.sin(3*i),18,"687377",3,rotation=(0,41*i%360,0))
+    if z>-163:
+        for j in range(2):
+            add("Pine",side*(45+4*m.sin(i)+6*j),1.75,z+j*3,3,4.7+1.5*m.cos(i*j),3.1,"31594E",2)
+
 add("Coast",0,-1.65,-62,140,3,226,"6B9377")
 add("Flight deck",0,-.105,-65,38,.22,214,"48545B",body=1)
 for side in (-1,1):
     for i in range(18):
-        x=side*(150+i%6*41)
-        add("Peak",x,11,-510+i*42,88+i%4*32,71+i%5*21,126,"66857D" if i%2 else "637677",2)
         add("Light",side*13,.16,30-11*i,.27,.25,.27,[1.9,1.3,.28],1)
     add("Runway strip",side*11,.017,-65,.19,.015,206,"F3D0A1")
     add("Wall",side*15,6,2,.64,12,30,"9CA8AE")
@@ -88,4 +117,52 @@ p.j['effects']=[dict(copy.deepcopy(sample['effects'][0]),parent=base,origin=[0,0
 p.j['shots'][0]['camera']['sky'].update(hour=15.8,cover=.42,fog=.16)
 canopy=next(a for a in p.j["actors"] if a["name"]=="Canopy")
 canopy["pivot"]=canopy["transform"]["position"]=[0,.9,-1.35]
+# Small mechanical detail is attached to the aircraft hierarchy, never baked into the camera.
+for sign in [-1,1]:
+    plane("Windscreen arch",sign*.49,1.57,-4.53,.047,.83,.066,"1C2A33",rotation=(0,0,sign*19))
+    plane("Console",sign*.58,1.08,-4.0,.31,.17,1.5,"18212D")
+    plane("Side display",sign*.46,1.13,-4.76,.25,.3,.064,"133A44",rotation=(0,-sign*21,0))
+    for i in range(6):
+        plane("Selector",sign*.57,1.22,-4.68+.16*i,.069,.092,.067,"CB733D" if i==0 else "849097",1)
+        plane("Indicator",sign*.45,1.22,-4.68+.16*i,.047,.091,.08,[.3,.88,1.4])
+    for j in range(7):
+        plane("Hinge",sign*(1.25+j*.45),.34-j*.018,1.3+j*.14,.39,.012,.023,"59636A",rotation=(0,-sign*17,0))
+    for z in [14,9,4,-1,-6,-11]:
+        add("Window",sign*14.6,7.4,z, .07,2.82,3.9,[.82,1.54,1.92])
+        add("Sill",sign*14.4,5.96,z,.62,.19,4.1,"445258")
+        add("Service bridge",sign*13.4,4.6,z,2,.15,5,"434952")
+        add("Guard",sign*12.45,5.42,z,.075,.075,5,"FFAC37")
+        add("Post",sign*12.45,5.02,z,.074,.95,.075,"FCC349")
+        add("Diagonal truss",sign*14.42,7.36,z,.11,.13,4.7,"374953",rotation=(-35,0,0))
+        add("Foot",sign*14.21,.83,z,.99,1.66,.9,"233543")
+    for i in range(7):
+        add("Shutter",sign*7.3,1.4+i*1.21,16.43,14.38,1.16,.18,"465661")
+        add("Seam",sign*7.3,.81+i*1.21,16.29,14.4,.068,.13,"202E36")
+    for i in range(3):
+        add("Hose reel",sign*10.4,.78,i*2.35,.68,.35,.68,"232D35",1,rotation=(0,0,90))
+    for i in range(11):add("Caution stripe",sign*8.75,.034,15-2.6*i,.69,.02,.27,"FFE172",rotation=(0,-sign*30,0))
+plane("Windscreen frame",0,1.965,-4.53,.79,.045,.07,"20313B")
+plane("Coaming",0,1.43,-4.93,1.25,.065,.36,"0F1B22")
+for i in range(4):
+    plane("Readout bar",0,1.03+.052*i,-4.78,.33,.009,.02,[.19,.85,1.1])
+for i in range(6):
+    plane("Fastener",-.5+i*.2,1.45,-4.81,.026,.055,.025,"AEB4B9",1)
+# Warm service trailer with wheel hubs, drum, coupling and a beacon.
+cart=add("Trailer",-9.9,.9,-7,1,1,1,"DDC462",-1)
+add("Chassis",0,0,0,2.2,.56,5,"B3532E",parent=cart)
+add("Drum",0,1.02,0,1.82,4.18,1.82,"C5C2A2",1,cart,(90,0,0))
+for sign in [-1,1]:
+    for end in [-1,1]:
+        add("Trailer wheel",sign*1.04,-.45,end*1.48,.89,.4,.89,"19232A",1,cart,(0,0,90))
+    add("Harness",0,1.04,sign*1.29,1.91,.19,1.91,"4E5861",1,cart,(90,0,0))
+add("Beacon",0,2,1.52,.22,.4,.22,[3.2,.12,.04],1,cart)
+for i in range(4):
+    add("Safety line",0,.052,4.5+i*.37,5.5,.019,.18,"DFC486")
+
+graphics=p.j["shots"][0]["camera"]["graphics"]
+graphics['interfaceWater'].update(enabled=True,waveMode=1,level=-3,waves=.34,windSpeed=7.8)
+graphics.update(clouds=.7,physicalSky=True,fogDensity=.004)
 p.finish()
+(p.dir/'geometry.gltf.render.json').write_text(json.dumps(dict(
+    geometry=dict(optimize=True,lodLevels=3),responses=[0]*11+[1,0],
+    fogVolumes=[dict(low=[-15,.1,-11],high=[15,10,16],density=.006,fade=2.1,albedo=[.84,.78,.62])]),indent=2))
