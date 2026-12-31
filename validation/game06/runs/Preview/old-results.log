@@ -1,0 +1,6 @@
+CoastalSkies previous wins 1 after load 2
+Traceback (most recent call last):
+  File "/workspace/Studio06/validation/game06/results.py", line 22, in <module>
+    assert original==resumed, name+' repeated or changed a completed result'
+           ^^^^^^^^^^^^^^^^^
+AssertionError: CoastalSkies repeated or changed a completed result
