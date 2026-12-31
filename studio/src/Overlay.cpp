@@ -7,6 +7,11 @@
 #include <map>
 #ifndef _WIN32
 #include <dlfcn.h>
+#else
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
 #endif
 namespace gaze {
 namespace {
@@ -36,6 +41,43 @@ std::vector<uint32_t> visual(const std::string &text) {
             uint32_t dir = 0x40;
             if (convert(points.data(), int(points.size()), &dir, out.data(), nullptr, nullptr, nullptr))
                 return out;
+        }
+    }
+#else
+    if (rtl) {
+        // Resolve the Windows 10+ platform ICU API from System32. Shape logical
+        // Arabic characters before reordering so embedded Latin runs stay LTR.
+        static auto library = LoadLibraryExW(L"icu.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (!library)
+            return points;
+        using Shape = int32_t (*)(const char16_t *, int32_t, char16_t *, int32_t, uint32_t, int32_t *);
+        using Open = void *(*)();
+        using Close = void (*)(void *);
+        using Para = void (*)(void *, const char16_t *, int32_t, uint8_t, uint8_t *, int32_t *);
+        using Write = int32_t (*)(void *, char16_t *, int32_t, uint16_t, int32_t *);
+        static auto shape = reinterpret_cast<Shape>(GetProcAddress(library, "u_shapeArabic"));
+        static auto open = reinterpret_cast<Open>(GetProcAddress(library, "ubidi_open"));
+        static auto close = reinterpret_cast<Close>(GetProcAddress(library, "ubidi_close"));
+        static auto set = reinterpret_cast<Para>(GetProcAddress(library, "ubidi_setPara"));
+        static auto write = reinterpret_cast<Write>(GetProcAddress(library, "ubidi_writeReordered"));
+        if (shape && open && close && set && write) {
+            std::u16string logical;
+            for (auto cp : points)
+                logical.push_back(cp <= 0xffff ? char16_t(cp) : u'?');
+            std::vector<char16_t> shaped(logical.size() * 2 + 4), ordered(shaped.size());
+            int32_t err = 0;
+            auto n = shape(logical.data(), int32_t(logical.size()), shaped.data(), int32_t(shaped.size()), 8,
+                           &err);
+            if (err <= 0) {
+                if (auto context = open()) {
+                    set(context, shaped.data(), n, 0xfe, nullptr, &err);
+                    int32_t written =
+                        err <= 0 ? write(context, ordered.data(), int32_t(ordered.size()), 2, &err) : 0;
+                    close(context);
+                    if (err <= 0 && written > 0 && written <= int(ordered.size()))
+                        return std::vector<uint32_t>(ordered.begin(), ordered.begin() + written);
+                }
+            }
         }
     }
 #endif
