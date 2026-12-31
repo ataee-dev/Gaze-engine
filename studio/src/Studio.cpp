@@ -170,7 +170,7 @@ int main(int argc, char **argv) try {
         return 0;
     }
     if (display.win) {
-        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.5");
+        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.6 preview");
         glfwSetWindowSizeLimits(display.win, 1100, 700, GLFW_DONT_CARE, GLFW_DONT_CARE);
     }
     return edit(display.win, renderer, data,settings, project, runtime, ui, file, w, h, exe, page, from);

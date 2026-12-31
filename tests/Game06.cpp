@@ -1,4 +1,5 @@
 #include "Runtime.hpp"
+#include "PlaySession.hpp"
 #include "World06.hpp"
 #include <iostream>
 using namespace gaze;
@@ -308,6 +309,31 @@ int main(int argc, char **argv) try {
     auto saved=SaveStore{Config::read(persistence).saveFile()}.load();
     require(saved.at("game.room").is_number_integer());
     std::cout<<"Save regression retained integer room identity and camera coordinates across sessions\n";
+
+    auto edit=Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
+    edit.save(root/"before.gaze");
+    {
+        PlaySession play(edit);
+        int key=257;
+        play.runtime.input=[&](int code){return code==key?1.f:0.f;};
+        play.update(.02,false);
+        key=87;
+        play.update(.1,false);
+        auto position=play.frame.camera.eye;
+        play.clock.paused=true;
+        play.update(1.0,false);
+        require(play.frame.camera.eye==position && play.clock.ticks==7);
+        play.update(0,true);
+        require(play.clock.ticks==8 && play.frame.camera.eye.z<position.z);
+        play.frame.actors.front().transform.position.x=123;
+        play.frame.actors.push_back(Actor{});
+    }
+    auto author=readText(root/"before.gaze");
+    edit.save(root/"after.gaze");
+    require(author==readText(root/"after.gaze"));
+    require(edit.actors.front().transform.position.x!=123);
+    std::cout<<"E12 pause freezes, step advances once and discarded play changes leave authoring file identical\n";
+
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

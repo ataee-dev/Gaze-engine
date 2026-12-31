@@ -1,4 +1,5 @@
 #include "Editor.hpp"
+#include "PlaySession.hpp"
 #include "World06.hpp"
 #include <glad/gl.h>
 #define GLFW_INCLUDE_NONE
@@ -354,7 +355,56 @@ struct Editor {
         freePose = false;
         playing = false;
     }
+    std::unique_ptr<PlaySession> preview;
+    GLFWwindow *gameWindow=nullptr;
+    bool gameProject()const {return p.gameData!="{}" && game::Json::parse(p.gameData).value("fixedStep",false);}
+    void startPreview() {
+        if(scriptDirty && !apply())return;
+        auto game=std::make_unique<PlaySession>(p);
+        for(auto &plugin:rt.plugins)if(plugin->enabled)game->runtime.load(plugin->file);
+        game->runtime.input=[this](int code){return control(gameWindow,code);};
+        game->runtime.key=[this](int code){return control(gameWindow,code)>.15f;};
+        preview=std::move(game);
+        playing=false;
+        lastTime=-1;
+    }
+    void previewUI(float delta) {
+        panel("##Play",0,0,W,H);
+        auto &game=*preview;
+        if(button("Stop  /  F5") || IsKeyPressed(ImGuiKey_F5,false)){
+            for(auto &line:game.runtime.messages)rt.log(line);
+            preview.reset();End();return;
+        }
+        SameLine();
+        if(button(game.clock.paused?"Resume":"Pause",true,100) || IsKeyPressed(ImGuiKey_F6,false))
+            game.clock.paused=!game.clock.paused;
+        SameLine();
+        BeginDisabled(!game.clock.paused);
+        bool step=button("Step  /  F7") || IsKeyPressed(ImGuiKey_F7,false);
+        EndDisabled();
+        SameLine();
+        Text("  %s   /   %.2fs    Tick %llu    %.2f ms CPU    %zu draws",p.title.c_str(),
+            game.clock.seconds(),static_cast<unsigned long long>(game.clock.ticks),stats.cpuMs,stats.draws);
+        if(gameWindow && !glfwGetWindowAttrib(gameWindow,GLFW_FOCUSED))game.clock.paused=true;
+        game.update(delta,step,[&](auto &f){output.play(f);});
+        auto size=GetContentRegionAvail();
+        int w=std::max(64,int(std::min(size.x,size.y*16.f/9)));
+        int h=w*9/16;
+        auto &f=game.frame;
+        float seconds=float(game.clock.seconds());
+        renderer->materials(f.materials);
+        playClips(*renderer,map,f,seconds);
+        renderer->sync(instances(f,seconds));
+        game.runtime.renderHooks(*renderer,map,nullptr);
+        stats=renderer->draw(f.camera,w,h,seconds);
+        game.runtime.renderHooks(*renderer,map,&stats);
+        drawCanvas(*renderer,f,w,h);
+        SetCursorPosX(GetCursorPosX()+std::max(0.f,(size.x-w)*.5f));
+        ImGui::Image((ImTextureID)renderer->preview(),{float(w),float(h)},{0,1},{1,0});
+        End();
+    }
     void play() {
+        if(gameProject()){startPreview();return;}
         if (!playing && t >= p.duration)
             seek(0);
         playing = !playing;
@@ -487,7 +537,7 @@ struct Editor {
         PopFont();
         SameLine(127);
         SetCursorPosY(18);
-        TextColored(dim, "STUDIO   /   0.5");
+        TextColored(dim, "STUDIO   /   0.6");
         SameLine(230);
         const char *tabs[] = {"Scene","Assets","VFX","Lua","Plugins","Export"};
         const int pages[]={0,7,8,1,2,3};
@@ -1205,7 +1255,7 @@ struct Editor {
         if (button("<"))
             seek(t - 1.f / p.fps);
         SameLine();
-        if (button(playing ? "Pause" : "Play", true, 76))
+        if (button(gameProject() ? "Run  F5" : playing ? "Pause" : "Play", true, 76))
             play();
         SameLine();
         if (button(">"))
@@ -1497,6 +1547,27 @@ struct Editor {
                         "--audio SCORE.wav");
         } else {
             title("PROJECT");
+            auto folder=fs::path("samples/game06");
+            if(fs::is_directory(folder)){
+                std::vector<fs::path> samples;
+                for(auto &file:fs::directory_iterator(folder)){
+                    if(!file.is_directory())continue;
+                    auto sample=file.path()/(file.path().filename().string()+".gaze");
+                    if(fs::is_regular_file(sample))samples.push_back(sample);
+                }
+                std::sort(samples.begin(),samples.end());
+                BeginDisabled(dirty || scriptDirty);
+                for(auto &sample:samples){
+                    if(button(sample.stem().string().c_str())){
+                        auto old=file;
+                        file=sample.string();
+                        try{load();t=0;tab=0;}catch(...){file=old;throw;}
+                    }
+                    SameLine();
+                }
+                NewLine();EndDisabled();
+                if(dirty || scriptDirty)TextDisabled("Save or undo your changes before switching samples.");
+            }
             SetNextItemWidth(W * .62f);
             InputText("File", &file);
             if (button("Open"))
@@ -1547,7 +1618,8 @@ struct Editor {
             PopItemWidth();
             Text("Scene: %zu objects   /   %zu shots   /   %zu motion keys   /   %zu cues", p.actors.size(),
                  p.shots.size(), p.motion.size(), p.cues.size());
-            TextWrapped("Space  Play / Pause     Left / Right  Step     Ctrl+S  Save     Ctrl+Z / Y  Undo / "
+            if(gameProject())TextWrapped("F5  Run or stop game     F6  Pause / resume     F7  Single step while paused");
+            else TextWrapped("Space  Play / Pause     Left / Right  Step     Ctrl+S  Save     Ctrl+Z / Y  Undo / "
                         "Redo     Ctrl+D  Duplicate");
             TextWrapped("Only applied Lua code is saved in the project. Plugins must be loaded separately.");
         }
@@ -1562,6 +1634,10 @@ struct Editor {
         B = std::clamp(H * .245f, 188.f, 252.f);
         L = std::clamp(W * .16f, 200.f, 270.f);
         R = std::clamp(W * .21f, 290.f, 360.f);
+        if(!preview && !job.running && !GetIO().WantTextInput && IsKeyPressed(ImGuiKey_F5,false) && gameProject()){
+            startPreview();return;
+        }
+        if(preview){previewUI(dt);return;}
         if (job.running) {
             panel("Exporting", 0, 0, W, H);
             title("EXPORTING FRAMES");
@@ -1601,12 +1677,13 @@ int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Setting
         throw std::runtime_error("ImGui GL initialization failed");
     Editor editor(renderer,map,settings,p,rt,project,exe,at);
     if(win) {
+        editor.gameWindow=win;
         glfwSetWindowUserPointer(win,&editor);
         glfwSetDropCallback(win,[](GLFWwindow *window,int n,const char **paths){
             if(n>0)static_cast<Editor*>(glfwGetWindowUserPointer(window))->dropped=paths[0];
         });
-        rt.input=[win](int code){return GetIO().WantTextInput?0.f:control(win,code);};
-        rt.key=[win](int code){return !GetIO().WantTextInput && code>=32 && code<=GLFW_KEY_LAST && glfwGetKey(win,code)==GLFW_PRESS;};
+        rt.input=[win,&editor](int code){return !editor.playing || GetIO().WantTextInput?0.f:control(win,code);};
+        rt.key=[win,&editor](int code){return editor.playing && !GetIO().WantTextInput && code>=32 && code<=GLFW_KEY_LAST && glfwGetKey(win,code)==GLFW_PRESS;};
     }
     if (page == 5 || page == 6) {
         editor.choose(editor.selected);
@@ -1650,6 +1727,7 @@ int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Setting
         } catch (const std::exception &e) {
             if (shot)
                 throw;
+            editor.preview.reset();
             editor.job.running = false;
             editor.playing = false;
             editor.watch = false;
@@ -1701,6 +1779,7 @@ int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Setting
     if (win) {
         glfwSetDropCallback(win,nullptr);
         glfwSetWindowUserPointer(win,nullptr);
+        rt.input={};
         rt.key={};
         ImGui_ImplGlfw_Shutdown();
     }
