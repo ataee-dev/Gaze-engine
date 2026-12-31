@@ -1,0 +1,48 @@
+{
+  "seed": 71,
+  "ticks": 2901,
+  "width": 960,
+  "height": 540,
+  "input": [
+    {
+      "tick": 1,
+      "keys": [
+        257
+      ]
+    },
+    {
+      "tick": 2,
+      "keys": [
+        87
+      ]
+    },
+    {
+      "tick": 412,
+      "keys": [
+        80
+      ]
+    },
+    {
+      "tick": 413,
+      "keys": [
+        87,
+        65,
+        340
+      ]
+    },
+    {
+      "tick": 1012,
+      "keys": [
+        80
+      ]
+    },
+    {
+      "tick": 1013,
+      "keys": [
+        87
+      ]
+    }
+  ],
+  "assertions": [],
+  "expectText": "Objective clear"
+}

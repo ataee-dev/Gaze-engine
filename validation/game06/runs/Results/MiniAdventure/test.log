@@ -1,0 +1,140 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze
+5 mesh batches
+Mini Adventure / 123 actors
+seconds 0.008 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze --from 0 --ui-shot /workspace/scratch/g06/result06/proof/MiniAdventure/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.676 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze linux /workspace/scratch/g06/result06/games/MiniAdventure/linux-x64
+Mini Adventure / 123 actors
+seconds 0.038 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze --bundle windows /workspace/scratch/g06/result06/games/MiniAdventure/windows-x64
+seconds 0.101 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --capture /workspace/scratch/g06/result06/proof/MiniAdventure/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.492 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/pause.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 71.3726 gpu_ms -1 elapsed_ms 141.205 draws 4 triangles 2924
+seed 47 ticks 12 actors 123 draws 4 triangles 2924
+seconds 0.318 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/options.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 94.491 gpu_ms -1 elapsed_ms 142.807 draws 4 triangles 2108
+seed 47 ticks 12 actors 123 draws 4 triangles 2108
+seconds 0.332 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/save.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 140.361 gpu_ms -1 elapsed_ms 190.781 draws 4 triangles 2924
+seed 47 ticks 18 actors 123 draws 4 triangles 2924
+seconds 0.406 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/load.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 123.955 gpu_ms -1 elapsed_ms 169.07 draws 4 triangles 2924
+seed 47 ticks 4 actors 123 draws 4 triangles 2924
+seconds 0.399 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/win.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Objective clear
+label Session   006.2s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/victory
+capture 6.73333 cpu_ms 197.899 gpu_ms -1 elapsed_ms 354.372 draws 4 triangles 2012
+seed 29 ticks 405 actors 123 draws 4 triangles 2012
+seconds 0.544 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/lose.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Try again
+label Session   190.0s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 190.233 cpu_ms 112.099 gpu_ms -1 elapsed_ms 1413.09 draws 4 triangles 2924
+seed 47 ticks 11415 actors 123 draws 4 triangles 2924
+seconds 1.587 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/retry.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.9
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 190.367 cpu_ms 113.405 gpu_ms -1 elapsed_ms 1003.06 draws 4 triangles 2924
+seed 47 ticks 11423 actors 123 draws 4 triangles 2924
+seconds 1.161 exit 0
+/workspace/scratch/g06/result06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniAdventure/recovery.json --capture /workspace/scratch/g06/result06/proof/MiniAdventure/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Reach the beacon
+label TIME     /    SEC
+label 185.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 90.3763 gpu_ms -1 elapsed_ms 130.507 draws 4 triangles 1380
+seed 47 ticks 5 actors 123 draws 4 triangles 1380
+seconds 0.328 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 9c93217baed465da9913c8812f5c468e14ab65e2df7e7586a8f821425705c9fd

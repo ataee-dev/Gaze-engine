@@ -1,0 +1,1 @@
+{"seed": 47, "ticks": 12, "width": 640, "height": 360, "input": [{"tick": 1, "keys": [79]}, {"tick": 2, "keys": [86, 81]}, {"tick": 3, "keys": []}, {"tick": 4, "keys": [257]}, {"tick": 5, "keys": []}, {"tick": 6, "keys": [79]}], "assertions": [], "expectText": "Settings"}

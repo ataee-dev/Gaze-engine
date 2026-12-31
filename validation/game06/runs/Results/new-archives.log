@@ -1,0 +1,96 @@
+Editable game data matches Studio, projects archive and source.
+linux CoastalSkies 11 manifest checks passed, shared player e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 386.164 gpu_ms -1 elapsed_ms 563.323 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018
+CoastalSkies extracted Linux replay passed
+linux MiniAdventure 10 manifest checks passed, shared player e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Objective clear
+label Session   006.2s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/victory
+capture 6.73333 cpu_ms 109.142 gpu_ms -1 elapsed_ms 273.12 draws 4 triangles 2012
+seed 29 ticks 405 actors 123 draws 4 triangles 2012
+MiniAdventure extracted Linux replay passed
+linux MiniCircuit 10 manifest checks passed, shared player e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Objective clear
+label Session   037.5s       Best   037.5s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+lap/13.316666347906
+lap/12.083333015442
+lap/12.083333969116
+state/victory
+capture 38.3167 cpu_ms 108.465 gpu_ms -1 elapsed_ms 265.464 draws 4 triangles 2484
+seed 71 ticks 2300 actors 400 draws 4 triangles 2484
+MiniCircuit extracted Linux replay passed
+linux OrbitalArena 10 manifest checks passed, shared player e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Objective clear
+label Session   007.1s       Best   007.1s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+wave/2
+wave/3
+state/victory
+capture 8.65 cpu_ms 43.9464 gpu_ms -1 elapsed_ms 172.57 draws 3 triangles 1788
+seed 71 ticks 520 actors 226 draws 3 triangles 1788
+OrbitalArena extracted Linux replay passed
+linux PuzzleRoom 10 manifest checks passed, shared player e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Objective clear
+label Session   005.6s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+scene/RoomB
+state/victory
+capture 6.13333 cpu_ms 78.2831 gpu_ms -1 elapsed_ms 236.95 draws 1 triangles 1956
+seed 71 ticks 369 actors 179 draws 1 triangles 1956
+PuzzleRoom extracted Linux replay passed
+windows CoastalSkies 10 manifest checks passed, shared player cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d
+windows MiniAdventure 9 manifest checks passed, shared player cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d
+windows MiniCircuit 9 manifest checks passed, shared player cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d
+windows OrbitalArena 9 manifest checks passed, shared player cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d
+windows PuzzleRoom 9 manifest checks passed, shared player cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d

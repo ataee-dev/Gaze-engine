@@ -1,0 +1,145 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze
+15 mesh batches
+Coastal Skies / 596 actors
+seconds 0.042 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze --from 0 --ui-shot /workspace/scratch/g06/result06/proof/CoastalSkies/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.624 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze linux /workspace/scratch/g06/result06/games/CoastalSkies/linux-x64
+Coastal Skies / 596 actors
+seconds 0.109 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze --bundle windows /workspace/scratch/g06/result06/games/CoastalSkies/windows-x64
+seconds 0.164 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --capture /workspace/scratch/g06/result06/proof/CoastalSkies/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.717 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/pause.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 217.064 gpu_ms -1 elapsed_ms 318.046 draws 14 triangles 21734
+seed 47 ticks 12 actors 596 draws 14 triangles 21734
+seconds 0.518 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/options.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 278.093 gpu_ms -1 elapsed_ms 343.082 draws 14 triangles 21954
+seed 47 ticks 12 actors 596 draws 14 triangles 21954
+seconds 0.558 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/save.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.8
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 265.938 gpu_ms -1 elapsed_ms 309.005 draws 14 triangles 21914
+seed 47 ticks 18 actors 596 draws 14 triangles 21914
+seconds 0.527 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/load.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.8
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 218.262 gpu_ms -1 elapsed_ms 279.707 draws 14 triangles 21914
+seed 47 ticks 4 actors 596 draws 14 triangles 21914
+seconds 0.461 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/win.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 332.341 gpu_ms -1 elapsed_ms 451.835 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018
+seconds 0.672 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/lose.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Try again
+label Session   510.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 510.233 cpu_ms 334.01 gpu_ms -1 elapsed_ms 1340.82 draws 14 triangles 21878
+seed 47 ticks 30615 actors 596 draws 14 triangles 21878
+seconds 1.514 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/retry.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.9
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 510.367 cpu_ms 233.029 gpu_ms -1 elapsed_ms 1161.88 draws 14 triangles 21878
+seed 47 ticks 30623 actors 596 draws 14 triangles 21878
+seconds 1.376 exit 0
+/workspace/scratch/g06/result06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/CoastalSkies/recovery.json --capture /workspace/scratch/g06/result06/proof/CoastalSkies/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Returning to the coast
+label TIME     /    SEC
+label 496.5
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   108       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 208.98 gpu_ms -1 elapsed_ms 259.662 draws 5 triangles 16374
+seed 47 ticks 5 actors 596 draws 5 triangles 16374
+seconds 0.458 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 35a057b12bdf1b236af16d6c1d8a156c1bff85c0525461639f3bd9318691a0d2

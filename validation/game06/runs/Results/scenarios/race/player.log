@@ -1,0 +1,17 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Objective clear
+label Session   037.5s       Best   037.5s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+lap/13.316666347906
+lap/12.083333015442
+lap/12.083333969116
+state/victory
+capture 38.3167 cpu_ms 89.9692 gpu_ms -1 elapsed_ms 282.172 draws 4 triangles 2484
+seed 71 ticks 2300 actors 400 draws 4 triangles 2484

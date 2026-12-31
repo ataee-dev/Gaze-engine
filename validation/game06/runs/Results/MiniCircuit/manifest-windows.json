@@ -1,0 +1,44 @@
+{
+  "version": "0.6.0-preview",
+  "name": "MiniCircuit",
+  "platform": "windows",
+  "scene": "game.gaze",
+  "files": {
+    "GazeEngine.exe": {
+      "bytes": 5740032,
+      "sha256": "cbe0fd0b6a0eb2b22c34b3a1c1825d68359aca316bfae086388e97878ce1a95d"
+    },
+    "LICENSES.txt": {
+      "bytes": 31833,
+      "sha256": "fb26e218d6459a54d9f40620b99923430b1d02d69c9207699bb73754432e3db5"
+    },
+    "Play.cmd": {
+      "bytes": 45,
+      "sha256": "141c513b71cfd39d89f628a0a07219a6d1b9be4cf0311c5138123d82339389bc"
+    },
+    "README.txt": {
+      "bytes": 199,
+      "sha256": "668eb3afbfb1f70abc7a7b89c4ea1e70f372f5ce0b3ce05157a5fd9f6ea660b0"
+    },
+    "assets/0/geometry.gltf": {
+      "bytes": 10570,
+      "sha256": "0d35a2b4d3225c9dff2f8fb12ab174d754804808ca64ddc8fd90f78f23b181eb"
+    },
+    "assets/fonts/DejaVuSans.ttf": {
+      "bytes": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    "assets/fonts/LICENSE.txt": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "assets/sky.hdr": {
+      "bytes": 4563204,
+      "sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3"
+    },
+    "game.gaze": {
+      "bytes": 429819,
+      "sha256": "2af6f7fda55d6a281980f57cf67dbd08f80dafe74739eb1b87dd93530bdb4872"
+    }
+  }
+}

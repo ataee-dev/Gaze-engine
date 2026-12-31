@@ -1,0 +1,11 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Talk to the blue keeper
+label TIME     /    SEC
+label 185.2
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 4.81667 cpu_ms 104.544 gpu_ms -1 elapsed_ms 238.222 draws 4 triangles 1272
+seed 29 ticks 290 actors 123 draws 4 triangles 1272

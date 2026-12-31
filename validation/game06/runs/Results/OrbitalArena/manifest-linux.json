@@ -1,0 +1,48 @@
+{
+  "version": "0.6.0-preview",
+  "name": "OrbitalArena",
+  "platform": "linux",
+  "scene": "game.gaze",
+  "files": {
+    "GazeEngine": {
+      "bytes": 5069440,
+      "sha256": "e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07"
+    },
+    "LICENSES.txt": {
+      "bytes": 31833,
+      "sha256": "fb26e218d6459a54d9f40620b99923430b1d02d69c9207699bb73754432e3db5"
+    },
+    "Play.sh": {
+      "bytes": 84,
+      "sha256": "42e69c65a86fbc18df51efabf27b299a13698bcd726704a1cf401699e132ce09"
+    },
+    "README.txt": {
+      "bytes": 201,
+      "sha256": "302ac3a47d4647c73c9ad0fbb3c6fc3871056da085759c385b4baa63cb428de4"
+    },
+    "assets/0/geometry.gltf": {
+      "bytes": 10570,
+      "sha256": "0d35a2b4d3225c9dff2f8fb12ab174d754804808ca64ddc8fd90f78f23b181eb"
+    },
+    "assets/fonts/DejaVuSans.ttf": {
+      "bytes": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    "assets/fonts/LICENSE.txt": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "assets/sky.hdr": {
+      "bytes": 4563204,
+      "sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3"
+    },
+    "game.gaze": {
+      "bytes": 245455,
+      "sha256": "f3e26050c8ff53ffd8a091b2ce13808eaa0b2c59b84589933ebff8b731b4dcfb"
+    },
+    "lib/libglfw.so.3": {
+      "bytes": 378696,
+      "sha256": "6026a334c6d87b5a4261eb93c83e8e89cf42408ed36483d635740dd646a18866"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 522.365 gpu_ms -1 elapsed_ms 633.163 draws 14 triangles 21954
+capture 2.2 cpu_ms 1958.92 gpu_ms -1 elapsed_ms 2061.56 draws 14 triangles 25402
+capture 4.4 cpu_ms 321.888 gpu_ms 1958.79 elapsed_ms 519.611 draws 15 triangles 22194
+capture 6.6 cpu_ms 306.523 gpu_ms 322.179 elapsed_ms 463.129 draws 15 triangles 20070
+capture 8.8 cpu_ms 217.66 gpu_ms 306.722 elapsed_ms 368.772 draws 13 triangles 18906
+capture 11 cpu_ms 313.557 gpu_ms 217.71 elapsed_ms 514.995 draws 6 triangles 16430
+capture 13.2 cpu_ms 256.795 gpu_ms 322.152 elapsed_ms 417.21 draws 5 triangles 16386
+capture 15.4 cpu_ms 198.359 gpu_ms 256.762 elapsed_ms 266.622 draws 9 triangles 22942
+capture 17.6 cpu_ms 238.857 gpu_ms 198.877 elapsed_ms 381.448 draws 8 triangles 25678
+capture 19.8 cpu_ms 270.143 gpu_ms 237.486 elapsed_ms 401.87 draws 8 triangles 25282
+capture 22 cpu_ms 267.161 gpu_ms 268.917 elapsed_ms 438.126 draws 8 triangles 23762
+capture 24.2 cpu_ms 264.054 gpu_ms 267.382 elapsed_ms 418.277 draws 8 triangles 22410
+capture 26.4 cpu_ms 309.999 gpu_ms 261.802 elapsed_ms 406.253 draws 7 triangles 18018
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 258.999 gpu_ms 310.212 elapsed_ms 351.778 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018

@@ -1,0 +1,141 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze
+5 mesh batches
+Puzzle Room / 179 actors
+seconds 0.008 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze --from 0 --ui-shot /workspace/scratch/g06/result06/proof/PuzzleRoom/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.623 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze linux /workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64
+Puzzle Room / 179 actors
+seconds 0.054 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze --bundle windows /workspace/scratch/g06/result06/games/PuzzleRoom/windows-x64
+seconds 0.057 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.563 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/pause.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 72.1153 gpu_ms -1 elapsed_ms 135.075 draws 1 triangles 1896
+seed 47 ticks 12 actors 179 draws 1 triangles 1896
+seconds 0.503 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/options.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 276.243 gpu_ms -1 elapsed_ms 334.344 draws 1 triangles 1956
+seed 47 ticks 12 actors 179 draws 1 triangles 1956
+seconds 0.516 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/save.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.8
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 105.967 gpu_ms -1 elapsed_ms 165.753 draws 1 triangles 1848
+seed 47 ticks 18 actors 179 draws 1 triangles 1848
+seconds 0.361 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/load.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.8
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 95.4645 gpu_ms -1 elapsed_ms 148.398 draws 1 triangles 1848
+seed 47 ticks 4 actors 179 draws 1 triangles 1848
+seconds 0.319 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/win.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Objective clear
+label Session   005.6s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+scene/RoomB
+state/victory
+capture 6.13333 cpu_ms 140.268 gpu_ms -1 elapsed_ms 269.872 draws 1 triangles 1956
+seed 71 ticks 369 actors 179 draws 1 triangles 1956
+seconds 0.465 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/lose.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Try again
+label Session   185.0s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 185.233 cpu_ms 83.8859 gpu_ms -1 elapsed_ms 327.468 draws 1 triangles 1920
+seed 47 ticks 11115 actors 179 draws 1 triangles 1920
+seconds 0.482 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/retry.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.9
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 185.367 cpu_ms 110.103 gpu_ms -1 elapsed_ms 428.109 draws 1 triangles 1920
+seed 47 ticks 11123 actors 179 draws 1 triangles 1920
+seconds 0.585 exit 0
+/workspace/scratch/g06/result06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/PuzzleRoom/recovery.json --capture /workspace/scratch/g06/result06/proof/PuzzleRoom/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 2    /    Pick up the orange crate
+label TIME     /    SEC
+label 182.2
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 103.294 gpu_ms -1 elapsed_ms 144.396 draws 1 triangles 936
+seed 47 ticks 5 actors 179 draws 1 triangles 936
+seconds 0.295 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 3ef5912eea0d332bdf437a318e4a7657c9ff0b614106ffe2086ae38e9da784c1

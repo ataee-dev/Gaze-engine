@@ -1,0 +1,143 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/MiniCircuit/MiniCircuit.gaze
+5 mesh batches
+Mini Circuit / 400 actors
+seconds 0.013 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniCircuit/MiniCircuit.gaze --from 0 --ui-shot /workspace/scratch/g06/result06/proof/MiniCircuit/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.461 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/MiniCircuit/MiniCircuit.gaze linux /workspace/scratch/g06/result06/games/MiniCircuit/linux-x64
+Mini Circuit / 400 actors
+seconds 0.064 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniCircuit/MiniCircuit.gaze --bundle windows /workspace/scratch/g06/result06/games/MiniCircuit/windows-x64
+seconds 0.068 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --capture /workspace/scratch/g06/result06/proof/MiniCircuit/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.379 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/pause.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 70.4 gpu_ms -1 elapsed_ms 129.653 draws 3 triangles 2320
+seed 47 ticks 12 actors 400 draws 3 triangles 2320
+seconds 0.273 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/options.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 103.703 gpu_ms -1 elapsed_ms 163.633 draws 3 triangles 1072
+seed 47 ticks 12 actors 400 draws 3 triangles 1072
+seconds 0.314 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/save.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 03 / 05     /     MINI CIRCUIT
+label Lap 1 / 3       Gates 0 / 12      03 km/h
+label TIME     /    SEC
+label 209.8
+label W / S    Speed      A / D    Lane assist      Shift    Brake      C    Camera
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 122.835 gpu_ms -1 elapsed_ms 197.821 draws 3 triangles 2308
+seed 47 ticks 18 actors 400 draws 3 triangles 2308
+seconds 0.485 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/load.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 03 / 05     /     MINI CIRCUIT
+label Lap 1 / 3       Gates 0 / 12      03 km/h
+label TIME     /    SEC
+label 209.8
+label W / S    Speed      A / D    Lane assist      Shift    Brake      C    Camera
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 88.9929 gpu_ms -1 elapsed_ms 162.632 draws 3 triangles 2308
+seed 47 ticks 4 actors 400 draws 3 triangles 2308
+seconds 0.318 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/win.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Objective clear
+label Session   037.5s       Best   037.5s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+lap/13.316666347906
+lap/12.083333015442
+lap/12.083333969116
+state/victory
+capture 38.3167 cpu_ms 210.776 gpu_ms -1 elapsed_ms 427.497 draws 4 triangles 2484
+seed 71 ticks 2300 actors 400 draws 4 triangles 2484
+seconds 0.696 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/lose.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Try again
+label Session   210.0s       Best   037.5s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 210.233 cpu_ms 107.623 gpu_ms -1 elapsed_ms 517.15 draws 3 triangles 2320
+seed 47 ticks 12615 actors 400 draws 3 triangles 2320
+seconds 0.726 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/retry.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 03 / 05     /     MINI CIRCUIT
+label Lap 1 / 3       Gates 0 / 12      00 km/h
+label TIME     /    SEC
+label 209.9
+label W / S    Speed      A / D    Lane assist      Shift    Brake      C    Camera
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 210.367 cpu_ms 125.729 gpu_ms -1 elapsed_ms 476.296 draws 3 triangles 2320
+seed 47 ticks 12623 actors 400 draws 3 triangles 2320
+seconds 0.655 exit 0
+/workspace/scratch/g06/result06/games/MiniCircuit/linux-x64/Play.sh --replay /workspace/scratch/g06/result06/proof/MiniCircuit/recovery.json --capture /workspace/scratch/g06/result06/proof/MiniCircuit/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 03 / 05     /     MINI CIRCUIT
+label Lap 3 / 3       Gates 8 / 12      46 km/h
+label TIME     /    SEC
+label 184.6
+label W / S    Speed      A / D    Lane assist      Shift    Brake      C    Camera
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 99.0694 gpu_ms -1 elapsed_ms 145.29 draws 4 triangles 2328
+seed 47 ticks 5 actors 400 draws 4 triangles 2328
+seconds 0.314 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 2af6f7fda55d6a281980f57cf67dbd08f80dafe74739eb1b87dd93530bdb4872
