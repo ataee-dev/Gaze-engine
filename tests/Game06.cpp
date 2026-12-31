@@ -1,6 +1,7 @@
 #include "Controls.hpp"
 #include "PlaySession.hpp"
 #include "Runtime.hpp"
+#include "Scene.hpp"
 #include "World06.hpp"
 #include <iostream>
 using namespace gaze;
@@ -376,6 +377,13 @@ int main(int argc, char **argv) try {
     controls.input=[](int key){return key==65?1.f:0.f;};
     require(controls.evaluate(settingsProject,.2f).actors[0].transform.position.x==1.f);
     std::cout<<"G06 startup defaults, signed axis dead zone, sensitivity and keyboard fallback passed\n";
+
+
+    auto coast=Project::read("samples/game06/CoastalSkies/CoastalSkies.gaze");
+    auto assembled=assemble(coast);
+    require(assembled.outdoor && assembled.fogVolumes.size()==1);
+    require(std::any_of(assembled.batches.begin(),assembled.batches.end(),[](auto &b){return b.response==Response::Water;}));
+    std::cout<<"X05 custom model retains outdoor sky, water response and local fog volume in Studio scenes\n";
 
     return 0;
 } catch (std::exception &e) {

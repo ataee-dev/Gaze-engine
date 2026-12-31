@@ -26,6 +26,11 @@ void append(Map &out,Map in,Project *add) {
         source=std::max(source,b.source+1);
         material=std::max(material,b.materialId+1);
     }
+    out.outdoor |= in.outdoor;
+    if(out.fogVolumes.size()+in.fogVolumes.size()>12 || out.reflections.size()+in.reflections.size()>8)
+        throw std::runtime_error("Combined environment exceeds fog or reflection volume limits");
+    out.fogVolumes.insert(out.fogVolumes.end(),in.fogVolumes.begin(),in.fogVolumes.end());
+    out.reflections.insert(out.reflections.end(),in.reflections.begin(),in.reflections.end());
     out.tracks.push_back({out.batches.size(),in.animation});
     int offset=int(out.images.size());
     for(auto &image:in.images)out.images.push_back(std::move(image));

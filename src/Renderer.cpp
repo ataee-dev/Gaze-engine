@@ -632,7 +632,9 @@ class GLRenderer final : public Renderer {
                         ++stats.boxCulled;
                         continue;
                     }
-                    if (outdoor && opt.cull && m.transforms.size() > 10) {
+                    // The road-specific distance tiers require a real tracking rig.
+                    // Ordinary outdoor projects use the viewing frustum and projected LOD error.
+                    if (driving && opt.cull && m.transforms.size() > 10) {
                         float cutoff = m.kind == 21 ? 42.f
                                        : m.kind == 22 ? 70.f
                                        : m.kind == 23 ? 38.f
@@ -882,8 +884,7 @@ class GLRenderer final : public Renderer {
             glClearTexImage(wave, 0, GL_RED, GL_FLOAT, nullptr);
             glClearTexImage(tracks, 0, GL_RG, GL_FLOAT, nullptr);
             atm.sun = normalize(vec3(-.52, .32, -.78));
-            atm.car = {252, 7, 0};
-            atm.length = 1583.25f;
+
         }
         depth = program(outdoor?"drive/scene.vert":"scene.vert","depth.frag",variant+"#define GAZE_DEPTH 1\n"+
                       (hasPlants?"#define GAZE_FOLIAGE 1\n":"")+(useViews?"#define GAZE_VIEWS 1\n":"")+(useHeight?"#define GAZE_HEIGHT 1\n":""));
@@ -1362,6 +1363,9 @@ class GLRenderer final : public Renderer {
         if (outdoor) {
             if (!driving) {
                 if(c.sky!=lastCamera.sky || o.hybridRoad!=lastCamera.graphics.hybridRoad)local.invalidate();
+                atm.car = vec3(c.eye.x,0,c.eye.z);
+                const auto forward = vec3(c.target.x-c.eye.x,0,c.target.z-c.eye.z);
+                atm.heading = dot(forward,forward) > 1.e-8f ? normalize(forward) : vec3(0,0,-1);
                 atm.sun = sunAt(c.sky.hour);
                 atm.rain = c.sky.rain;
                 atm.snow = c.sky.snow;
