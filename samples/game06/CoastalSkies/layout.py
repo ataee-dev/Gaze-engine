@@ -83,7 +83,8 @@ for i in range(56):
             add("Pine",side*(45+4*m.sin(i)+6*j),1.75,z+j*3,3,4.7+1.5*m.cos(i*j),3.1,"31594E",2)
 
 add("Coast",0,-1.65,-62,140,3,226,"6B9377")
-add("Flight deck",0,-.105,-65,38,.22,214,"48545B",body=1)
+p.extra.append(("Wet apron",list(cube())))
+add("Flight deck",0,-.105,-65,38,.22,214,"48545B",13,body=1)
 for side in (-1,1):
     for i in range(18):
         add("Light",side*13,.16,30-11*i,.27,.25,.27,[1.9,1.3,.28],1)
@@ -164,5 +165,5 @@ graphics['interfaceWater'].update(enabled=True,waveMode=1,level=-3,waves=.34,win
 graphics.update(clouds=.43,physicalSky=True,fogDensity=.003)
 p.finish()
 (p.dir/'geometry.gltf.render.json').write_text(json.dumps(dict(
-    outdoor=True,geometry=dict(optimize=True,lodLevels=3),responses=[0]*11+[1,0],
+    outdoor=True,geometry=dict(optimize=True,lodLevels=3),responses=[0]*11+[1,0,6],
     fogVolumes=[dict(low=[-15,.1,-11],high=[15,10,16],density=.006,fade=2.1,albedo=[.84,.78,.62])]),indent=2))
