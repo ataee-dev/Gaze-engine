@@ -1,0 +1,195 @@
+{
+  "outdoor": true,
+  "geometry": {
+    "optimize": true,
+    "lodLevels": 3,
+    "tangents": true
+  },
+  "responses": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    3,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "lighting": {
+    "lights": [
+      {
+        "type": "point",
+        "position": [
+          -5,
+          8.6,
+          -7
+        ],
+        "color": [
+          1,
+          0.79,
+          0.55
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          5,
+          8.6,
+          -7
+        ],
+        "color": [
+          0.75,
+          0.85,
+          1
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          -5,
+          8.6,
+          5
+        ],
+        "color": [
+          1,
+          0.79,
+          0.55
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          5,
+          8.6,
+          5
+        ],
+        "color": [
+          0.75,
+          0.85,
+          1
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          -5,
+          8.6,
+          12
+        ],
+        "color": [
+          1,
+          0.79,
+          0.55
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          5,
+          8.6,
+          12
+        ],
+        "color": [
+          0.75,
+          0.85,
+          1
+        ],
+        "intensity": 83,
+        "range": 16,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          -13,
+          4.9,
+          3
+        ],
+        "color": [
+          1,
+          0.08,
+          0.034
+        ],
+        "intensity": 23,
+        "range": 6,
+        "castsShadow": false
+      },
+      {
+        "type": "point",
+        "position": [
+          13,
+          4.9,
+          3
+        ],
+        "color": [
+          1,
+          0.08,
+          0.034
+        ],
+        "intensity": 23,
+        "range": 6,
+        "castsShadow": false
+      }
+    ]
+  },
+  "fogVolumes": [
+    {
+      "low": [
+        -15,
+        0.1,
+        -11
+      ],
+      "high": [
+        15,
+        10,
+        16
+      ],
+      "density": 0.008,
+      "fade": 2.1,
+      "albedo": [
+        0.84,
+        0.78,
+        0.62
+      ]
+    }
+  ]
+}

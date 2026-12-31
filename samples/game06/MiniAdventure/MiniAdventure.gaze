@@ -1,0 +1,6812 @@
+{
+  "actors": [
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 1,
+      "name": "Lagoon",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.037,
+        0.344,
+        0.4368
+      ],
+      "transform": {
+        "position": [
+          0,
+          -2.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          180,
+          0.2,
+          180
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 2,
+      "name": "Island",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.2233,
+        0.1701,
+        0.1011
+      ],
+      "transform": {
+        "position": [
+          0,
+          -1.2,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          18,
+          2,
+          34
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 3,
+      "name": "Turf",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.1835,
+        0.482,
+        0.2508
+      ],
+      "transform": {
+        "position": [
+          0,
+          -0.16,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          18,
+          0.32,
+          34
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 4,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 5,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          9.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 6,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          7.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 7,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          5.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 8,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          4.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 9,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 10,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          0.8000000000000007
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 11,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -0.9000000000000004
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 12,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -2.5999999999999996
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 13,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -4.299999999999999
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 14,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 15,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -7.699999999999999
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 16,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -9.399999999999999
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 17,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -11.099999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 18,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -12.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 19,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 20,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -16.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 21,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -17.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 22,
+      "name": "Path",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7893,
+        0.5924,
+        0.2888
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.015,
+          -19.599999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          0.03,
+          1.58
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 23,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -5,
+          0.94,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 24,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          2.4,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 25,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          3.4,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 26,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 27,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -6,
+          0.94,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 28,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          2.4,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 29,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          3.4,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 30,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 31,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -7,
+          0.94,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 32,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          2.4,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 33,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          3.4,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 34,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 35,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -5,
+          0.94,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 36,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          2.4,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 37,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          3.4,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 38,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 39,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -6,
+          0.94,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 40,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          2.4,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 41,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          3.4,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 42,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 43,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -7,
+          0.94,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 44,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          2.4,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 45,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          3.4,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 46,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 47,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -5,
+          0.94,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 48,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          2.4,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 49,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          -5,
+          3.4,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 50,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 51,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -6,
+          0.94,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 52,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          2.4,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 53,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          -6,
+          3.4,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 54,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 55,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          -7,
+          0.94,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 56,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          2.4,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 57,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          -7,
+          3.4,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 58,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          -3.8,
+          0.14,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 59,
+      "name": "Garden fence",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0987,
+        0.3021,
+        0.2047
+      ],
+      "transform": {
+        "position": [
+          -5.25,
+          0.84,
+          -11
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          7.5,
+          1.68,
+          0.22
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 60,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          5,
+          0.94,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 61,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          2.4,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 62,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          3.4,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 63,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          10.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 64,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          6,
+          0.94,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 65,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          2.4,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 66,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          3.4,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 67,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          6.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 68,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          7,
+          0.94,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 69,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          2.4,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 70,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          3.4,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 71,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          3.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 72,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          5,
+          0.94,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 73,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          2.4,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 74,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          3.4,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 75,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -0.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 76,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          6,
+          0.94,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 77,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          2.4,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 78,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          3.4,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 79,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -4.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 80,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          7,
+          0.94,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 81,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          2.4,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 82,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          3.4,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 83,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 84,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          5,
+          0.94,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 85,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          2.4,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 86,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0399,
+        0.325,
+        0.1835
+      ],
+      "transform": {
+        "position": [
+          5,
+          3.4,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 87,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -11.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 88,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          6,
+          0.94,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 89,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          2.4,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 90,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0356,
+        0.1734,
+        0.1247
+      ],
+      "transform": {
+        "position": [
+          6,
+          3.4,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 91,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -14.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 92,
+      "name": "Tree",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        0.3204,
+        0.142,
+        0.0582
+      ],
+      "transform": {
+        "position": [
+          7,
+          0.94,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.5,
+          2,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 93,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          2.4,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3,
+          2.6,
+          3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 94,
+      "name": "Leaves",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        0.0781,
+        0.2845,
+        0.0987
+      ],
+      "transform": {
+        "position": [
+          7,
+          3.4,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          2.6,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 95,
+      "name": "Stone",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.4591,
+        0.5989,
+        0.5054
+      ],
+      "transform": {
+        "position": [
+          3.8,
+          0.14,
+          -18.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.3,
+          1.3,
+          1.15
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 96,
+      "name": "Garden fence",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0987,
+        0.3021,
+        0.2047
+      ],
+      "transform": {
+        "position": [
+          5.25,
+          0.84,
+          -11
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          7.5,
+          1.68,
+          0.22
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 97,
+      "name": "Shard1",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.8751,
+        0.3021,
+        0.0119
+      ],
+      "transform": {
+        "position": [
+          0,
+          1.18,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.8,
+          1.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 98,
+      "name": "Shard2",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.8751,
+        0.3021,
+        0.0119
+      ],
+      "transform": {
+        "position": [
+          0,
+          1.18,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.8,
+          1.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 99,
+      "name": "Shard3",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        0.8751,
+        0.3021,
+        0.0119
+      ],
+      "transform": {
+        "position": [
+          0,
+          1.18,
+          -5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.8,
+          1.5,
+          0.8
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 100,
+      "name": "Gate",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0152,
+        0.1701,
+        0.1801
+      ],
+      "transform": {
+        "position": [
+          0,
+          1,
+          -11
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.2,
+          2,
+          0.35
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 101,
+      "name": "Stair",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6253,
+        0.6941,
+        0.5989
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.1,
+          -13
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4,
+          0.2,
+          1
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 102,
+      "name": "Stair",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6253,
+        0.6941,
+        0.5989
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.2,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4,
+          0.4,
+          1
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 103,
+      "name": "Stair",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6253,
+        0.6941,
+        0.5989
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.30000000000000004,
+          -15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4,
+          0.6000000000000001,
+          1
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 104,
+      "name": "Terrace",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.8046,
+        0.687,
+        0.4591
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.3,
+          -17
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          5,
+          0.6,
+          4
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 105,
+      "name": "Beacon",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        1.6,
+        2.6,
+        1.45
+      ],
+      "transform": {
+        "position": [
+          0,
+          2.25,
+          -17
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.2,
+          3.5,
+          1.2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 106,
+      "name": "Scout",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.8913,
+        0.2047,
+        0.0564
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.83,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.78,
+          1,
+          0.62
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 107,
+      "name": "Helmet",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7818,
+        0.8751,
+        0.8434
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.25,
+          0.62,
+          1.28
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 108,
+      "name": "Visor",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.006,
+        0.037,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.72,
+          0.68
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          0.29,
+          0.12
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 109,
+      "name": "Optics",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.2,
+        2.0,
+        2.0
+      ],
+      "transform": {
+        "position": [
+          -0.24,
+          0.71,
+          0.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.12,
+          0.12,
+          0.05
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 110,
+      "name": "Arm",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          -0.66,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.25,
+          0.6,
+          0.51
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 111,
+      "name": "ScoutFoot-1",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          -0.27,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.48,
+          0.65
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 112,
+      "name": "Optics",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.2,
+        2.0,
+        2.0
+      ],
+      "transform": {
+        "position": [
+          0.24,
+          0.71,
+          0.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.12,
+          0.12,
+          0.05
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 113,
+      "name": "Arm",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          0.66,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.25,
+          0.6,
+          0.51
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 114,
+      "name": "ScoutFoot1",
+      "parent": 106,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          0.27,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.48,
+          0.65
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 115,
+      "name": "Keeper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.187,
+        0.3021,
+        0.8832
+      ],
+      "transform": {
+        "position": [
+          1.25,
+          0.83,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.78,
+          1,
+          0.62
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 116,
+      "name": "Helmet",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7818,
+        0.8751,
+        0.8434
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.25,
+          0.62,
+          1.28
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 117,
+      "name": "Visor",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.006,
+        0.037,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.72,
+          0.68
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          0.29,
+          0.12
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 118,
+      "name": "Optics",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.2,
+        2.0,
+        2.0
+      ],
+      "transform": {
+        "position": [
+          -0.24,
+          0.71,
+          0.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.12,
+          0.12,
+          0.05
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 119,
+      "name": "Arm",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          -0.66,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.25,
+          0.6,
+          0.51
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 120,
+      "name": "KeeperFoot-1",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          -0.27,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.48,
+          0.65
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 121,
+      "name": "Optics",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.2,
+        2.0,
+        2.0
+      ],
+      "transform": {
+        "position": [
+          0.24,
+          0.71,
+          0.76
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.12,
+          0.12,
+          0.05
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 122,
+      "name": "Arm",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          0.66,
+          0.02,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.25,
+          0.6,
+          0.51
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 123,
+      "name": "KeeperFoot1",
+      "parent": 115,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0161,
+        0.0494,
+        0.0781
+      ],
+      "transform": {
+        "position": [
+          0.27,
+          -0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.48,
+          0.65
+        ]
+      }
+    }
+  ],
+  "baseMap": "",
+  "blank": true,
+  "cues": [],
+  "duration": 3600,
+  "effects": [],
+  "format": 3,
+  "fps": 60,
+  "materials": [],
+  "models": [
+    {
+      "clip": 0,
+      "file": "geometry.gltf",
+      "loop": true,
+      "speed": 1.0,
+      "start": 0.0
+    }
+  ],
+  "motion": [],
+  "script": "local title=\"Mini Adventure\"\nlocal edition=\"02 / 05\"\nlocal limit=190\nlocal state, prior, elapsed, last, s, volume, preset, fa, focus\nlocal floor,sin,cos,abs,min,max=math.floor,math.sin,math.cos,math.abs,math.min,math.max\nlocal function clamp(v,a,b) return max(a,min(b,v)) end\nlocal function distance(x,z,a,b) return math.sqrt((x-a)^2+(z-b)^2) end\nlocal function id(name) return assert(find_actor(name),name) end\nlocal function rect(x,y,w,h,r,g,b,a) panel(x,y,w,h,r,g,b,a or 1) end\nlocal function text(x,y,size,str,r,g,b,width)\n    label(x,y,width or (1255-x),size,r or .94,g or .98,b or 1,1,tostring(str))\nend\nlocal function mint(x,y,size,str) text(x,y,size,str,.32,.94,.79) end\nlocal function ping(pitch,x,y,z)\n    if x then sound(pitch,.17,volume,x,y,z) else sound(pitch,.12,volume) end\nend\nlocal function change(next)\n    if state~=next then state=next;focus=1;log(\"state/\"..state) end\nend\nlocal function save(completed)\n    write_value(\"completed\",completed==true)\n    for k,v in pairs(s) do write_value(\"game.\"..k,v) end\n    write_value(\"ready\",true);write_value(\"elapsed\",elapsed)\n    write_value(\"quality\",preset);write_value(\"volume\",volume);write_value(\"fa\",fa)\n    save_game()\nend\nlocal function finish(win)\n    if state~=\"play\" then return end\n    if win then\n        local best=read_value(\"best\")\n        if not best or elapsed<best then write_value(\"best\",elapsed) end\n        write_value(\"wins\",(read_value(\"wins\") or 0)+1)\n        save(true)\n    end\n    ping(win and 860 or 125)\n    change(win and \"victory\" or \"retry\")\nend\nlocal function hud(goal,info)\n    if state~=\"play\" then return end\n    rect(36,34,550,78,.028,.068,.107,.91)\n    rect(36,34,5,78,.33,.94,.76)\n    mint(61,44,19,edition..\"     /     \"..string.upper(title))\n    text(60,70,26,goal)\n    rect(1057,34,187,78,.028,.068,.107,.91)\n    text(1080,45,19,\"TIME     /    SEC\")\n    mint(1080,68,31,string.format(\"%05.1f\",max(0,limit-elapsed)))\n    rect(36,636,1208,49,.028,.068,.107,.91)\n    text(57,648,22,info)\n    mint(966,648,21,\"K   Save      P   Pause\")\nend\nlocal function center()\n    rect(631,359,18,2,1,1,1);rect(639,351,2,18,1,1,1)\nend\n\nlocal subtitle=\"Three shards. One sleeping beacon.\"\nlocal function initial() return {x=0,z=9,y=0,vy=0,count=0,unlocked=false,walk=0,heading=0} end\nlocal function update(dt,hit)\n    local u,v=axis(\"right\")-axis(\"left\"),axis(\"up\")-axis(\"down\")\n    local speed=dt*4/max(1,math.sqrt(u*u+v*v))\n    local x,z=s.x+speed*u,min(11,s.z-speed*v)\n    if abs(x)>9 or z< -20 then finish(false);return end\n    if z< -10 and s.z>=-10 and (not s.unlocked or abs(x)>1.2) then z=-10 end\n    if abs(x)<3 or s.y>1 or abs(z%3.5-2)<.9 or abs(x)<abs(s.x) then s.x=x end\n    s.z=z\n    if u~=0 or v~=0 then s.walk=s.walk+dt*11;s.heading=math.deg(math.atan(u,-v)) end\n    if hit.jump and s.y<=0 then s.vy=6 end\n    s.vy=s.vy-16*dt;s.y=max(0,s.y+dt*s.vy)\n    if s.count<3 and distance(s.x,z,0,5-s.count*5)<1.15 then\n        s.count=s.count+1;ping(720);save()\n    end\n    if hit.interact and s.count==3 and distance(s.x,z,1,-8)<2.1 then\n        s.unlocked=true;ping(510);save()\n    end\n    if s.unlocked and distance(s.x,z,0,-17)<1.4 then finish(true) end\nend\nlocal function render(t)\n    local y=s.y+clamp(floor(-s.z-11.5),0,3)*.2\n    move(id(\"Scout\"),s.x,.84+y,s.z)\n    rotate(id(\"Scout\"),0,s.heading,0)\n    for _,side in ipairs({-1,1}) do rotate(id(\"ScoutFoot\"..side),side*29*sin(s.walk),0,0) end\n    move(id(\"Keeper\"),1.15+sin(elapsed*1.6)*.65,.85+.05*cos(elapsed*6),-8)\n    for i=1,3 do\n        local shard=id(\"Shard\"..i)\n        visible(shard,i>s.count)\n        rotate(shard,0,elapsed*80,14)\n    end\n    move(id(\"Gate\"),0,s.unlocked and -2 or 1,-11)\n    if state==\"menu\" or state==\"options\" or state==\"victory\" then camera(5,4,13,-1,1,7,48)\n    else\n        camera(s.x,4.2+y,s.z+5.9,s.x,.82+y,s.z-2.6,56)\n        local goal=s.count<3 and (\"Collect shards     \"..s.count..\" / 3\") or s.unlocked and \"Reach the beacon\" or \"Talk to the blue keeper\"\n        hud(goal,\"WASD    Walk       Space    Jump        E    Talk\")\n    end\nend\n\nlocal function reset(load)\n    s=initial()\n    elapsed=0\n    if load and read_value(\"ready\") then\n        for k,v in pairs(s) do\n            local old=read_value(\"game.\"..k)\n            if type(old)==type(v) then s[k]=old end\n        end\n        elapsed=read_value(\"elapsed\") or 0\n        -- A completed checkpoint is a result, so do not advance the winning tick again.\n        if read_value(\"completed\")==true then change(\"victory\");return end\n    end\n    change(\"play\");ping(540)\nend\nfunction on_start()\n    state=startup_scene==\"play\" and \"play\" or \"menu\";last={};elapsed=0;s=initial();focus=1\n    preset=read_value(\"quality\") or 1\n    volume=read_value(\"volume\") or .6\n    fa=read_value(\"fa\") or false\nend\nlocal function card()\n    rect(56,85,492,550,.025,.063,.1,.94)\n    rect(56,85,492,5,.31,.92,.78)\n    mint(97,124,21,\"G A Z E     /     PLAY SERIES                   \"..edition)\n    local names={menu=title,pause=\"Paused\",victory=\"Objective clear\",retry=\"Try again\",options=\"Settings\"}\n    local persian={menu=\"شروع بازی\",pause=\"توقف بازی\",victory=\"پیروزی\",retry=\"تلاش دوباره\",options=\"تنظیمات\"}\n    text(94,176,45,fa and persian[state] or names[state])\n    if state==\"options\" then\n        text(97,261,23,\"Q     Quality       \"..({\"Low\",\"Medium\",\"High\",\"Ultra\",\"Cinematic\"})[preset+1])\n        text(97,306,23,\"V     Volume       \"..floor(volume*100+.5)..\"%\")\n        text(97,351,23,\"B     Interact      E  /  Space\")\n        text(97,396,23,\"F     Language    English / فارسی\")\n        mint(97,523,24,\"ENTER     Apply & return\")\n    else\n        local hint=state==\"menu\" and subtitle or string.format(\"Session   %05.1fs       Best   %05.1fs\",elapsed,read_value(\"best\") or 0)\n        text(97,242,22,hint,.66,.79,.85,403)\n        local opts={state==\"pause\" and \"Resume\" or state==\"menu\" and \"Start\" or \"Restart\",\"Load checkpoint\",\"Settings\"}\n        if fa then opts={state==\"pause\" and \"ادامه\" or \"شروع\",\"بارگذاری\",\"تنظیمات\"} end\n        for i=1,3 do\n            local y=320+i*57-57\n            if focus==i then rect(93,y,415,49,.31,.92,.78);text(113,y+11,25,opts[i],.024,.09,.13)\n            else rect(93,y,415,49,.12,.19,.25);text(113,y+11,25,opts[i]) end\n        end\n        text(97,534,20,\"W / S    Select         ENTER    Confirm\",.72,.84,.91)\n        mint(97,574,18,state==\"menu\" and \"O   Settings      L   Load      ESC   Exit\" or \"M    Main menu       R    Restart\")\n    end\nend\nfunction on_frame(t,dt)\n    local hit={}\n    for _,a in ipairs({\"accept\",\"pause\",\"load\",\"reset\",\"interact\",\"camera\",\"settings\",\"quality\",\"volume\",\"menu\",\"save\",\"bind\",\"language\",\"weather\",\"up\",\"down\",\"jump\"}) do\n        local now=action(a);hit[a]=now and not last[a];last[a]=now\n    end\n\n    if state==\"options\" then\n        if hit.quality then preset=(preset+1)%5 end\n        if hit.volume then volume=(floor(volume*5+.5)+1)%6/5;ping(420) end\n        if hit.language then fa=not fa end\n        if hit.bind then bind_key(\"interact\",read_value(\"binding_interact\")==32 and 69 or 32) end\n        if hit.accept or hit.settings then\n            write_value(\"quality\",preset);write_value(\"volume\",volume);write_value(\"fa\",fa);save_game()\n            change(prior)\n        end\n    elseif state==\"play\" then\n        if hit.pause then change(\"pause\")\n        elseif hit.reset then reset(false)\n        elseif hit.save then save();ping(650)\n        else\n            local delta=min(dt,.1)\n            elapsed=elapsed+delta\n            if elapsed>=limit then finish(false) else update(delta,hit) end\n        end\n    else\n        if hit.up or hit.down then focus=1+(focus-1+(hit.down and 1 or -1))%3;ping(370) end\n        if hit.menu then change(\"menu\");s=initial()\n        elseif hit.settings or (hit.accept and focus==3) then prior=state;change(\"options\")\n        elseif hit.load or (hit.accept and focus==2) then reset(true)\n        elseif hit.reset then reset(false)\n        elseif (hit.pause or hit.accept) and state==\"pause\" then change(\"play\")\n        elseif hit.accept then reset(false) end\n    end\n    quality(preset)\n    render(t)\n    if state~=\"play\" then card() end\nend\n",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.6,
+          1.85,
+          5.5
+        ],
+        "fov": 43,
+        "grade": {
+          "bars": 0.0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.0
+        },
+        "graphics": {
+          "antialias": 0,
+          "ao": 0.6499999761581421,
+          "aoDebug": 0,
+          "aoHistory": true,
+          "aoSpecular": true,
+          "areaSamples": 4,
+          "bakedLighting": true,
+          "bloomDebug": false,
+          "bloomStretch": 1.0,
+          "bloomThreshold": 1.0,
+          "boxProjection": true,
+          "cloudCover": 0.550000011920929,
+          "cloudHistory": true,
+          "cloudShadows": true,
+          "clouds": 1.0,
+          "clusterDebug": false,
+          "clustered": true,
+          "contactDebug": false,
+          "contactDistance": 0.36000001430511475,
+          "contactShadows": false,
+          "contrast": 1.0,
+          "decalDebug": 0,
+          "decals": true,
+          "depthOfField": false,
+          "diffusion": true,
+          "directLights": true,
+          "environmentYaw": 0.0,
+          "fabric": true,
+          "filteredIBL": false,
+          "flakes": true,
+          "fogAnisotropy": 0.5299999713897705,
+          "fogDebug": 0,
+          "fogDensity": 0.012000000104308128,
+          "fogShadows": true,
+          "fogTemporal": true,
+          "fogVolumes": true,
+          "geometryDebug": 0,
+          "heightLimit": 3,
+          "heightShadows": true,
+          "horizonAO": false,
+          "hybridRoad": false,
+          "indirectDiffuse": true,
+          "interfaceWater": {
+            "caustics": true,
+            "debug": 0,
+            "enabled": false,
+            "extinction": [
+              0.4699999988079071,
+              0.13500000536441803,
+              0.0729999989271164
+            ],
+            "foam": true,
+            "ior": 1.3329999446868896,
+            "level": 0.0,
+            "scattering": [
+              0.012000000104308128,
+              0.16699999570846558,
+              0.20999999344348907
+            ],
+            "waveMode": 0,
+            "waves": 0.3499999940395355,
+            "windHeading": -0.5,
+            "windSpeed": 10.0
+          },
+          "layeredCoat": true,
+          "lensBloom": false,
+          "lensDebug": 0,
+          "localReflections": true,
+          "localShadows": false,
+          "meshError": 1.5,
+          "metering": {
+            "aperture": 4.0,
+            "fall": 3.5,
+            "hdr": false,
+            "iso": 100.0,
+            "local": 0.0,
+            "look": 0,
+            "mode": 0,
+            "peak": 1000.0,
+            "rise": 1.600000023841858,
+            "shutter": 0.00800000037997961,
+            "white": 203.0
+          },
+          "motionBlur": false,
+          "multipleScattering": false,
+          "physicalSky": false,
+          "planarRoad": true,
+          "precipitation": {
+            "enabled": false,
+            "impacts": true,
+            "lighting": true,
+            "particles": true,
+            "temperature": 4.0
+          },
+          "probeDebug": false,
+          "probeGI": true,
+          "quality": -1,
+          "radius": 0.7200000286102295,
+          "rayDenoise": true,
+          "rayReflections": false,
+          "reflectionDebug": false,
+          "reflectionHistory": true,
+          "renderScale": 0.6669999957084656,
+          "roadDebug": false,
+          "screenGI": false,
+          "screenReflections": false,
+          "sensorHeight": 24.0,
+          "shadowDebug": false,
+          "sharpen": 0.11999999731779099,
+          "shutterAngle": 180.0,
+          "softLocalShadows": true,
+          "streamGeometry": true,
+          "streamTextures": true,
+          "sunDepthBias": 0.14000000059604645,
+          "sunFilter": 0,
+          "sunNormalBias": 0.41999998688697815,
+          "sunRadius": 0.004650000017136335,
+          "taa": true,
+          "temporalDebug": 0,
+          "terrainDebug": 0,
+          "terrainHeights": true,
+          "terrainRange": 24.0,
+          "terrainTriplanar": true,
+          "tileAnisotropy": 4,
+          "tileDebug": 0,
+          "transmission": false,
+          "transparencyLayers": 0,
+          "vegetation": true,
+          "vignette": 0.6000000238418579,
+          "volumetricClouds": false,
+          "volumetricFog": false,
+          "water": 1.0,
+          "wind": 1.0
+        },
+        "sky": {
+          "cover": 0.24,
+          "fog": 0.0,
+          "hour": 14.5,
+          "rain": 0.0,
+          "snow": 0.0,
+          "wet": 0.0
+        },
+        "target": [
+          0,
+          -0.15,
+          0
+        ]
+      },
+      "ease": 1,
+      "label": "Main",
+      "time": 0.0
+    }
+  ],
+  "title": "Mini Adventure",
+  "game": {
+    "id": "MiniAdventure",
+    "version": 1,
+    "fixedStep": true,
+    "actions": {
+      "accept": [
+        257,
+        500
+      ],
+      "interact": [
+        69,
+        400,
+        502
+      ],
+      "pause": [
+        80,
+        507
+      ],
+      "load": [
+        76,
+        503
+      ],
+      "reset": [
+        82,
+        501
+      ],
+      "jump": [
+        32,
+        500
+      ],
+      "up": [
+        87,
+        265,
+        603
+      ],
+      "down": [
+        83,
+        264,
+        602
+      ],
+      "left": [
+        65,
+        601
+      ],
+      "right": [
+        68,
+        600
+      ],
+      "camera": [
+        67,
+        504
+      ],
+      "settings": [
+        79,
+        506
+      ],
+      "menu": [
+        77,
+        505
+      ],
+      "save": [
+        75
+      ],
+      "quality": [
+        81
+      ],
+      "volume": [
+        86
+      ],
+      "bind": [
+        66
+      ],
+      "language": [
+        70
+      ],
+      "weather": [
+        84
+      ],
+      "turnLeft": [
+        263,
+        605
+      ],
+      "turnRight": [
+        262,
+        604
+      ],
+      "brake": [
+        340,
+        509
+      ]
+    },
+    "entities": [],
+    "modules": {},
+    "prefabs": {},
+    "signals": {}
+  }
+}
