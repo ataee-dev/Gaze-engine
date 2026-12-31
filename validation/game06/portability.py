@@ -42,19 +42,26 @@ for game in sorted((root/'games').iterdir()):
             return dict(seed=127,ticks=ticks,width=384,height=216,assertions=[],expectText=text,
                         input=[dict(tick=t,keys=k) for t,k in sequence])
         profile=case/'preferences'/name/'save.json'
-        play(keys([(1,[79]),(3,[66,81,86]),(4,[]),(6,[257]),(8,[]),(9,[257])]))
-        settings=json.loads(profile.read_text())['state']
-        assert settings['binding_interact']==32 and settings['quality']==2 and abs(settings['volume']-.8)<.001
-        play(keys([(1,[79])],text='High'))
-        play(keys([(1,[79]),(2,[66]),(4,[257])],text='Start'))
+        if name=='CoastalSkies':
+            play(keys([(1,[79]),(2,[81]),(3,[86]),(4,[]),(6,[86]),(7,[66]),(8,[]),(10,[79])],text='Start'))
+            settings=json.loads(profile.read_text())['state']
+            assert settings['binding_interact']==85 and settings['cs.quality']==2 and abs(settings['cs.volume']-.8)<.001
+            play(keys([(1,[79])],text='High'))
+            play(keys([(1,[79]),(2,[66]),(4,[79])],text='Start'))
+        else:
+            play(keys([(1,[79]),(3,[66,81,86]),(4,[]),(6,[257]),(8,[]),(9,[257])]))
+            settings=json.loads(profile.read_text())['state']
+            assert settings['binding_interact']==32 and settings['quality']==2 and abs(settings['volume']-.8)<.001
+            play(keys([(1,[79])],text='High'))
+            play(keys([(1,[79]),(2,[66]),(4,[257])],text='Start'))
         win=json.loads((project.parent/'win.json').read_bytes())
-        mid={'PuzzleRoom':212,'MiniAdventure':176,'MiniCircuit':863,'OrbitalArena':170,'CoastalSkies':660}[name]
+        mid={'PuzzleRoom':212,'MiniAdventure':176,'MiniCircuit':863,'OrbitalArena':170,'CoastalSkies':2040}[name]
         part={**win,'width':480,'height':270,'ticks':mid+2,'expectText':'Pause',
               'input':[k for k in win['input'] if k['tick']<mid]+[dict(tick=mid,keys=[75])]}
         play(part)
         snapshot=json.loads(profile.read_text())['state']
         assert snapshot['elapsed']>1
-        play(keys([(1,[76]),(2,[]),(5,[75])],ticks=8))
+        play(keys([(1,[74 if name=="CoastalSkies" else 76]),(2,[]),(5,[75])],ticks=8))
         loaded=json.loads(profile.read_text())['state']
         assert abs(loaded['elapsed']-snapshot['elapsed'])<.11
         assert loaded['quality']==2 and abs(loaded['volume']-.8)<.001

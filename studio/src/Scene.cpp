@@ -209,7 +209,7 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
         assemble(checked);
         writeText(tmp/"README.txt",p.title+" | Gaze Studio 0.6 preview\nRun "+
             (windows?"Play.cmd":"./Play.sh")+" from this folder. OpenGL 4.5 is required.\n"+
-            (p.gameData=="{}"?"":"Enter starts. P pauses. O opens settings at the menu. K saves. L loads. M returns from pause. ESC quits.\n"));
+            (p.gameData=="{}"?"":"Enter starts. P pauses. O opens settings at the menu. Use the in-game bindings to save and load. M returns from pause. ESC quits.\n"));
         fs::rename(tmp,dest);
     } catch(...) {fs::remove_all(tmp);throw;}
 }

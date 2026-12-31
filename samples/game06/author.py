@@ -79,7 +79,9 @@ class Build:
     def finish(self):
         buildmesh(self.dir,self.extra)
         def read(name):return (root/name).read_text(encoding='utf-8')
-        self.j['script']=self.header+read('session.lua')+'\n'+read(self.dir/'rules.lua')+'\n'+read('loop.lua')
+        modules=(self.dir/'scripts.txt')
+        sources=[self.dir/part for part in modules.read_text().splitlines()] if modules.exists() else ['session.lua',self.dir/'rules.lua','loop.lua']
+        self.j['script']=self.header+'\n'.join(read(part) for part in sources)
         (self.dir/(self.g['id']+'.gaze')).write_text(json.dumps(self.j,indent=2,ensure_ascii=False),encoding='utf8')
 if __name__=='__main__':
     import sys

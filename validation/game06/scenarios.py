@@ -83,5 +83,5 @@ for q in ['low','medium','high']:
     spec=replay(p5)
     spec.update(quality=q,width=1280,height=720,stride=132)
     state=play(p5,'flight-'+q,spec)
-    assert state['wins']==1 and state['training'] and state['points']>=1 and state['game.stage']==5
+    assert state['wins']==1 and state['training'] and state['points']==3 and state['game.stage']==10
     print('P5',q,'training',state['training'],'score',state['points'],'landed',state['game.speed'])

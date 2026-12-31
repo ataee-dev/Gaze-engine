@@ -16,7 +16,7 @@ for game in sorted((root/'games').glob('*/linux-x64')):
         original=play(spec)
         assert original['wins']==1
         if name=='CoastalSkies':assert original['training'] and original['points']>0
-        load=dict(seed=71,ticks=60,input=[dict(tick=1,keys=[76])],assertions=[],expectText='Objective clear')
+        load=dict(seed=71,ticks=60,input=[dict(tick=1,keys=[74 if name=='CoastalSkies' else 76])],assertions=[],expectText='Objective clear')
         resumed=play(load)
         print(name,'previous wins',original['wins'],'after load',resumed['wins'],flush=True)
         assert original==resumed, name+' repeated or changed a completed result'

@@ -8,14 +8,14 @@ folder=root/'games/CoastalSkies/linux-x64'
 source=folder/'game.gaze'
 results=out/'compare.log'
 for case,tick,code in [
-    ('day',470,''),('night',470,'weather(23.0,0,0,.019,0,.16)'),
-    ('low',470,''),('no-waves',470,''),('high',470,''),
-    ('dry',1141,''),('storm',1141,'weather(16,.91,0,.4,1,.65)'),
-    ('hangar',5,''),('wet-deck',5,'weather(16.75,0,0,.019,1,.16)')]:
+    ('day',1568,''),('night',1568,'weather(23.0,0,0,.019,0,.16)'),
+    ('low',1568,''),('no-waves',1568,''),('high',1568,''),
+    ('dry',987,''),('storm',987,'weather(16,.91,0,.4,1,.65)'),
+    ('hangar',1,''),('wet-deck',1,'weather(16.75,0,0,.019,1,.16)')]:
     p=json.loads(source.read_bytes())
     for model in p['models']:model['file']=str((folder/model['file']).resolve())
     if code:p['script']+='\nlocal base=on_frame\nfunction on_frame(...) base(...); '+code+' end\n'
-    if case=='no-waves':p['shots'][0]['camera']['graphics']['interfaceWater']['enabled']=False
+    if case=='no-waves':p['script']=p['script'].replace('view_options(cfg.water,','view_options(false,')
     spec=json.loads((root/'proof/CoastalSkies/win.json').read_bytes())
     spec.update(ticks=tick,width=1280,height=720,quality=case if case in ('low','high') else 'medium')
     spec['input']=[x for x in spec['input'] if x['tick']<tick]

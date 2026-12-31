@@ -7,7 +7,7 @@ binary=Path(sys.argv[1]).resolve()
 root=Path(sys.argv[2]).resolve()
 root.mkdir(exist_ok=True,parents=True)
 projects=['PuzzleRoom','MiniAdventure','MiniCircuit','OrbitalArena','CoastalSkies']
-lengths=[185,190,210,155,510]
+lengths=[185,190,210,155,720]
 def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def invoke(args,log,home=source,profile=None):
     env=os.environ.copy()
@@ -57,19 +57,25 @@ def process(name):
     if 'test' in sys.argv:
         invoke([play,'--capture',evidence/'menu.png','--quality','low'],log,run,envdir)
         replay('pause',spec(12,[(1,[257]),(2,[87]),(8,[80])],'Paused'))
-        replay('options',spec(12,[(1,[79]),(2,[86,81]),(3,[]),(4,[257]),(5,[]),(6,[79])],'Settings'))
+        coastal=name=='CoastalSkies'
+        load=74 if coastal else 76
+        if coastal:
+            replay('options',spec(13,[(1,[79]),(2,[81]),(3,[]),(4,[86]),(5,[]),(6,[86]),(7,[]),(9,[79])],'Settings'))
+        else:replay('options',spec(12,[(1,[79]),(2,[86,81]),(3,[]),(4,[257]),(5,[]),(6,[79])],'Settings'))
         replay('save',spec(18,[(1,[257]),(2,[87]),(15,[75])],'Pause'))
         profile=envdir/name/'save.json'
         obj=json.loads(profile.read_text())['state']
         assert obj['elapsed']>.1 and obj['quality']==2 and abs(obj['volume']-.8)<.001
-        replay('load',spec(4,[(1,[76])],'Pause'))
+        replay('load',spec(4,[(1,[load])],'Pause'))
         replay('win',win)
         assert json.loads(profile.read_text())['state']['wins']>=1
         limit=lengths[projects.index(name)]*60+15
         replay('lose',spec(limit,[(1,[257]),(2,[])],'Try again'))
         replay('retry',spec(limit+8,[(1,[257]),(2,[]),(limit,[82])],'Pause'))
+        if coastal:
+            replay('newsave',spec(20,[(1,[257]),(2,[]),(5,[75]),(7,[]),(10,[75])],'Pause'))
         profile.write_text('broken')
-        replay('recovery',spec(5,[(1,[76])],'Pause'))
+        replay('recovery',spec(5,[(1,[load])],'Pause'))
         assert sha(game/'game.gaze')==expected
         with open(log,'a') as fp:print('Linux fresh-process replay, backup recovery, source unchanged',expected,file=fp)
         print(name,'passed',flush=True)
@@ -78,7 +84,7 @@ def process(name):
         replay('play',win,root/'film'/name)
         invoke(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','12','-i',evidence/'play-frames/%06d.png','-f','f32le','-ar','48000','-ac','2','-i',evidence/'play.f32le','-c:a','aac','-b:a','128k','-threads','2','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','18','-movflags','+faststart',evidence/(name+'.mp4')],log)
     if 'shots' in sys.argv:
-        for i,tick in enumerate([[66,126,247],[43,157,301],[60,191,771],[62,131,375],[4,470,598,641,1141]][projects.index(name)]):
+        for i,tick in enumerate([[66,126,247],[43,157,301],[60,191,771],[62,131,375],[4,710,1110,1853,3523]][projects.index(name)]):
             part=dict(win,ticks=tick,width=1280,height=720,input=[k for k in win['input'] if k['tick']<tick])
             part.pop('expectText');part.pop('stride',None)
             replay('scene'+str(i),part,root/'photo'/name)
