@@ -1,0 +1,52 @@
+Internal ctest changing into directory: /workspace/scratch/g06/dev
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+Test project /workspace/scratch/g06/dev
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 71
+    Start 71: game-systems
+
+71: Test command: /workspace/scratch/g06/dev/studio/game-tests "/workspace/scratch/g06/dev/game-test"
+71: Working Directory: /workspace/Studio06
+71: Test timeout computed to be: 1500
+71: C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed
+71: C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed
+71: C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick
+71: C04 two variants retain independent nested overrides after base changes, cycle rejected
+71: C05 async load committed, corrupt scene and cancelled replacement preserved current scene
+71: C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and extension data. Dangling actor rejected
+71: C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates
+71: C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency checked
+71: C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner
+71: C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified
+71: C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption passed
+71: C12 configuration defaults, alternative keys and invalid save ID verified
+71: Lua compiled
+71: left enabled
+71: left 2
+71: right enabled
+71: right 5
+71: Signal open
+71: left destroyed
+71: right 10
+71: G01 independent copies of one module received different properties. Signal removed only one instance
+71: G02 all six callbacks on reopened scene containing typed properties passed
+71: G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected
+71: G08 invalid hot edit retained running state and Lua filesystem access was rejected
+71: Save regression retained integer room identity and camera coordinates across sessions
+71: E12 pause freezes, step advances once and discarded play changes leave authoring file identical
+1/1 Test #71: game-systems .....................   Passed    0.07 sec
+
+The following tests passed:
+	game-systems
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.08 sec
