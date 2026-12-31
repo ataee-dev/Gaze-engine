@@ -1,5 +1,11 @@
 # Gaze Studio 0.6 development preview
 
+**[Download Studio for Windows and Linux](https://github.com/ataee-dev/Gaze-engine/releases/download/v0.6.0-preview/Gaze-Studio-0.6.zip)** · [Engine source and checksums](https://github.com/ataee-dev/Gaze-engine/releases/tag/v0.6.0-preview) · [Games, videos and editable projects](https://github.com/ataee-dev/Gaze-Breakwater/tree/main/projects)
+
+![Gaze Studio 0.6 with Coastal Skies](validation/game06/runs/Coastal/studio.jpg)
+
+Extract the full archive and launch `Studio.cmd` on Windows or `sh Studio.sh` on Linux x86-64. OpenGL 4.5 is required. The bundled samples also serve as engine regression fixtures.
+
 [Getting started in Persian](docs/Studio-06-fa.md) · [C++ and Lua SDK](docs/GameSDK.md) · [Editable games](samples/game06) · [Acceptance ledger](validation/game06/STATUS.csv)
 
 Build the Studio and CLI from this source tree. The versioned preview uses game projects in format 3, reads format 2 and supplies one runtime for all five samples. In Studio, open Project, choose a sample and press F5. The Windows binaries are cross-built. Native Windows verification, manual controls, GPU measurements and remaining feature work are tracked separately. Earlier links below refer to the previous published builds.
