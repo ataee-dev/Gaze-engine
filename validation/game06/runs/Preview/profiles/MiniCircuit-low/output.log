@@ -1,0 +1,34 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 88.464 gpu_ms -1 elapsed_ms 198.451 draws 3 triangles 1072
+capture 2.38333 cpu_ms 65.4167 gpu_ms -1 elapsed_ms 245.13 draws 4 triangles 2304
+capture 4.76667 cpu_ms 69.5269 gpu_ms 103.589 elapsed_ms 198.976 draws 4 triangles 2284
+capture 7.15 cpu_ms 63.5609 gpu_ms 90.4455 elapsed_ms 218.578 draws 4 triangles 2472
+capture 9.53333 cpu_ms 63.6054 gpu_ms 83.8749 elapsed_ms 202.534 draws 4 triangles 2328
+capture 11.9167 cpu_ms 72.8728 gpu_ms 84.3113 elapsed_ms 208.161 draws 4 triangles 2260
+capture 14.3 cpu_ms 75.7955 gpu_ms 98.4879 elapsed_ms 229.539 draws 4 triangles 2260
+capture 16.6833 cpu_ms 78.1427 gpu_ms 100.698 elapsed_ms 219.192 draws 4 triangles 2340
+capture 19.0667 cpu_ms 63.8145 gpu_ms 107.536 elapsed_ms 187.194 draws 4 triangles 2436
+capture 21.45 cpu_ms 62.2057 gpu_ms 87.3621 elapsed_ms 185.408 draws 4 triangles 2260
+capture 23.8333 cpu_ms 57.4203 gpu_ms 94.9995 elapsed_ms 188.513 draws 4 triangles 2316
+capture 26.2167 cpu_ms 61.9528 gpu_ms 76.4451 elapsed_ms 198.871 draws 4 triangles 2292
+capture 28.6 cpu_ms 72.6349 gpu_ms 80.5524 elapsed_ms 198.493 draws 4 triangles 2496
+capture 30.9833 cpu_ms 58.6456 gpu_ms 91.1233 elapsed_ms 189.141 draws 4 triangles 2376
+capture 33.3667 cpu_ms 64.4143 gpu_ms 82.3023 elapsed_ms 211.469 draws 4 triangles 2304
+capture 35.75 cpu_ms 68.6324 gpu_ms 78.9472 elapsed_ms 209.067 draws 4 triangles 2284
+capture 38.1333 cpu_ms 77.3283 gpu_ms 88.802 elapsed_ms 223.324 draws 4 triangles 2484
+label G A Z E     /     PLAY SERIES                   03 / 05
+label Objective clear
+label Session   037.5s       Best   037.5s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+lap/13.316666347906
+lap/12.083333015442
+lap/12.083333969116
+state/victory
+capture 38.3167 cpu_ms 65.2694 gpu_ms 116.648 elapsed_ms 189.272 draws 4 triangles 2484
+seed 71 ticks 2300 actors 400 draws 4 triangles 2484

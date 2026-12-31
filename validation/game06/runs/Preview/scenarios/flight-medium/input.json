@@ -1,0 +1,62 @@
+{
+  "seed": 71,
+  "ticks": 1590,
+  "width": 1280,
+  "height": 720,
+  "input": [
+    {
+      "tick": 1,
+      "keys": [
+        257
+      ]
+    },
+    {
+      "tick": 2,
+      "keys": [
+        69
+      ]
+    },
+    {
+      "tick": 3,
+      "keys": [
+        87
+      ]
+    },
+    {
+      "tick": 560,
+      "keys": [
+        87,
+        69
+      ]
+    },
+    {
+      "tick": 561,
+      "keys": [
+        87
+      ]
+    },
+    {
+      "tick": 605,
+      "keys": [
+        87,
+        67
+      ]
+    },
+    {
+      "tick": 606,
+      "keys": [
+        87
+      ]
+    },
+    {
+      "tick": 1410,
+      "keys": [
+        83
+      ]
+    }
+  ],
+  "assertions": [],
+  "expectText": "Objective clear",
+  "quality": "medium",
+  "stride": 132
+}

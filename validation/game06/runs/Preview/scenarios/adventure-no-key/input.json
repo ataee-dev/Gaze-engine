@@ -1,0 +1,22 @@
+{
+  "seed": 29,
+  "ticks": 290,
+  "width": 960,
+  "height": 540,
+  "input": [
+    {
+      "tick": 1,
+      "keys": [
+        257
+      ]
+    },
+    {
+      "tick": 2,
+      "keys": [
+        87
+      ]
+    }
+  ],
+  "assertions": [],
+  "expectText": "Talk to the blue keeper"
+}

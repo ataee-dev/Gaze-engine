@@ -1,0 +1,49 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+15 mesh batches
+Coastal Skies / 596 actors
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+5 mesh batches
+Mini Adventure / 123 actors
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+5 mesh batches
+Mini Circuit / 400 actors
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+5 mesh batches
+Orbital Arena / 226 actors
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+5 mesh batches
+Puzzle Room / 179 actors
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+	linux-vdso.so.1 (0x00007fa05617e000)
+	libglfw.so.3 => /workspace/scratch/g06/ship06/Gaze-Studio-0.6/lib/libglfw.so.3 (0x00007fa055cd0000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fa055a47000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fa055957000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fa05592a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa055734000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fa05572f000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fa05572a000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fa055725000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fa056180000)
+
+	linux-vdso.so.1 (0x00007f4a66f80000)
+	libglfw.so.3 => /workspace/scratch/g06/ship06/Gaze-Studio-0.6/lib/libglfw.so.3 (0x00007f4a66ad6000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f4a6684d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4a6675d000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f4a66730000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4a6653a000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f4a66535000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f4a66530000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f4a6652b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f4a66f82000)
+
+	linux-vdso.so.1 (0x00007f7756a71000)
+	libglfw.so.3 => /workspace/scratch/g06/ship06/Gaze-Studio-0.6/lib/libglfw.so.3 (0x00007f77564f6000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f775626d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f775617d000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f7756150000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f7755f5a000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f7755f55000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f7755f50000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f7755f4b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f7756a73000)
+

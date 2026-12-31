@@ -1,0 +1,140 @@
+day tick 470 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 953.815 gpu_ms -1 elapsed_ms 1703 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+night tick 470 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 771.181 gpu_ms -1 elapsed_ms 1241.84 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+low tick 470 quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 481.4 gpu_ms -1 elapsed_ms 1132.82 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+no-waves tick 470 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 6148.26 gpu_ms -1 elapsed_ms 6638.34 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+high tick 470 quality high
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 999.521 gpu_ms -1 elapsed_ms 1577.43 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+dry tick 1141 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Hold W   /   approach
+label TIME     /    SEC
+label 491.0
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+capture 19 cpu_ms 852.987 gpu_ms -1 elapsed_ms 1450.36 draws 8 triangles 25410
+seed 71 ticks 1141 actors 596 draws 8 triangles 25410
+storm tick 1141 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Hold W   /   approach
+label TIME     /    SEC
+label 491.0
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+capture 19 cpu_ms 1091.31 gpu_ms -1 elapsed_ms 1726.7 draws 8 triangles 25410
+seed 71 ticks 1141 actors 596 draws 8 triangles 25410
+hangar tick 5 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Starting engines
+label TIME     /    SEC
+label 509.9
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+mission/boarding
+capture 0.0666667 cpu_ms 1212.64 gpu_ms -1 elapsed_ms 1791.52 draws 14 triangles 21374
+seed 71 ticks 5 actors 596 draws 14 triangles 21374
+wet-deck tick 5 quality medium
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Starting engines
+label TIME     /    SEC
+label 509.9
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+mission/boarding
+capture 0.0666667 cpu_ms 1421.79 gpu_ms -1 elapsed_ms 1951.19 draws 14 triangles 21374
+seed 71 ticks 5 actors 596 draws 14 triangles 21374
+day night RMSE 24850.5 (0.379194)
+day no-waves RMSE 552.863 (0.00843615)
+low high RMSE 5503.93 (0.0839846)
+dry storm RMSE 10693.1 (0.163166)
+hangar wet-deck RMSE 1942.35 (0.0296384)

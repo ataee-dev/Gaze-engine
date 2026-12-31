@@ -1,0 +1,52 @@
+{
+  "version": "0.6.0-preview",
+  "name": "CoastalSkies",
+  "platform": "linux",
+  "scene": "game.gaze",
+  "files": {
+    "GazeEngine": {
+      "bytes": 5069440,
+      "sha256": "e288ea60b5badc2f809518dceadd13babab57b518032e41544ba9022cb1cba07"
+    },
+    "LICENSES.txt": {
+      "bytes": 31833,
+      "sha256": "fb26e218d6459a54d9f40620b99923430b1d02d69c9207699bb73754432e3db5"
+    },
+    "Play.sh": {
+      "bytes": 84,
+      "sha256": "42e69c65a86fbc18df51efabf27b299a13698bcd726704a1cf401699e132ce09"
+    },
+    "README.txt": {
+      "bytes": 201,
+      "sha256": "0e93c5e0ec8656b331269932b0178998540018a3ece74f48c9bdcb9c323b72d5"
+    },
+    "assets/0/geometry.gltf": {
+      "bytes": 1641872,
+      "sha256": "3b90a6346878e2211851da2e8ad9878208b3c59407b1e3017f1499eb54c361c1"
+    },
+    "assets/0/geometry.gltf.render.json": {
+      "bytes": 469,
+      "sha256": "37eed32d0eea759a5af96d8b126aa2566361cf94f1fe68d4820b4e976e3c6f4f"
+    },
+    "assets/fonts/DejaVuSans.ttf": {
+      "bytes": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    "assets/fonts/LICENSE.txt": {
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    "assets/sky.hdr": {
+      "bytes": 4563204,
+      "sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3"
+    },
+    "game.gaze": {
+      "bytes": 630288,
+      "sha256": "a480f84a5f0cee92a2944fe1517f4c6c0d923905a5f0f8dd95e2f4354afdccdf"
+    },
+    "lib/libglfw.so.3": {
+      "bytes": 378696,
+      "sha256": "6026a334c6d87b5a4261eb93c83e8e89cf42408ed36483d635740dd646a18866"
+    }
+  }
+}

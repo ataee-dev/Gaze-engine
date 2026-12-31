@@ -1,0 +1,35 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 1400.99 gpu_ms -1 elapsed_ms 1989.99 draws 14 triangles 21954
+capture 1.65 cpu_ms 835.157 gpu_ms -1 elapsed_ms 1252.68 draws 14 triangles 20838
+capture 3.3 cpu_ms 484.864 gpu_ms 977.141 elapsed_ms 896.272 draws 15 triangles 23002
+capture 4.95 cpu_ms 497.382 gpu_ms 551.25 elapsed_ms 956.854 draws 15 triangles 21810
+capture 6.6 cpu_ms 385.432 gpu_ms 577.122 elapsed_ms 802.046 draws 15 triangles 20070
+capture 8.25 cpu_ms 375.701 gpu_ms 449.023 elapsed_ms 819.301 draws 14 triangles 19026
+capture 9.9 cpu_ms 233.488 gpu_ms 476.863 elapsed_ms 661.132 draws 13 triangles 18734
+capture 11.55 cpu_ms 339.456 gpu_ms 314.006 elapsed_ms 805.172 draws 6 triangles 16430
+capture 13.2 cpu_ms 353.872 gpu_ms 418.825 elapsed_ms 838.119 draws 5 triangles 16386
+capture 14.85 cpu_ms 231.532 gpu_ms 448.151 elapsed_ms 547.033 draws 4 triangles 15518
+capture 16.5 cpu_ms 402.105 gpu_ms 364.203 elapsed_ms 951.469 draws 8 triangles 25778
+capture 18.15 cpu_ms 385.016 gpu_ms 503.061 elapsed_ms 767.977 draws 8 triangles 25646
+capture 19.8 cpu_ms 450.158 gpu_ms 472.877 elapsed_ms 853.152 draws 8 triangles 25282
+capture 21.45 cpu_ms 491.076 gpu_ms 552.661 elapsed_ms 934.492 draws 8 triangles 24206
+capture 23.1 cpu_ms 602.724 gpu_ms 593.299 elapsed_ms 1080.28 draws 8 triangles 23234
+capture 24.75 cpu_ms 569.963 gpu_ms 708.471 elapsed_ms 1088.33 draws 8 triangles 22302
+capture 26.4 cpu_ms 663.622 gpu_ms 721.063 elapsed_ms 1070.37 draws 7 triangles 18018
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 691.966 gpu_ms 829.538 elapsed_ms 1094.66 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018

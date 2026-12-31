@@ -1,0 +1,12 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 2    /    Use the red switch
+label TIME     /    SEC
+label 173.2
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+scene/RoomB
+capture 11.8333 cpu_ms 60.2674 gpu_ms -1 elapsed_ms 184.165 draws 1 triangles 84
+seed 71 ticks 711 actors 179 draws 1 triangles 84

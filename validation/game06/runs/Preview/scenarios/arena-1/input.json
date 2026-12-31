@@ -1,0 +1,455 @@
+{
+  "seed": 71,
+  "ticks": 520,
+  "width": 960,
+  "height": 540,
+  "input": [
+    {
+      "tick": 1,
+      "keys": [
+        257
+      ]
+    },
+    {
+      "tick": 2,
+      "keys": [
+        87,
+        69
+      ]
+    },
+    {
+      "tick": 3,
+      "keys": [
+        87
+      ]
+    },
+    {
+      "tick": 154,
+      "keys": [
+        83
+      ]
+    },
+    {
+      "tick": 247,
+      "keys": [
+        83,
+        69
+      ]
+    },
+    {
+      "tick": 248,
+      "keys": [
+        83
+      ]
+    },
+    {
+      "tick": 278,
+      "keys": [
+        87
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "id": 126,
+      "enabled": false
+    },
+    {
+      "id": 127,
+      "enabled": false
+    },
+    {
+      "id": 128,
+      "enabled": false
+    },
+    {
+      "id": 129,
+      "enabled": false
+    },
+    {
+      "id": 130,
+      "enabled": false
+    },
+    {
+      "id": 131,
+      "enabled": false
+    },
+    {
+      "id": 132,
+      "enabled": false
+    },
+    {
+      "id": 133,
+      "enabled": false
+    },
+    {
+      "id": 134,
+      "enabled": false
+    },
+    {
+      "id": 135,
+      "enabled": false
+    },
+    {
+      "id": 136,
+      "enabled": false
+    },
+    {
+      "id": 137,
+      "enabled": false
+    },
+    {
+      "id": 138,
+      "enabled": false
+    },
+    {
+      "id": 139,
+      "enabled": false
+    },
+    {
+      "id": 140,
+      "enabled": false
+    },
+    {
+      "id": 141,
+      "enabled": false
+    },
+    {
+      "id": 142,
+      "enabled": false
+    },
+    {
+      "id": 143,
+      "enabled": false
+    },
+    {
+      "id": 144,
+      "enabled": false
+    },
+    {
+      "id": 145,
+      "enabled": false
+    },
+    {
+      "id": 146,
+      "enabled": false
+    },
+    {
+      "id": 147,
+      "enabled": false
+    },
+    {
+      "id": 148,
+      "enabled": false
+    },
+    {
+      "id": 149,
+      "enabled": false
+    },
+    {
+      "id": 150,
+      "enabled": false
+    },
+    {
+      "id": 151,
+      "enabled": false
+    },
+    {
+      "id": 152,
+      "enabled": false
+    },
+    {
+      "id": 153,
+      "enabled": false
+    },
+    {
+      "id": 154,
+      "enabled": false
+    },
+    {
+      "id": 155,
+      "enabled": false
+    },
+    {
+      "id": 156,
+      "enabled": false
+    },
+    {
+      "id": 157,
+      "enabled": false
+    },
+    {
+      "id": 158,
+      "enabled": false
+    },
+    {
+      "id": 159,
+      "enabled": false
+    },
+    {
+      "id": 160,
+      "enabled": false
+    },
+    {
+      "id": 161,
+      "enabled": false
+    },
+    {
+      "id": 162,
+      "enabled": false
+    },
+    {
+      "id": 163,
+      "enabled": false
+    },
+    {
+      "id": 164,
+      "enabled": false
+    },
+    {
+      "id": 165,
+      "enabled": false
+    },
+    {
+      "id": 166,
+      "enabled": false
+    },
+    {
+      "id": 167,
+      "enabled": false
+    },
+    {
+      "id": 168,
+      "enabled": false
+    },
+    {
+      "id": 169,
+      "enabled": false
+    },
+    {
+      "id": 170,
+      "enabled": false
+    },
+    {
+      "id": 171,
+      "enabled": false
+    },
+    {
+      "id": 172,
+      "enabled": false
+    },
+    {
+      "id": 173,
+      "enabled": false
+    },
+    {
+      "id": 174,
+      "enabled": false
+    },
+    {
+      "id": 175,
+      "enabled": false
+    },
+    {
+      "id": 176,
+      "enabled": false
+    },
+    {
+      "id": 177,
+      "enabled": false
+    },
+    {
+      "id": 178,
+      "enabled": false
+    },
+    {
+      "id": 179,
+      "enabled": false
+    },
+    {
+      "id": 180,
+      "enabled": false
+    },
+    {
+      "id": 181,
+      "enabled": false
+    },
+    {
+      "id": 182,
+      "enabled": false
+    },
+    {
+      "id": 183,
+      "enabled": false
+    },
+    {
+      "id": 184,
+      "enabled": false
+    },
+    {
+      "id": 185,
+      "enabled": false
+    },
+    {
+      "id": 186,
+      "enabled": false
+    },
+    {
+      "id": 187,
+      "enabled": false
+    },
+    {
+      "id": 188,
+      "enabled": false
+    },
+    {
+      "id": 189,
+      "enabled": false
+    },
+    {
+      "id": 190,
+      "enabled": false
+    },
+    {
+      "id": 191,
+      "enabled": false
+    },
+    {
+      "id": 192,
+      "enabled": false
+    },
+    {
+      "id": 193,
+      "enabled": false
+    },
+    {
+      "id": 194,
+      "enabled": false
+    },
+    {
+      "id": 195,
+      "enabled": false
+    },
+    {
+      "id": 196,
+      "enabled": false
+    },
+    {
+      "id": 197,
+      "enabled": false
+    },
+    {
+      "id": 198,
+      "enabled": false
+    },
+    {
+      "id": 199,
+      "enabled": false
+    },
+    {
+      "id": 200,
+      "enabled": false
+    },
+    {
+      "id": 201,
+      "enabled": false
+    },
+    {
+      "id": 202,
+      "enabled": false
+    },
+    {
+      "id": 203,
+      "enabled": false
+    },
+    {
+      "id": 204,
+      "enabled": false
+    },
+    {
+      "id": 205,
+      "enabled": false
+    },
+    {
+      "id": 206,
+      "enabled": false
+    },
+    {
+      "id": 207,
+      "enabled": false
+    },
+    {
+      "id": 208,
+      "enabled": false
+    },
+    {
+      "id": 209,
+      "enabled": false
+    },
+    {
+      "id": 210,
+      "enabled": false
+    },
+    {
+      "id": 211,
+      "enabled": false
+    },
+    {
+      "id": 212,
+      "enabled": false
+    },
+    {
+      "id": 213,
+      "enabled": false
+    },
+    {
+      "id": 214,
+      "enabled": false
+    },
+    {
+      "id": 215,
+      "enabled": false
+    },
+    {
+      "id": 216,
+      "enabled": false
+    },
+    {
+      "id": 217,
+      "enabled": false
+    },
+    {
+      "id": 218,
+      "enabled": false
+    },
+    {
+      "id": 219,
+      "enabled": false
+    },
+    {
+      "id": 220,
+      "enabled": false
+    },
+    {
+      "id": 221,
+      "enabled": false
+    },
+    {
+      "id": 222,
+      "enabled": false
+    },
+    {
+      "id": 223,
+      "enabled": false
+    },
+    {
+      "id": 224,
+      "enabled": false
+    },
+    {
+      "id": 225,
+      "enabled": false
+    }
+  ],
+  "expectText": "Objective clear"
+}

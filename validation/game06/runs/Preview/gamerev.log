@@ -1,0 +1,197 @@
+Internal ctest changing into directory: /workspace/scratch/g06/dev
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+Test project /workspace/scratch/g06/dev
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 67
+    Start 67: studio-ui
+
+67: Test command: /workspace/scratch/g06/dev/gaze-studio "--ui-shot" "/workspace/scratch/g06/dev/editor.png" "--size" "1280" "800"
+67: Working Directory: /workspace/Studio06
+67: Test timeout computed to be: 1500
+67: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+1/8 Test #67: studio-ui ........................   Passed    2.86 sec
+test 69
+    Start 69: studio-scene
+
+69: Test command: /workspace/scratch/g06/dev/studio/studio-scene-tests "/workspace/scratch/g06/dev/plugins/beacon.so" "/workspace/scratch/g06/dev"
+69: Working Directory: /workspace/Studio06
+69: Test timeout computed to be: 1500
+2/8 Test #69: studio-scene .....................   Passed    0.02 sec
+test 71
+    Start 71: game-systems
+
+71: Test command: /workspace/scratch/g06/dev/studio/game-tests "/workspace/scratch/g06/dev/game-test"
+71: Working Directory: /workspace/Studio06
+71: Test timeout computed to be: 1500
+71: C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed
+71: C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed
+71: C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick
+71: C04 two variants retain independent nested overrides after base changes, cycle rejected
+71: C05 async load committed, corrupt scene and cancelled replacement preserved current scene
+71: C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and extension data. Dangling actor rejected
+71: C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates
+71: C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency checked
+71: C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner
+71: C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified
+71: C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption passed
+71: C12 configuration defaults, alternative keys and invalid save ID verified
+71: Lua compiled
+71: left enabled
+71: left 2
+71: right enabled
+71: right 5
+71: Signal open
+71: left destroyed
+71: right 10
+71: G01 independent copies of one module received different properties. Signal removed only one instance
+71: G02 all six callbacks on reopened scene containing typed properties passed
+71: G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected
+71: G08 invalid hot edit retained running state and Lua filesystem access was rejected
+71: Save regression retained integer room identity and camera coordinates across sessions
+71: E12 pause freezes, step advances once and discarded play changes leave authoring file identical
+71: S04 stereo power L/R 46.8333/2.60993 opposite 2.60993/46.8333 far 0.152925 retired
+71: G06 startup defaults, signed axis dead zone, sensitivity and keyboard fallback passed
+71: X05 custom model retains outdoor sky, water response and local fog volume in Studio scenes
+3/8 Test #71: game-systems .....................   Passed    0.09 sec
+test 72
+    Start 72: win-PuzzleRoom
+
+72: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/PuzzleRoom/PuzzleRoom.gaze" "samples/game06/PuzzleRoom/win.json" "/workspace/scratch/g06/dev/PuzzleRoom-win.png"
+72: Working Directory: /workspace/Studio06
+72: Test timeout computed to be: 1500
+72: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+72: label G A Z E     /     PLAY SERIES                   01 / 05
+72: label Objective clear
+72: label Session   005.6s       Best   005.6s
+72: label Restart
+72: label Load checkpoint
+72: label Settings
+72: label W / S    Select         ENTER    Confirm
+72: label M    Main menu       R    Restart
+72: Lua compiled
+72: state/play
+72: scene/RoomB
+72: state/victory
+72: capture 6.13333 cpu_ms 148.447 gpu_ms -1 elapsed_ms 376.773 draws 1 triangles 1956
+72: seed 71 ticks 369 actors 179 draws 1 triangles 1956
+72: Puzzle Room / 179 actors
+4/8 Test #72: win-PuzzleRoom ...................   Passed    0.55 sec
+test 73
+    Start 73: win-MiniAdventure
+
+73: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/MiniAdventure/MiniAdventure.gaze" "samples/game06/MiniAdventure/win.json" "/workspace/scratch/g06/dev/MiniAdventure-win.png"
+73: Working Directory: /workspace/Studio06
+73: Test timeout computed to be: 1500
+73: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+73: label G A Z E     /     PLAY SERIES                   02 / 05
+73: label Objective clear
+73: label Session   006.2s       Best   006.2s
+73: label Restart
+73: label Load checkpoint
+73: label Settings
+73: label W / S    Select         ENTER    Confirm
+73: label M    Main menu       R    Restart
+73: Lua compiled
+73: state/play
+73: state/victory
+73: capture 6.73333 cpu_ms 114.754 gpu_ms -1 elapsed_ms 301.309 draws 4 triangles 2012
+73: seed 29 ticks 405 actors 123 draws 4 triangles 2012
+73: Mini Adventure / 123 actors
+5/8 Test #73: win-MiniAdventure ................   Passed    0.45 sec
+test 74
+    Start 74: win-MiniCircuit
+
+74: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/MiniCircuit/MiniCircuit.gaze" "samples/game06/MiniCircuit/win.json" "/workspace/scratch/g06/dev/MiniCircuit-win.png"
+74: Working Directory: /workspace/Studio06
+74: Test timeout computed to be: 1500
+74: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+74: label G A Z E     /     PLAY SERIES                   03 / 05
+74: label Objective clear
+74: label Session   037.5s       Best   037.5s
+74: label Restart
+74: label Load checkpoint
+74: label Settings
+74: label W / S    Select         ENTER    Confirm
+74: label M    Main menu       R    Restart
+74: Lua compiled
+74: state/play
+74: lap/13.316666347906
+74: lap/12.083333015442
+74: lap/12.083333969116
+74: state/victory
+74: capture 38.3167 cpu_ms 97.5746 gpu_ms -1 elapsed_ms 242.072 draws 4 triangles 2484
+74: seed 71 ticks 2300 actors 400 draws 4 triangles 2484
+74: Mini Circuit / 400 actors
+6/8 Test #74: win-MiniCircuit ..................   Passed    0.43 sec
+test 75
+    Start 75: win-OrbitalArena
+
+75: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/OrbitalArena/OrbitalArena.gaze" "samples/game06/OrbitalArena/win.json" "/workspace/scratch/g06/dev/OrbitalArena-win.png"
+75: Working Directory: /workspace/Studio06
+75: Test timeout computed to be: 1500
+75: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+75: label G A Z E     /     PLAY SERIES                   04 / 05
+75: label Objective clear
+75: label Session   007.1s       Best   007.1s
+75: label Restart
+75: label Load checkpoint
+75: label Settings
+75: label W / S    Select         ENTER    Confirm
+75: label M    Main menu       R    Restart
+75: Lua compiled
+75: state/play
+75: wave/2
+75: wave/3
+75: state/victory
+75: capture 8.65 cpu_ms 110.114 gpu_ms -1 elapsed_ms 298.048 draws 3 triangles 1788
+75: seed 71 ticks 520 actors 226 draws 3 triangles 1788
+75: Orbital Arena / 226 actors
+7/8 Test #75: win-OrbitalArena .................   Passed    0.47 sec
+test 76
+    Start 76: win-CoastalSkies
+
+76: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/CoastalSkies/CoastalSkies.gaze" "samples/game06/CoastalSkies/win.json" "/workspace/scratch/g06/dev/CoastalSkies-win.png"
+76: Working Directory: /workspace/Studio06
+76: Test timeout computed to be: 1500
+76: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+76: label G A Z E     /     PLAY SERIES                   05 / 05
+76: label Objective clear
+76: label Session   025.0s       Best   025.0s
+76: label Restart
+76: label Load checkpoint
+76: label Settings
+76: label W / S    Select         ENTER    Confirm
+76: label M    Main menu       R    Restart
+76: Lua compiled
+76: state/play
+76: mission/boarding
+76: mission/flight
+76: mission/pulse
+76: mission/approach
+76: state/victory
+76: capture 26.4833 cpu_ms 371.16 gpu_ms -1 elapsed_ms 535.083 draws 6 triangles 18018
+76: seed 71 ticks 1590 actors 596 draws 6 triangles 18018
+76: Coastal Skies / 596 actors
+8/8 Test #76: win-CoastalSkies .................   Passed    0.72 sec
+
+The following tests passed:
+	studio-ui
+	studio-scene
+	game-systems
+	win-PuzzleRoom
+	win-MiniAdventure
+	win-MiniCircuit
+	win-OrbitalArena
+	win-CoastalSkies
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   5.59 sec

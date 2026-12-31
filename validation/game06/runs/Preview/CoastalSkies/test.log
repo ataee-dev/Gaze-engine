@@ -1,0 +1,567 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze
+15 mesh batches
+Coastal Skies / 596 actors
+seconds 0.196 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze --from 0 --ui-shot /workspace/scratch/g06/ship06/proof/CoastalSkies/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 2.799 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze linux /workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64
+Coastal Skies / 596 actors
+seconds 0.273 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/CoastalSkies/CoastalSkies.gaze --bundle windows /workspace/scratch/g06/ship06/games/CoastalSkies/windows-x64
+seconds 0.253 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 1.862 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/pause.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 633.932 gpu_ms -1 elapsed_ms 923.244 draws 14 triangles 21734
+seed 47 ticks 12 actors 596 draws 14 triangles 21734
+seconds 1.509 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/options.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 758.829 gpu_ms -1 elapsed_ms 1028.17 draws 14 triangles 21954
+seed 47 ticks 12 actors 596 draws 14 triangles 21954
+seconds 1.582 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/save.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.8
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 737.154 gpu_ms -1 elapsed_ms 866.414 draws 14 triangles 21914
+seed 47 ticks 18 actors 596 draws 14 triangles 21914
+seconds 1.81 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/load.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.8
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 1282.97 gpu_ms -1 elapsed_ms 1430.85 draws 14 triangles 21914
+seed 47 ticks 4 actors 596 draws 14 triangles 21914
+seconds 2.32 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/win.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 1003.81 gpu_ms -1 elapsed_ms 1306.16 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018
+seconds 1.971 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/lose.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Try again
+label Session   510.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 510.233 cpu_ms 580.633 gpu_ms -1 elapsed_ms 2269.72 draws 14 triangles 21878
+seed 47 ticks 30615 actors 596 draws 14 triangles 21878
+seconds 2.748 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/retry.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Walk around   /   E to board
+label TIME     /    SEC
+label 509.9
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 510.367 cpu_ms 604.017 gpu_ms -1 elapsed_ms 2676.42 draws 14 triangles 21878
+seed 47 ticks 30623 actors 596 draws 14 triangles 21878
+seconds 3.153 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/recovery.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Returning to the coast
+label TIME     /    SEC
+label 496.5
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   108       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 597.799 gpu_ms -1 elapsed_ms 764.633 draws 5 triangles 16374
+seed 47 ticks 5 actors 596 draws 5 triangles 16374
+seconds 1.436 exit 0
+Linux fresh-process replay, backup recovery, source unchanged a480f84a5f0cee92a2944fe1517f4c6c0d923905a5f0f8dd95e2f4354afdccdf
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/scene0.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/scene0.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Starting engines
+label TIME     /    SEC
+label 510.0
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   0       HP    3
+label K   Save      P   Pause
+Lua compiled
+state/play
+mission/boarding
+capture 0.05 cpu_ms 879.655 gpu_ms -1 elapsed_ms 1280.01 draws 14 triangles 21362
+seed 71 ticks 4 actors 596 draws 14 triangles 21362
+seconds 1.811 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/scene1.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/scene1.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     0
+label TIME     /    SEC
+label 502.2
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+capture 7.81667 cpu_ms 758.092 gpu_ms -1 elapsed_ms 1223.1 draws 14 triangles 19170
+seed 71 ticks 470 actors 596 draws 14 triangles 19170
+seconds 1.782 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/scene2.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/scene2.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     1
+label TIME     /    SEC
+label 500.1
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+capture 9.95 cpu_ms 675.677 gpu_ms -1 elapsed_ms 1160.33 draws 13 triangles 18734
+seed 71 ticks 598 actors 596 draws 13 triangles 18734
+seconds 1.628 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/scene3.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/scene3.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Pulse the drones   /   E     1
+label TIME     /    SEC
+label 499.3
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+capture 10.6667 cpu_ms 702.674 gpu_ms -1 elapsed_ms 1100.75 draws 6 triangles 16430
+seed 71 ticks 641 actors 596 draws 6 triangles 16430
+seconds 1.576 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/scene4.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/scene4.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 05 / 05     /     COASTAL SKIES
+label Hold W   /   approach
+label TIME     /    SEC
+label 491.0
+label A/D  Bank    C  View    T  Rain    Space  Lift    Speed   115       HP    3
+label K   Save      P   Pause
+label ALT   18      AIR
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+capture 19 cpu_ms 862.036 gpu_ms -1 elapsed_ms 1539.43 draws 8 triangles 25410
+seed 71 ticks 1141 actors 596 draws 8 triangles 25410
+seconds 2.007 exit 0
+/workspace/scratch/g06/ship06/games/CoastalSkies/linux-x64/Play.sh --replay /workspace/scratch/g06/ship06/proof/CoastalSkies/play.json --capture /workspace/scratch/g06/ship06/proof/CoastalSkies/play.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 646.375 gpu_ms -1 elapsed_ms 837.38 draws 14 triangles 21954
+capture 0.0833333 cpu_ms 3983.34 gpu_ms -1 elapsed_ms 4089.15 draws 14 triangles 21342
+capture 0.166667 cpu_ms 215.764 gpu_ms 3996.05 elapsed_ms 300.341 draws 14 triangles 21330
+capture 0.25 cpu_ms 277.735 gpu_ms 233.163 elapsed_ms 376.882 draws 14 triangles 21342
+capture 0.333333 cpu_ms 416.467 gpu_ms 292.449 elapsed_ms 705.522 draws 14 triangles 21318
+capture 0.416667 cpu_ms 427.805 gpu_ms 505.695 elapsed_ms 707.288 draws 14 triangles 21330
+capture 0.5 cpu_ms 270.674 gpu_ms 466.16 elapsed_ms 447.489 draws 14 triangles 21306
+capture 0.583333 cpu_ms 296.623 gpu_ms 292.13 elapsed_ms 504.916 draws 14 triangles 21294
+capture 0.666667 cpu_ms 307.484 gpu_ms 329.358 elapsed_ms 540.71 draws 14 triangles 21294
+capture 0.75 cpu_ms 306.876 gpu_ms 341.822 elapsed_ms 431.176 draws 14 triangles 21270
+capture 0.833333 cpu_ms 209.634 gpu_ms 332.088 elapsed_ms 399.741 draws 14 triangles 21234
+capture 0.916667 cpu_ms 264.897 gpu_ms 253.886 elapsed_ms 380.528 draws 14 triangles 21190
+capture 1 cpu_ms 224.291 gpu_ms 284.581 elapsed_ms 378.66 draws 14 triangles 21190
+capture 1.08333 cpu_ms 201.085 gpu_ms 265.059 elapsed_ms 348.657 draws 14 triangles 21146
+capture 1.16667 cpu_ms 284.372 gpu_ms 229.165 elapsed_ms 474.98 draws 14 triangles 21146
+capture 1.25 cpu_ms 272.199 gpu_ms 301.806 elapsed_ms 523.768 draws 14 triangles 21026
+capture 1.33333 cpu_ms 301.197 gpu_ms 304.282 elapsed_ms 517.167 draws 14 triangles 20990
+capture 1.41667 cpu_ms 236.395 gpu_ms 336.703 elapsed_ms 346.353 draws 14 triangles 20966
+capture 1.5 cpu_ms 305.773 gpu_ms 224.8 elapsed_ms 581.156 draws 14 triangles 20930
+capture 1.58333 cpu_ms 328.445 gpu_ms 381.618 elapsed_ms 528.376 draws 14 triangles 20850
+capture 1.66667 cpu_ms 216.561 gpu_ms 395.24 elapsed_ms 368.466 draws 14 triangles 20826
+capture 1.75 cpu_ms 298.836 gpu_ms 259.248 elapsed_ms 450.094 draws 14 triangles 20758
+capture 1.83333 cpu_ms 182.914 gpu_ms 328.009 elapsed_ms 293.502 draws 14 triangles 20702
+capture 1.91667 cpu_ms 320.517 gpu_ms 209.292 elapsed_ms 502.849 draws 14 triangles 20562
+capture 2 cpu_ms 285.477 gpu_ms 349.084 elapsed_ms 369.82 draws 14 triangles 20494
+capture 2.08333 cpu_ms 256.888 gpu_ms 295.843 elapsed_ms 349.473 draws 14 triangles 25450
+capture 2.16667 cpu_ms 164.91 gpu_ms 297.779 elapsed_ms 261.66 draws 14 triangles 25402
+capture 2.25 cpu_ms 220.444 gpu_ms 171.556 elapsed_ms 403.399 draws 14 triangles 25306
+capture 2.33333 cpu_ms 267.81 gpu_ms 235.575 elapsed_ms 490.969 draws 14 triangles 25210
+capture 2.41667 cpu_ms 276.983 gpu_ms 296.579 elapsed_ms 408.399 draws 14 triangles 25174
+capture 2.5 cpu_ms 231.415 gpu_ms 295.091 elapsed_ms 336.672 draws 14 triangles 25138
+capture 2.58333 cpu_ms 206.005 gpu_ms 259.159 elapsed_ms 285.223 draws 14 triangles 24814
+capture 2.66667 cpu_ms 287.407 gpu_ms 237.311 elapsed_ms 453.536 draws 15 triangles 25002
+capture 2.75 cpu_ms 234.218 gpu_ms 308.144 elapsed_ms 390.842 draws 15 triangles 24778
+capture 2.83333 cpu_ms 255.319 gpu_ms 257.379 elapsed_ms 380.116 draws 15 triangles 24414
+capture 2.91667 cpu_ms 247.007 gpu_ms 296.512 elapsed_ms 382.901 draws 15 triangles 24126
+capture 3 cpu_ms 288.164 gpu_ms 274.126 elapsed_ms 399.076 draws 15 triangles 23958
+capture 3.08333 cpu_ms 273.023 gpu_ms 308.352 elapsed_ms 455.546 draws 15 triangles 23710
+capture 3.16667 cpu_ms 325.791 gpu_ms 304.931 elapsed_ms 616.747 draws 15 triangles 23502
+capture 3.25 cpu_ms 219.74 gpu_ms 353.956 elapsed_ms 316.971 draws 15 triangles 23262
+capture 3.33333 cpu_ms 199.781 gpu_ms 240.5 elapsed_ms 302.23 draws 15 triangles 22942
+capture 3.41667 cpu_ms 319.898 gpu_ms 221.113 elapsed_ms 413.867 draws 15 triangles 22830
+capture 3.5 cpu_ms 253.417 gpu_ms 346.146 elapsed_ms 424.015 draws 15 triangles 22758
+capture 3.58333 cpu_ms 255.407 gpu_ms 271.682 elapsed_ms 386.265 draws 15 triangles 22694
+capture 3.66667 cpu_ms 265.351 gpu_ms 267.989 elapsed_ms 377.259 draws 15 triangles 22670
+capture 3.75 cpu_ms 259.194 gpu_ms 280.475 elapsed_ms 407.972 draws 15 triangles 22646
+capture 3.83333 cpu_ms 205.992 gpu_ms 279.028 elapsed_ms 381.614 draws 15 triangles 22546
+capture 3.91667 cpu_ms 202.491 gpu_ms 235.035 elapsed_ms 383.657 draws 15 triangles 22498
+capture 4 cpu_ms 143.111 gpu_ms 216.351 elapsed_ms 320.078 draws 15 triangles 22498
+capture 4.08333 cpu_ms 226.657 gpu_ms 187.175 elapsed_ms 456.341 draws 15 triangles 22458
+capture 4.16667 cpu_ms 206.708 gpu_ms 283.049 elapsed_ms 300.319 draws 15 triangles 22434
+capture 4.25 cpu_ms 274.194 gpu_ms 216.639 elapsed_ms 539.009 draws 15 triangles 22318
+capture 4.33333 cpu_ms 311.856 gpu_ms 322.487 elapsed_ms 471.75 draws 15 triangles 22270
+capture 4.41667 cpu_ms 187.87 gpu_ms 359.123 elapsed_ms 412.765 draws 15 triangles 22170
+capture 4.5 cpu_ms 238.654 gpu_ms 202.2 elapsed_ms 415.68 draws 15 triangles 22146
+capture 4.58333 cpu_ms 226.326 gpu_ms 276.205 elapsed_ms 459.152 draws 15 triangles 22094
+capture 4.66667 cpu_ms 246.839 gpu_ms 258.446 elapsed_ms 404.816 draws 15 triangles 21958
+capture 4.75 cpu_ms 227.794 gpu_ms 270.401 elapsed_ms 382.159 draws 15 triangles 21910
+capture 4.83333 cpu_ms 276.705 gpu_ms 241.647 elapsed_ms 424.363 draws 15 triangles 21874
+capture 4.91667 cpu_ms 216.403 gpu_ms 306.491 elapsed_ms 362.557 draws 15 triangles 21810
+capture 5 cpu_ms 281.049 gpu_ms 226.454 elapsed_ms 411.616 draws 15 triangles 21674
+capture 5.08333 cpu_ms 182.534 gpu_ms 288.376 elapsed_ms 341.506 draws 15 triangles 21666
+capture 5.16667 cpu_ms 225.182 gpu_ms 216.805 elapsed_ms 375.866 draws 15 triangles 21642
+capture 5.25 cpu_ms 197.843 gpu_ms 243.986 elapsed_ms 307.192 draws 15 triangles 21530
+capture 5.33333 cpu_ms 226.508 gpu_ms 213.542 elapsed_ms 419.918 draws 15 triangles 21386
+capture 5.41667 cpu_ms 231.213 gpu_ms 276.95 elapsed_ms 440.898 draws 15 triangles 21382
+capture 5.5 cpu_ms 304.378 gpu_ms 259.318 elapsed_ms 445.152 draws 15 triangles 21334
+capture 5.58333 cpu_ms 208.983 gpu_ms 338.606 elapsed_ms 327.689 draws 15 triangles 21166
+capture 5.66667 cpu_ms 170.084 gpu_ms 220.947 elapsed_ms 268.153 draws 15 triangles 21098
+capture 5.75 cpu_ms 156.577 gpu_ms 169.687 elapsed_ms 252.913 draws 15 triangles 21082
+capture 5.83333 cpu_ms 203.407 gpu_ms 188.286 elapsed_ms 315.314 draws 15 triangles 21026
+capture 5.91667 cpu_ms 356.745 gpu_ms 232.71 elapsed_ms 492.035 draws 15 triangles 20858
+capture 6 cpu_ms 234.009 gpu_ms 391.498 elapsed_ms 366.205 draws 15 triangles 20866
+capture 6.08333 cpu_ms 277.809 gpu_ms 269.434 elapsed_ms 409.304 draws 15 triangles 20802
+capture 6.16667 cpu_ms 232.486 gpu_ms 291.024 elapsed_ms 401.236 draws 15 triangles 20670
+capture 6.25 cpu_ms 190.629 gpu_ms 257.309 elapsed_ms 503.456 draws 15 triangles 20646
+capture 6.33333 cpu_ms 437.109 gpu_ms 212.682 elapsed_ms 723.657 draws 15 triangles 20638
+capture 6.41667 cpu_ms 323.873 gpu_ms 451.105 elapsed_ms 529.328 draws 15 triangles 20602
+capture 6.5 cpu_ms 135.001 gpu_ms 305.255 elapsed_ms 236.256 draws 15 triangles 20490
+capture 6.58333 cpu_ms 214.41 gpu_ms 150.461 elapsed_ms 418.454 draws 15 triangles 20062
+capture 6.66667 cpu_ms 176.399 gpu_ms 220.064 elapsed_ms 354.931 draws 15 triangles 19994
+capture 6.75 cpu_ms 202.885 gpu_ms 196.795 elapsed_ms 337.989 draws 15 triangles 19790
+capture 6.83333 cpu_ms 122.955 gpu_ms 212.195 elapsed_ms 232.413 draws 15 triangles 19766
+capture 6.91667 cpu_ms 175.373 gpu_ms 152.3 elapsed_ms 280.668 draws 15 triangles 19742
+capture 7 cpu_ms 182.133 gpu_ms 171.584 elapsed_ms 337.702 draws 15 triangles 19706
+capture 7.08333 cpu_ms 136.377 gpu_ms 200.958 elapsed_ms 275.232 draws 15 triangles 19530
+capture 7.16667 cpu_ms 160.481 gpu_ms 147.618 elapsed_ms 264.509 draws 15 triangles 19506
+capture 7.25 cpu_ms 193.559 gpu_ms 152.659 elapsed_ms 396.575 draws 15 triangles 19514
+capture 7.33333 cpu_ms 135.635 gpu_ms 217.824 elapsed_ms 295.836 draws 15 triangles 19470
+capture 7.41667 cpu_ms 292.321 gpu_ms 165.27 elapsed_ms 492.723 draws 15 triangles 19422
+capture 7.5 cpu_ms 180.279 gpu_ms 305 elapsed_ms 313.169 draws 15 triangles 19334
+capture 7.58333 cpu_ms 183.309 gpu_ms 206.959 elapsed_ms 446.378 draws 15 triangles 19294
+capture 7.66667 cpu_ms 151.878 gpu_ms 205.055 elapsed_ms 391.571 draws 15 triangles 19282
+capture 7.75 cpu_ms 228.387 gpu_ms 196.724 elapsed_ms 371.169 draws 14 triangles 19266
+capture 7.83333 cpu_ms 185.463 gpu_ms 228.308 elapsed_ms 377.498 draws 14 triangles 19146
+capture 7.91667 cpu_ms 187.367 gpu_ms 201.632 elapsed_ms 351.708 draws 14 triangles 19114
+capture 8 cpu_ms 223.724 gpu_ms 228.196 elapsed_ms 487.688 draws 14 triangles 19114
+capture 8.08333 cpu_ms 180.091 gpu_ms 249.198 elapsed_ms 332.774 draws 14 triangles 19042
+capture 8.16667 cpu_ms 202.283 gpu_ms 186.595 elapsed_ms 357.65 draws 14 triangles 19018
+capture 8.25 cpu_ms 117.832 gpu_ms 217.672 elapsed_ms 262.34 draws 14 triangles 19026
+capture 8.33333 cpu_ms 99.8836 gpu_ms 125.688 elapsed_ms 202.046 draws 13 triangles 18982
+capture 8.41667 cpu_ms 90.5987 gpu_ms 111.904 elapsed_ms 202.359 draws 13 triangles 18938
+capture 8.5 cpu_ms 78.482 gpu_ms 109.301 elapsed_ms 164.962 draws 13 triangles 18938
+capture 8.58333 cpu_ms 94.1462 gpu_ms 96.4375 elapsed_ms 176.86 draws 13 triangles 18930
+capture 8.66667 cpu_ms 93.4241 gpu_ms 100.956 elapsed_ms 191.504 draws 13 triangles 18930
+capture 8.75 cpu_ms 85.9484 gpu_ms 101.713 elapsed_ms 157.995 draws 13 triangles 18938
+capture 8.83333 cpu_ms 79.6202 gpu_ms 96.815 elapsed_ms 139.86 draws 13 triangles 18906
+capture 8.91667 cpu_ms 94.6919 gpu_ms 87.5472 elapsed_ms 233.112 draws 13 triangles 18874
+capture 9 cpu_ms 110.929 gpu_ms 104.577 elapsed_ms 239.525 draws 13 triangles 18874
+capture 9.08333 cpu_ms 62.6522 gpu_ms 122.757 elapsed_ms 150.058 draws 13 triangles 18834
+capture 9.16667 cpu_ms 60.8658 gpu_ms 80.3405 elapsed_ms 144.251 draws 13 triangles 18834
+capture 9.25 cpu_ms 93.7614 gpu_ms 86.4217 elapsed_ms 166.418 draws 13 triangles 18842
+capture 9.33333 cpu_ms 117.838 gpu_ms 105.858 elapsed_ms 179.472 draws 13 triangles 18842
+capture 9.41667 cpu_ms 98.8456 gpu_ms 129.896 elapsed_ms 185.972 draws 13 triangles 18810
+capture 9.5 cpu_ms 92.917 gpu_ms 112.53 elapsed_ms 181.615 draws 13 triangles 18766
+capture 9.58333 cpu_ms 62.4297 gpu_ms 112.041 elapsed_ms 123.4 draws 13 triangles 18726
+capture 9.66667 cpu_ms 72.5959 gpu_ms 72.7585 elapsed_ms 144.752 draws 13 triangles 18726
+capture 9.75 cpu_ms 133.577 gpu_ms 80.8762 elapsed_ms 224.562 draws 13 triangles 18734
+capture 9.83333 cpu_ms 117.321 gpu_ms 133.535 elapsed_ms 174.24 draws 13 triangles 18734
+capture 9.91667 cpu_ms 102.678 gpu_ms 116.486 elapsed_ms 281.258 draws 13 triangles 18734
+capture 10 cpu_ms 139.787 gpu_ms 119.849 elapsed_ms 203.582 draws 13 triangles 18734
+capture 10.0833 cpu_ms 157.187 gpu_ms 141.38 elapsed_ms 245.911 draws 6 triangles 16474
+capture 10.1667 cpu_ms 105.511 gpu_ms 179.638 elapsed_ms 189.064 draws 6 triangles 16474
+capture 10.25 cpu_ms 128.058 gpu_ms 122.938 elapsed_ms 218.416 draws 6 triangles 16474
+capture 10.3333 cpu_ms 84.6342 gpu_ms 139.887 elapsed_ms 201.103 draws 6 triangles 16430
+capture 10.4167 cpu_ms 106.817 gpu_ms 106.404 elapsed_ms 221.911 draws 6 triangles 16430
+capture 10.5 cpu_ms 157.345 gpu_ms 124.057 elapsed_ms 277.83 draws 6 triangles 16430
+capture 10.5833 cpu_ms 129.833 gpu_ms 175.102 elapsed_ms 226.366 draws 6 triangles 16430
+capture 10.6667 cpu_ms 142.935 gpu_ms 168.888 elapsed_ms 221.568 draws 6 triangles 16430
+capture 10.75 cpu_ms 209.595 gpu_ms 155.999 elapsed_ms 276.537 draws 6 triangles 16430
+capture 10.8333 cpu_ms 106.133 gpu_ms 212.4 elapsed_ms 202.259 draws 6 triangles 16430
+capture 10.9167 cpu_ms 78.614 gpu_ms 138.294 elapsed_ms 185.394 draws 6 triangles 16430
+capture 11 cpu_ms 117.486 gpu_ms 93.7689 elapsed_ms 186.3 draws 6 triangles 16430
+capture 11.0833 cpu_ms 69.1652 gpu_ms 124.107 elapsed_ms 121.281 draws 6 triangles 16430
+capture 11.1667 cpu_ms 80.2537 gpu_ms 73.6686 elapsed_ms 141.028 draws 6 triangles 16430
+capture 11.25 cpu_ms 71.5487 gpu_ms 94.1195 elapsed_ms 121.987 draws 6 triangles 16430
+capture 11.3333 cpu_ms 57.2629 gpu_ms 80.6237 elapsed_ms 121.353 draws 6 triangles 16430
+capture 11.4167 cpu_ms 59.1347 gpu_ms 66.7462 elapsed_ms 126.229 draws 6 triangles 16430
+capture 11.5 cpu_ms 55.6465 gpu_ms 69.9347 elapsed_ms 112.003 draws 6 triangles 16430
+capture 11.5833 cpu_ms 46.8872 gpu_ms 63.0045 elapsed_ms 103.474 draws 5 triangles 16386
+capture 11.6667 cpu_ms 71.452 gpu_ms 55.2921 elapsed_ms 132.95 draws 5 triangles 16386
+capture 11.75 cpu_ms 62.6329 gpu_ms 76.3942 elapsed_ms 123.839 draws 5 triangles 16386
+capture 11.8333 cpu_ms 69.8192 gpu_ms 63.2849 elapsed_ms 122.459 draws 5 triangles 16386
+capture 11.9167 cpu_ms 60.82 gpu_ms 75.3278 elapsed_ms 189.144 draws 5 triangles 16386
+capture 12 cpu_ms 113.705 gpu_ms 75.662 elapsed_ms 198.41 draws 5 triangles 16386
+capture 12.0833 cpu_ms 84.6918 gpu_ms 119.786 elapsed_ms 151.741 draws 5 triangles 16386
+capture 12.1667 cpu_ms 109.332 gpu_ms 93.4064 elapsed_ms 166.497 draws 5 triangles 16386
+capture 12.25 cpu_ms 84.1554 gpu_ms 113.112 elapsed_ms 153.101 draws 5 triangles 16386
+capture 12.3333 cpu_ms 85.711 gpu_ms 89.7301 elapsed_ms 160.667 draws 5 triangles 16386
+capture 12.4167 cpu_ms 59.966 gpu_ms 103.441 elapsed_ms 140.924 draws 5 triangles 16386
+capture 12.5 cpu_ms 59.6849 gpu_ms 68.0574 elapsed_ms 117.573 draws 5 triangles 16386
+capture 12.5833 cpu_ms 89.2095 gpu_ms 66.9436 elapsed_ms 143.888 draws 5 triangles 16386
+capture 12.6667 cpu_ms 67.6297 gpu_ms 95.9974 elapsed_ms 139.931 draws 5 triangles 16386
+capture 12.75 cpu_ms 69.2559 gpu_ms 82.8411 elapsed_ms 120.186 draws 5 triangles 16386
+capture 12.8333 cpu_ms 96.16 gpu_ms 76.3136 elapsed_ms 161.246 draws 5 triangles 16386
+capture 12.9167 cpu_ms 95.8773 gpu_ms 104.817 elapsed_ms 152.77 draws 5 triangles 16386
+capture 13 cpu_ms 144.488 gpu_ms 101.094 elapsed_ms 211.639 draws 5 triangles 16386
+capture 13.0833 cpu_ms 109.247 gpu_ms 160.248 elapsed_ms 218.762 draws 5 triangles 16386
+capture 13.1667 cpu_ms 77.8161 gpu_ms 139.714 elapsed_ms 149.497 draws 5 triangles 16386
+capture 13.25 cpu_ms 63.5501 gpu_ms 93.6084 elapsed_ms 176.033 draws 5 triangles 16386
+capture 13.3333 cpu_ms 81.0414 gpu_ms 82.0884 elapsed_ms 147.362 draws 5 triangles 16386
+capture 13.4167 cpu_ms 72.5525 gpu_ms 96.4903 elapsed_ms 138.784 draws 5 triangles 16386
+capture 13.5 cpu_ms 69.3743 gpu_ms 84.2923 elapsed_ms 134.912 draws 5 triangles 16398
+capture 13.5833 cpu_ms 91.4453 gpu_ms 78.1599 elapsed_ms 163.519 draws 5 triangles 16486
+capture 13.6667 cpu_ms 99.7435 gpu_ms 100.1 elapsed_ms 151.027 draws 5 triangles 16374
+capture 13.75 cpu_ms 76.774 gpu_ms 110.426 elapsed_ms 140.891 draws 5 triangles 16174
+capture 13.8333 cpu_ms 59.2018 gpu_ms 96.5125 elapsed_ms 109.784 draws 6 triangles 15946
+capture 13.9167 cpu_ms 74.258 gpu_ms 74.3557 elapsed_ms 131.422 draws 5 triangles 15750
+capture 14 cpu_ms 75.4428 gpu_ms 95.4827 elapsed_ms 124.94 draws 5 triangles 15546
+capture 14.0833 cpu_ms 71.5295 gpu_ms 90.4527 elapsed_ms 103.703 draws 5 triangles 15534
+capture 14.1667 cpu_ms 74.4383 gpu_ms 77.2342 elapsed_ms 124.321 draws 5 triangles 15522
+capture 14.25 cpu_ms 51.2356 gpu_ms 93.878 elapsed_ms 119.954 draws 4 triangles 15510
+capture 14.3333 cpu_ms 131.596 gpu_ms 69.2411 elapsed_ms 207.877 draws 3 triangles 15390
+capture 14.4167 cpu_ms 97.9423 gpu_ms 158.75 elapsed_ms 129.824 draws 3 triangles 15390
+capture 14.5 cpu_ms 45.6075 gpu_ms 102.022 elapsed_ms 87.9443 draws 3 triangles 15390
+capture 14.5833 cpu_ms 77.7335 gpu_ms 63.1736 elapsed_ms 113.342 draws 3 triangles 15390
+capture 14.6667 cpu_ms 47.6999 gpu_ms 89.6319 elapsed_ms 96.8027 draws 3 triangles 15390
+capture 14.75 cpu_ms 53.9169 gpu_ms 68.1838 elapsed_ms 83.2005 draws 4 triangles 15422
+capture 14.8333 cpu_ms 77.6512 gpu_ms 64.3713 elapsed_ms 117.453 draws 4 triangles 15486
+capture 14.9167 cpu_ms 53.4306 gpu_ms 86.4185 elapsed_ms 118.808 draws 5 triangles 15658
+capture 15 cpu_ms 52.4187 gpu_ms 75.9619 elapsed_ms 118.13 draws 5 triangles 15850
+capture 15.0833 cpu_ms 49.4794 gpu_ms 66.6587 elapsed_ms 110.721 draws 6 triangles 16394
+capture 15.1667 cpu_ms 61.8471 gpu_ms 59.4412 elapsed_ms 129.008 draws 8 triangles 17194
+capture 15.25 cpu_ms 46.9007 gpu_ms 85.7254 elapsed_ms 80.7803 draws 8 triangles 18186
+capture 15.3333 cpu_ms 47.0617 gpu_ms 59.9964 elapsed_ms 90.9471 draws 9 triangles 22822
+capture 15.4167 cpu_ms 74.5864 gpu_ms 57.4308 elapsed_ms 122.899 draws 9 triangles 23134
+capture 15.5 cpu_ms 99.0244 gpu_ms 91.1804 elapsed_ms 137.009 draws 9 triangles 24334
+capture 15.5833 cpu_ms 85.2212 gpu_ms 104.807 elapsed_ms 141.756 draws 9 triangles 24746
+capture 15.6667 cpu_ms 66.7285 gpu_ms 102.121 elapsed_ms 104.295 draws 9 triangles 25002
+capture 15.75 cpu_ms 67.6129 gpu_ms 76.0049 elapsed_ms 115.035 draws 9 triangles 25226
+capture 15.8333 cpu_ms 122.164 gpu_ms 77.9915 elapsed_ms 251.023 draws 8 triangles 25554
+capture 15.9167 cpu_ms 88.8652 gpu_ms 144.364 elapsed_ms 152.536 draws 8 triangles 25754
+capture 16 cpu_ms 120.587 gpu_ms 96.3649 elapsed_ms 175.287 draws 8 triangles 25854
+capture 16.0833 cpu_ms 90.8337 gpu_ms 127.353 elapsed_ms 150.192 draws 8 triangles 25778
+capture 16.1667 cpu_ms 104.283 gpu_ms 108.722 elapsed_ms 159.268 draws 8 triangles 25610
+capture 16.25 cpu_ms 113.819 gpu_ms 109.824 elapsed_ms 174.362 draws 8 triangles 25722
+capture 16.3333 cpu_ms 126.62 gpu_ms 126.234 elapsed_ms 184.906 draws 8 triangles 25766
+capture 16.4167 cpu_ms 103.574 gpu_ms 138.183 elapsed_ms 207.155 draws 8 triangles 25766
+capture 16.5 cpu_ms 133.07 gpu_ms 106.967 elapsed_ms 209.864 draws 8 triangles 25778
+capture 16.5833 cpu_ms 127.364 gpu_ms 152.847 elapsed_ms 224.132 draws 8 triangles 25822
+capture 16.6667 cpu_ms 94.0963 gpu_ms 133.479 elapsed_ms 187.189 draws 8 triangles 25822
+capture 16.75 cpu_ms 116.137 gpu_ms 111.278 elapsed_ms 182.839 draws 8 triangles 25822
+capture 16.8333 cpu_ms 188.398 gpu_ms 118.746 elapsed_ms 242.454 draws 8 triangles 25778
+capture 16.9167 cpu_ms 87.2288 gpu_ms 198.72 elapsed_ms 225.461 draws 8 triangles 25766
+capture 17 cpu_ms 79.6525 gpu_ms 106.3 elapsed_ms 191.152 draws 8 triangles 25722
+capture 17.0833 cpu_ms 149.453 gpu_ms 89.2604 elapsed_ms 257.13 draws 8 triangles 25722
+capture 17.1667 cpu_ms 173.724 gpu_ms 172.496 elapsed_ms 311.72 draws 8 triangles 25722
+capture 17.25 cpu_ms 135.676 gpu_ms 194.498 elapsed_ms 209.613 draws 8 triangles 25722
+capture 17.3333 cpu_ms 107.699 gpu_ms 146.598 elapsed_ms 178.507 draws 8 triangles 25722
+capture 17.4167 cpu_ms 127.586 gpu_ms 121.634 elapsed_ms 248.187 draws 8 triangles 25722
+capture 17.5 cpu_ms 87.891 gpu_ms 145.216 elapsed_ms 136.428 draws 8 triangles 25722
+capture 17.5833 cpu_ms 57.5895 gpu_ms 96.9992 elapsed_ms 109.398 draws 8 triangles 25710
+capture 17.6667 cpu_ms 202.496 gpu_ms 66.6416 elapsed_ms 270.721 draws 8 triangles 25678
+capture 17.75 cpu_ms 63.1001 gpu_ms 213.669 elapsed_ms 112.263 draws 8 triangles 25678
+capture 17.8333 cpu_ms 52.1646 gpu_ms 71.5336 elapsed_ms 102.021 draws 8 triangles 25678
+capture 17.9167 cpu_ms 59.6808 gpu_ms 58.8698 elapsed_ms 130.533 draws 8 triangles 25646
+capture 18 cpu_ms 70.0738 gpu_ms 76.7533 elapsed_ms 128.107 draws 8 triangles 25646
+capture 18.0833 cpu_ms 76.4529 gpu_ms 75.3236 elapsed_ms 139.493 draws 8 triangles 25646
+capture 18.1667 cpu_ms 65.7534 gpu_ms 85.4428 elapsed_ms 136.034 draws 8 triangles 25646
+capture 18.25 cpu_ms 58.5943 gpu_ms 72.0509 elapsed_ms 120.484 draws 8 triangles 25614
+capture 18.3333 cpu_ms 58.8115 gpu_ms 67.4011 elapsed_ms 110.856 draws 8 triangles 25614
+capture 18.4167 cpu_ms 57.7646 gpu_ms 67.2068 elapsed_ms 111.233 draws 8 triangles 25582
+capture 18.5 cpu_ms 66.3073 gpu_ms 66.8229 elapsed_ms 129.892 draws 8 triangles 25550
+capture 18.5833 cpu_ms 67.4476 gpu_ms 71.5912 elapsed_ms 118.972 draws 8 triangles 25550
+capture 18.6667 cpu_ms 64.1294 gpu_ms 74.3246 elapsed_ms 126.259 draws 8 triangles 25550
+capture 18.75 cpu_ms 61.8595 gpu_ms 68.1772 elapsed_ms 118.432 draws 8 triangles 25486
+capture 18.8333 cpu_ms 55.6383 gpu_ms 72.9378 elapsed_ms 103.874 draws 8 triangles 25486
+capture 18.9167 cpu_ms 59.992 gpu_ms 62.7514 elapsed_ms 117.438 draws 8 triangles 25442
+capture 19 cpu_ms 69.0278 gpu_ms 69.0052 elapsed_ms 122.137 draws 8 triangles 25410
+capture 19.0833 cpu_ms 180.149 gpu_ms 75.842 elapsed_ms 318.812 draws 8 triangles 25410
+capture 19.1667 cpu_ms 68.0868 gpu_ms 229.951 elapsed_ms 119.314 draws 8 triangles 25346
+capture 19.25 cpu_ms 53.5918 gpu_ms 73.9738 elapsed_ms 102.624 draws 8 triangles 25346
+capture 19.3333 cpu_ms 55.6645 gpu_ms 58.848 elapsed_ms 114.001 draws 8 triangles 25346
+capture 19.4167 cpu_ms 60.4518 gpu_ms 61.7597 elapsed_ms 109.681 draws 8 triangles 25346
+capture 19.5 cpu_ms 65.3824 gpu_ms 69.0642 elapsed_ms 134.994 draws 8 triangles 25314
+capture 19.5833 cpu_ms 62.4545 gpu_ms 75.7063 elapsed_ms 111.227 draws 8 triangles 25314
+capture 19.6667 cpu_ms 91.026 gpu_ms 65.8821 elapsed_ms 152.417 draws 8 triangles 25314
+capture 19.75 cpu_ms 73.361 gpu_ms 101.592 elapsed_ms 123.842 draws 8 triangles 25282
+capture 19.8333 cpu_ms 72.5089 gpu_ms 80.298 elapsed_ms 145.459 draws 8 triangles 25282
+capture 19.9167 cpu_ms 68.2191 gpu_ms 89.4827 elapsed_ms 117.14 draws 8 triangles 25250
+capture 20 cpu_ms 77.1445 gpu_ms 76.5666 elapsed_ms 134.992 draws 8 triangles 25250
+capture 20.0833 cpu_ms 91.1307 gpu_ms 86.3762 elapsed_ms 150.844 draws 8 triangles 25250
+capture 20.1667 cpu_ms 105.229 gpu_ms 101.218 elapsed_ms 155.97 draws 8 triangles 25150
+capture 20.25 cpu_ms 74.1855 gpu_ms 108.059 elapsed_ms 119.999 draws 8 triangles 25094
+capture 20.3333 cpu_ms 68.0038 gpu_ms 79.8234 elapsed_ms 115.22 draws 8 triangles 25070
+capture 20.4167 cpu_ms 225.55 gpu_ms 75.2891 elapsed_ms 286.147 draws 8 triangles 24878
+capture 20.5 cpu_ms 56.6723 gpu_ms 236.756 elapsed_ms 116.805 draws 8 triangles 24846
+capture 20.5833 cpu_ms 81.7627 gpu_ms 65.4807 elapsed_ms 140.521 draws 8 triangles 24726
+capture 20.6667 cpu_ms 60.1471 gpu_ms 87.0785 elapsed_ms 115.744 draws 8 triangles 24702
+capture 20.75 cpu_ms 96.7413 gpu_ms 65.7339 elapsed_ms 147.36 draws 8 triangles 24654
+capture 20.8333 cpu_ms 70.4696 gpu_ms 102.873 elapsed_ms 128.562 draws 8 triangles 24598
+capture 20.9167 cpu_ms 57.6399 gpu_ms 87.1656 elapsed_ms 106.604 draws 8 triangles 24574
+capture 21 cpu_ms 90.5479 gpu_ms 66.8423 elapsed_ms 145.333 draws 8 triangles 24562
+capture 21.0833 cpu_ms 58.2323 gpu_ms 100.089 elapsed_ms 107.481 draws 8 triangles 24474
+capture 21.1667 cpu_ms 78.8725 gpu_ms 66.1878 elapsed_ms 129.142 draws 8 triangles 24418
+capture 21.25 cpu_ms 58.5359 gpu_ms 88.644 elapsed_ms 109.011 draws 8 triangles 24314
+capture 21.3333 cpu_ms 67.412 gpu_ms 67.6242 elapsed_ms 130.851 draws 8 triangles 24314
+capture 21.4167 cpu_ms 94.7647 gpu_ms 78.8957 elapsed_ms 160.114 draws 8 triangles 24230
+capture 21.5 cpu_ms 62.7862 gpu_ms 88.2836 elapsed_ms 119.122 draws 8 triangles 24206
+capture 21.5833 cpu_ms 101.76 gpu_ms 69.0734 elapsed_ms 164.26 draws 8 triangles 24054
+capture 21.6667 cpu_ms 92.4614 gpu_ms 115.096 elapsed_ms 237.479 draws 8 triangles 24054
+capture 21.75 cpu_ms 94.1311 gpu_ms 96.5072 elapsed_ms 149.864 draws 8 triangles 23974
+capture 21.8333 cpu_ms 74.221 gpu_ms 102.185 elapsed_ms 135.869 draws 8 triangles 23938
+capture 21.9167 cpu_ms 71.7436 gpu_ms 80.4832 elapsed_ms 127.607 draws 8 triangles 23850
+capture 22 cpu_ms 69.8505 gpu_ms 77.9353 elapsed_ms 132.213 draws 8 triangles 23762
+capture 22.0833 cpu_ms 63.9652 gpu_ms 80.0426 elapsed_ms 119.962 draws 8 triangles 23762
+capture 22.1667 cpu_ms 72.4824 gpu_ms 74.5088 elapsed_ms 125.347 draws 8 triangles 23762
+capture 22.25 cpu_ms 66.9966 gpu_ms 78.4821 elapsed_ms 127.271 draws 8 triangles 23690
+capture 22.3333 cpu_ms 73.4939 gpu_ms 79.2268 elapsed_ms 128.935 draws 8 triangles 23622
+capture 22.4167 cpu_ms 65.4518 gpu_ms 80.2354 elapsed_ms 121.321 draws 8 triangles 23522
+capture 22.5 cpu_ms 88.1405 gpu_ms 75.3009 elapsed_ms 141.943 draws 8 triangles 23430
+capture 22.5833 cpu_ms 63.0592 gpu_ms 95.7197 elapsed_ms 123.173 draws 8 triangles 23406
+capture 22.6667 cpu_ms 85.5644 gpu_ms 69.4301 elapsed_ms 153.666 draws 8 triangles 23406
+capture 22.75 cpu_ms 62.0076 gpu_ms 95.1298 elapsed_ms 110.908 draws 8 triangles 23314
+capture 22.8333 cpu_ms 59.5299 gpu_ms 67.4954 elapsed_ms 124.243 draws 8 triangles 23246
+capture 22.9167 cpu_ms 72.8131 gpu_ms 66.4595 elapsed_ms 130.208 draws 8 triangles 23202
+capture 23 cpu_ms 110.544 gpu_ms 87.3265 elapsed_ms 183.331 draws 8 triangles 23246
+capture 23.0833 cpu_ms 72.5043 gpu_ms 132.923 elapsed_ms 127.487 draws 8 triangles 23246
+capture 23.1667 cpu_ms 59.7194 gpu_ms 79.9342 elapsed_ms 109.776 draws 8 triangles 23126
+capture 23.25 cpu_ms 84.094 gpu_ms 65.8982 elapsed_ms 140.875 draws 8 triangles 23078
+capture 23.3333 cpu_ms 55.1461 gpu_ms 92.5875 elapsed_ms 109.228 draws 8 triangles 22954
+capture 23.4167 cpu_ms 70.245 gpu_ms 62.3667 elapsed_ms 121.047 draws 8 triangles 22954
+capture 23.5 cpu_ms 65.0971 gpu_ms 77.6186 elapsed_ms 119.604 draws 8 triangles 22886
+capture 23.5833 cpu_ms 80.934 gpu_ms 74.1418 elapsed_ms 137.41 draws 8 triangles 22738
+capture 23.6667 cpu_ms 60.2264 gpu_ms 96.316 elapsed_ms 108.705 draws 8 triangles 22726
+capture 23.75 cpu_ms 55.8164 gpu_ms 68.0109 elapsed_ms 107.508 draws 8 triangles 22682
+capture 23.8333 cpu_ms 53.9226 gpu_ms 63.9383 elapsed_ms 99.3696 draws 8 triangles 22582
+capture 23.9167 cpu_ms 56.8691 gpu_ms 57.6846 elapsed_ms 107.909 draws 8 triangles 22558
+capture 24 cpu_ms 73.1916 gpu_ms 62.3 elapsed_ms 128.213 draws 8 triangles 22522
+capture 24.0833 cpu_ms 54.8604 gpu_ms 80.0147 elapsed_ms 104.924 draws 8 triangles 22454
+capture 24.1667 cpu_ms 61.1083 gpu_ms 62.3673 elapsed_ms 117.681 draws 8 triangles 22410
+capture 24.25 cpu_ms 59.8226 gpu_ms 67.3876 elapsed_ms 111.794 draws 8 triangles 22410
+capture 24.3333 cpu_ms 84.4139 gpu_ms 68.5058 elapsed_ms 143.895 draws 8 triangles 22378
+capture 24.4167 cpu_ms 99.4469 gpu_ms 93.3783 elapsed_ms 180.401 draws 8 triangles 22378
+capture 24.5 cpu_ms 70.9193 gpu_ms 117.544 elapsed_ms 131.795 draws 8 triangles 22346
+capture 24.5833 cpu_ms 62.9803 gpu_ms 79.3538 elapsed_ms 125.377 draws 8 triangles 22302
+capture 24.6667 cpu_ms 73.7272 gpu_ms 74.4832 elapsed_ms 139.588 draws 8 triangles 22302
+capture 24.75 cpu_ms 74.3468 gpu_ms 80.2319 elapsed_ms 136.836 draws 8 triangles 22302
+capture 24.8333 cpu_ms 65.5114 gpu_ms 80.7999 elapsed_ms 120.975 draws 8 triangles 22302
+capture 24.9167 cpu_ms 78.5134 gpu_ms 73.3035 elapsed_ms 147.804 draws 8 triangles 22302
+capture 25 cpu_ms 91.9819 gpu_ms 92.2861 elapsed_ms 133.183 draws 7 triangles 18018
+capture 25.0833 cpu_ms 81.9292 gpu_ms 102.043 elapsed_ms 129.593 draws 7 triangles 18018
+capture 25.1667 cpu_ms 68.8099 gpu_ms 96.2814 elapsed_ms 107.985 draws 7 triangles 18018
+capture 25.25 cpu_ms 69.3222 gpu_ms 77.9179 elapsed_ms 120.226 draws 7 triangles 18018
+capture 25.3333 cpu_ms 69.198 gpu_ms 79.0977 elapsed_ms 115.96 draws 7 triangles 18018
+capture 25.4167 cpu_ms 66.9724 gpu_ms 80.7572 elapsed_ms 104.028 draws 7 triangles 18018
+capture 25.5 cpu_ms 71.7299 gpu_ms 70.4274 elapsed_ms 109.396 draws 7 triangles 18018
+capture 25.5833 cpu_ms 61.6902 gpu_ms 78.3471 elapsed_ms 99.0316 draws 7 triangles 18018
+capture 25.6667 cpu_ms 65.2857 gpu_ms 66.1326 elapsed_ms 110.833 draws 7 triangles 18018
+capture 25.75 cpu_ms 79.5375 gpu_ms 80.8221 elapsed_ms 117.651 draws 7 triangles 18018
+capture 25.8333 cpu_ms 81.0885 gpu_ms 85.3714 elapsed_ms 125.51 draws 7 triangles 18018
+capture 25.9167 cpu_ms 64.2563 gpu_ms 92.3013 elapsed_ms 109.559 draws 7 triangles 18018
+capture 26 cpu_ms 65.808 gpu_ms 71.0625 elapsed_ms 103.848 draws 7 triangles 18018
+capture 26.0833 cpu_ms 57.7101 gpu_ms 71.103 elapsed_ms 95.2804 draws 7 triangles 18018
+capture 26.1667 cpu_ms 61.5304 gpu_ms 67.13 elapsed_ms 100.096 draws 7 triangles 18018
+capture 26.25 cpu_ms 66.6196 gpu_ms 67.3835 elapsed_ms 104.392 draws 7 triangles 18018
+capture 26.3333 cpu_ms 65.7821 gpu_ms 73.2511 elapsed_ms 101.839 draws 7 triangles 18018
+capture 26.4167 cpu_ms 56.7008 gpu_ms 73.3647 elapsed_ms 93.2152 draws 7 triangles 18018
+label G A Z E     /     PLAY SERIES                   05 / 05
+label Objective clear
+label Session   025.0s       Best   025.0s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+mission/boarding
+mission/flight
+mission/pulse
+mission/approach
+state/victory
+capture 26.4833 cpu_ms 67.2237 gpu_ms 62.521 elapsed_ms 106.804 draws 7 triangles 18018
+seed 71 ticks 1590 actors 596 draws 7 triangles 18018
+seconds 77.32 exit 0
+ffmpeg -hide_banner -loglevel error -y -framerate 12 -i /workspace/scratch/g06/ship06/proof/CoastalSkies/play-frames/%06d.png -f f32le -ar 48000 -ac 2 -i /workspace/scratch/g06/ship06/proof/CoastalSkies/play.f32le -c:a aac -b:a 128k -threads 2 -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 18 -movflags +faststart /workspace/scratch/g06/ship06/proof/CoastalSkies/CoastalSkies.mp4
+seconds 1.171 exit 0

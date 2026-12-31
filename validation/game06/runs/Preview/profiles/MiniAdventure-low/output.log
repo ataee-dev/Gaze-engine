@@ -1,0 +1,31 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 135.493 gpu_ms -1 elapsed_ms 316.58 draws 4 triangles 2108
+capture 0.416667 cpu_ms 115.01 gpu_ms -1 elapsed_ms 284.395 draws 4 triangles 2824
+capture 0.833333 cpu_ms 92.2509 gpu_ms 153.122 elapsed_ms 263.328 draws 4 triangles 2668
+capture 1.25 cpu_ms 99.6224 gpu_ms 111.847 elapsed_ms 265.386 draws 4 triangles 2472
+capture 1.66667 cpu_ms 93.5958 gpu_ms 118.135 elapsed_ms 280.468 draws 4 triangles 2260
+capture 2.08333 cpu_ms 97.7658 gpu_ms 136.524 elapsed_ms 238.794 draws 4 triangles 2144
+capture 2.5 cpu_ms 121.048 gpu_ms 123.436 elapsed_ms 276.948 draws 4 triangles 2044
+capture 2.91667 cpu_ms 90.42 gpu_ms 145.78 elapsed_ms 241.167 draws 4 triangles 2032
+capture 3.33333 cpu_ms 121.318 gpu_ms 134.661 elapsed_ms 268.817 draws 4 triangles 1788
+capture 3.75 cpu_ms 99.388 gpu_ms 143.018 elapsed_ms 233.869 draws 4 triangles 1616
+capture 4.16667 cpu_ms 97.5156 gpu_ms 139.484 elapsed_ms 228.046 draws 4 triangles 1468
+capture 4.58333 cpu_ms 137.7 gpu_ms 121.126 elapsed_ms 283.757 draws 4 triangles 1320
+capture 5 cpu_ms 110.296 gpu_ms 176.356 elapsed_ms 272.942 draws 4 triangles 1260
+capture 5.41667 cpu_ms 123.853 gpu_ms 137.277 elapsed_ms 266.985 draws 4 triangles 1064
+capture 5.83333 cpu_ms 86.8026 gpu_ms 147.43 elapsed_ms 255.645 draws 4 triangles 876
+capture 6.25 cpu_ms 114.234 gpu_ms 109.144 elapsed_ms 239.438 draws 4 triangles 2012
+capture 6.66667 cpu_ms 103.04 gpu_ms 139.869 elapsed_ms 269.272 draws 4 triangles 2012
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Objective clear
+label Session   006.2s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/victory
+capture 6.73333 cpu_ms 86.665 gpu_ms 141.462 elapsed_ms 218.171 draws 4 triangles 2012
+seed 29 ticks 405 actors 123 draws 4 triangles 2012

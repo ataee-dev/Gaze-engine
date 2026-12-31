@@ -1,0 +1,26 @@
+CMake Warning (dev) at /workspace/scratch/toolchain/lib/python3.12/site-packages/cmake/data/share/cmake-3.31/Modules/FetchContent.cmake:1373 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:28 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Including Win32 support
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/g06/win
+[0/2] Re-checking globbed directories...
+[1/8] Building CXX object studio/CMakeFiles/gaze_scene.dir/src/Scene.cpp.obj
+[2/8] Building CXX object CMakeFiles/gaze_render.dir/src/Renderer.cpp.obj
+[3/8] Linking CXX static library libgaze_render.a
+[4/8] Linking CXX static library studio/libgaze_scene.a
+[5/8] Linking CXX executable gaze-cli.exe
+[6/8] Linking CXX executable GazeEngine.exe
+[7/8] Linking CXX executable GazeStudio.exe

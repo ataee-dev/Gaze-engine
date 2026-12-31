@@ -1,0 +1,1 @@
+{"seed": 47, "ticks": 18, "width": 640, "height": 360, "input": [{"tick": 1, "keys": [257]}, {"tick": 2, "keys": [87]}, {"tick": 15, "keys": [75]}], "assertions": [], "expectText": "Pause"}

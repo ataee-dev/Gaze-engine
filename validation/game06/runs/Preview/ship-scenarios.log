@@ -1,0 +1,21 @@
+door-350 ticks 350 sampled peak KiB 142224
+door-711 ticks 711 sampled peak KiB 142096
+door-reset ticks 765 sampled peak KiB 142588
+P1 timed lock expired and reopened, one win after a second activation
+adventure-no-key ticks 290 sampled peak KiB 141824
+adventure-key ticks 405 sampled peak KiB 142296
+P2 three shards and no conversation keep exit closed, correct interaction unlocks it
+race ticks 2300 sampled peak KiB 144100
+race-paused ticks 2901 sampled peak KiB 143428
+P3 12 gates, steering held during 10-second pause, matching times 37.4833333324641 37.48333285562694
+spark-on ticks 8 sampled peak KiB 140548
+arena-1 ticks 520 sampled peak KiB 140144
+P4 rounds 1 unique spark IDs 100 retired 100, wins 1 score 900
+arena-10 ticks 5200 sampled peak KiB 140452
+P4 rounds 10 unique spark IDs 100 retired 100, wins 10 score 900
+flight-low ticks 1590 sampled peak KiB 158636
+P5 low training True score 1 landed 3.9509503604990934
+flight-medium ticks 1590 sampled peak KiB 200888
+P5 medium training True score 1 landed 3.9509503604990934
+flight-high ticks 1590 sampled peak KiB 282324
+P5 high training True score 1 landed 3.9509503604990934

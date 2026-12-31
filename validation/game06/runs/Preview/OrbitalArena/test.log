@@ -1,0 +1,308 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/OrbitalArena/OrbitalArena.gaze
+5 mesh batches
+Orbital Arena / 226 actors
+seconds 0.007 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/OrbitalArena/OrbitalArena.gaze --from 0 --ui-shot /workspace/scratch/g06/review06/proof/OrbitalArena/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.407 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/OrbitalArena/OrbitalArena.gaze linux /workspace/scratch/g06/review06/games/OrbitalArena/linux-x64
+Orbital Arena / 226 actors
+seconds 0.031 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/OrbitalArena/OrbitalArena.gaze --bundle windows /workspace/scratch/g06/review06/games/OrbitalArena/windows-x64
+seconds 0.047 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --capture /workspace/scratch/g06/review06/proof/OrbitalArena/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.428 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/pause.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 53.2292 gpu_ms -1 elapsed_ms 119.681 draws 3 triangles 2000
+seed 47 ticks 12 actors 226 draws 3 triangles 2000
+seconds 0.279 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/options.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 75.5521 gpu_ms -1 elapsed_ms 155.64 draws 3 triangles 1548
+seed 47 ticks 12 actors 226 draws 3 triangles 1548
+seconds 0.36 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/save.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 1 / 3      Energy 0 / 3      HP 4
+label TIME     /    SEC
+label 154.8
+label WASD    Thrust        E    Shield        Score    0
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 106.537 gpu_ms -1 elapsed_ms 201.493 draws 3 triangles 2000
+seed 47 ticks 18 actors 226 draws 3 triangles 2000
+seconds 0.48 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/load.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 1 / 3      Energy 0 / 3      HP 4
+label TIME     /    SEC
+label 154.8
+label WASD    Thrust        E    Shield        Score    0
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 122.752 gpu_ms -1 elapsed_ms 189.139 draws 3 triangles 2000
+seed 47 ticks 4 actors 226 draws 3 triangles 2000
+seconds 0.428 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/win.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Objective clear
+label Session   007.1s       Best   007.1s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+wave/2
+wave/3
+state/victory
+capture 8.65 cpu_ms 220.062 gpu_ms -1 elapsed_ms 390.018 draws 3 triangles 1788
+seed 71 ticks 520 actors 226 draws 3 triangles 1788
+seconds 0.58 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/lose.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Try again
+label Session   155.0s       Best   007.1s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 155.233 cpu_ms 90.832 gpu_ms -1 elapsed_ms 880.347 draws 3 triangles 2000
+seed 47 ticks 9315 actors 226 draws 3 triangles 2000
+seconds 1.133 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/retry.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 1 / 3      Energy 0 / 3      HP 4
+label TIME     /    SEC
+label 154.9
+label WASD    Thrust        E    Shield        Score    0
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 155.367 cpu_ms 62.8751 gpu_ms -1 elapsed_ms 804.353 draws 3 triangles 2000
+seed 47 ticks 9323 actors 226 draws 3 triangles 2000
+seconds 1.023 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/recovery.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 3 / 3      Energy 0 / 3      HP 4
+label TIME     /    SEC
+label 150.9
+label WASD    Thrust        E    Shield        Score    600
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 77.5804 gpu_ms -1 elapsed_ms 121.294 draws 3 triangles 5504
+seed 47 ticks 5 actors 226 draws 3 triangles 5504
+seconds 0.303 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 241ebf52727a9300a747c604936b201cea910a8228a28fac42f3894631341631
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/scene0.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/scene0.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 1 / 3      Energy 1 / 3      HP 4
+label TIME     /    SEC
+label 154.0
+label WASD    Thrust        E    Shield        Score    100
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 1.01667 cpu_ms 130.965 gpu_ms -1 elapsed_ms 291.6 draws 3 triangles 1968
+seed 71 ticks 62 actors 226 draws 3 triangles 1968
+seconds 0.539 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/scene1.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/scene1.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Wave 2 / 3      Energy 0 / 3      HP 4
+label TIME     /    SEC
+label 152.8
+label WASD    Thrust        E    Shield        Score    300
+label K   Save      P   Pause
+Lua compiled
+state/play
+wave/2
+capture 2.16667 cpu_ms 97.0596 gpu_ms -1 elapsed_ms 291.471 draws 3 triangles 5104
+seed 71 ticks 131 actors 226 draws 3 triangles 5104
+seconds 0.455 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/scene2.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/scene2.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 04 / 05     /     ORBITAL ARENA
+label Reach the green exit
+label TIME     /    SEC
+label 148.8
+label WASD    Thrust        E    Shield        Score    900
+label K   Save      P   Pause
+Lua compiled
+state/play
+wave/2
+wave/3
+capture 6.23333 cpu_ms 131.287 gpu_ms -1 elapsed_ms 417.638 draws 3 triangles 5344
+seed 71 ticks 375 actors 226 draws 3 triangles 5344
+seconds 0.583 exit 0
+/workspace/scratch/g06/review06/games/OrbitalArena/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/OrbitalArena/play.json --capture /workspace/scratch/g06/review06/proof/OrbitalArena/play.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 139.92 gpu_ms -1 elapsed_ms 377.239 draws 3 triangles 1548
+capture 0.0833333 cpu_ms 48.6564 gpu_ms -1 elapsed_ms 216.849 draws 3 triangles 5200
+capture 0.166667 cpu_ms 90.9768 gpu_ms 91.6212 elapsed_ms 224.001 draws 3 triangles 5200
+capture 0.25 cpu_ms 82.645 gpu_ms 115.128 elapsed_ms 291.167 draws 3 triangles 5200
+capture 0.333333 cpu_ms 99.798 gpu_ms 128.379 elapsed_ms 246.81 draws 3 triangles 5168
+capture 0.416667 cpu_ms 66.6785 gpu_ms 117.915 elapsed_ms 268.599 draws 3 triangles 5168
+capture 0.5 cpu_ms 87.8279 gpu_ms 73.7549 elapsed_ms 262.106 draws 3 triangles 5168
+capture 0.583333 cpu_ms 131.398 gpu_ms 109.341 elapsed_ms 241.3 draws 3 triangles 5168
+capture 0.666667 cpu_ms 50.7312 gpu_ms 151.502 elapsed_ms 127.875 draws 3 triangles 5168
+capture 0.75 cpu_ms 85.2602 gpu_ms 68.4345 elapsed_ms 264.016 draws 3 triangles 5168
+capture 0.833333 cpu_ms 70.6842 gpu_ms 111.374 elapsed_ms 185.307 draws 3 triangles 5168
+capture 0.916667 cpu_ms 64.9623 gpu_ms 96.0077 elapsed_ms 163.622 draws 3 triangles 1968
+capture 1 cpu_ms 53.9961 gpu_ms 88.3696 elapsed_ms 200.633 draws 3 triangles 1968
+capture 1.08333 cpu_ms 55.6379 gpu_ms 71.839 elapsed_ms 228.013 draws 3 triangles 1968
+capture 1.16667 cpu_ms 70.5545 gpu_ms 100.084 elapsed_ms 246.862 draws 3 triangles 5104
+capture 1.25 cpu_ms 135.321 gpu_ms 131.747 elapsed_ms 298.988 draws 3 triangles 5104
+capture 1.33333 cpu_ms 63.3863 gpu_ms 127.921 elapsed_ms 148.604 draws 3 triangles 5104
+capture 1.41667 cpu_ms 85.6133 gpu_ms 65.285 elapsed_ms 298.251 draws 3 triangles 5072
+capture 1.5 cpu_ms 90.3536 gpu_ms 123.986 elapsed_ms 295.681 draws 3 triangles 5028
+capture 1.58333 cpu_ms 62.3676 gpu_ms 120.062 elapsed_ms 136.278 draws 3 triangles 5028
+capture 1.66667 cpu_ms 102.952 gpu_ms 77.8027 elapsed_ms 222.454 draws 3 triangles 5028
+capture 1.75 cpu_ms 50.1547 gpu_ms 148.119 elapsed_ms 158.081 draws 3 triangles 1828
+capture 1.83333 cpu_ms 31.1085 gpu_ms 70.7294 elapsed_ms 124.85 draws 3 triangles 1828
+capture 1.91667 cpu_ms 77.7903 gpu_ms 46.4621 elapsed_ms 180.068 draws 3 triangles 1828
+capture 2 cpu_ms 75.5991 gpu_ms 84.7689 elapsed_ms 196.235 draws 3 triangles 5244
+capture 2.08333 cpu_ms 87.6228 gpu_ms 99.9122 elapsed_ms 205.127 draws 3 triangles 5244
+capture 2.16667 cpu_ms 59.2547 gpu_ms 89.6282 elapsed_ms 187.5 draws 3 triangles 5104
+capture 2.25 cpu_ms 31.2706 gpu_ms 84.0793 elapsed_ms 191.204 draws 3 triangles 5072
+capture 2.33333 cpu_ms 45.133 gpu_ms 74.183 elapsed_ms 188.303 draws 3 triangles 5040
+capture 2.41667 cpu_ms 39.1911 gpu_ms 82.2214 elapsed_ms 138.644 draws 3 triangles 5040
+capture 2.5 cpu_ms 32.8035 gpu_ms 58.1403 elapsed_ms 136.936 draws 3 triangles 5040
+capture 2.58333 cpu_ms 65.6108 gpu_ms 62.4867 elapsed_ms 176.078 draws 3 triangles 5040
+capture 2.66667 cpu_ms 55.17 gpu_ms 62.7472 elapsed_ms 209.027 draws 3 triangles 5040
+capture 2.75 cpu_ms 104.529 gpu_ms 78.298 elapsed_ms 263.257 draws 3 triangles 5040
+capture 2.83333 cpu_ms 72.0896 gpu_ms 110.415 elapsed_ms 231.453 draws 3 triangles 5040
+capture 2.91667 cpu_ms 109.364 gpu_ms 83.6487 elapsed_ms 285.296 draws 3 triangles 1872
+capture 3 cpu_ms 108.363 gpu_ms 128.802 elapsed_ms 281.76 draws 3 triangles 2012
+capture 3.08333 cpu_ms 49.5435 gpu_ms 148.264 elapsed_ms 151.233 draws 3 triangles 2012
+capture 3.16667 cpu_ms 64.5074 gpu_ms 80.6468 elapsed_ms 282.816 draws 3 triangles 2012
+capture 3.25 cpu_ms 90.7101 gpu_ms 103.749 elapsed_ms 201.872 draws 3 triangles 5180
+capture 3.33333 cpu_ms 90.3093 gpu_ms 122.986 elapsed_ms 306.667 draws 3 triangles 5180
+capture 3.41667 cpu_ms 76.0342 gpu_ms 136.893 elapsed_ms 183.301 draws 3 triangles 5180
+capture 3.5 cpu_ms 64.3318 gpu_ms 125.012 elapsed_ms 253.659 draws 3 triangles 5180
+capture 3.58333 cpu_ms 58.4599 gpu_ms 89.0643 elapsed_ms 224.939 draws 3 triangles 5180
+capture 3.66667 cpu_ms 105.849 gpu_ms 90.969 elapsed_ms 238.141 draws 3 triangles 5224
+capture 3.75 cpu_ms 67.5662 gpu_ms 108.085 elapsed_ms 188.249 draws 3 triangles 5256
+capture 3.83333 cpu_ms 59.6891 gpu_ms 91.8941 elapsed_ms 218.667 draws 3 triangles 2056
+capture 3.91667 cpu_ms 57.421 gpu_ms 87.3058 elapsed_ms 165.186 draws 3 triangles 2056
+capture 4 cpu_ms 83.8712 gpu_ms 44.1472 elapsed_ms 326.497 draws 3 triangles 2056
+capture 4.08333 cpu_ms 99.335 gpu_ms 116.009 elapsed_ms 258.089 draws 3 triangles 5504
+capture 4.16667 cpu_ms 94.1384 gpu_ms 128.408 elapsed_ms 215.866 draws 3 triangles 5504
+capture 4.25 cpu_ms 87.0346 gpu_ms 112.853 elapsed_ms 189.817 draws 3 triangles 5504
+capture 4.33333 cpu_ms 71.3119 gpu_ms 102.659 elapsed_ms 170.639 draws 3 triangles 5504
+capture 4.41667 cpu_ms 70.6616 gpu_ms 93.1352 elapsed_ms 208.704 draws 3 triangles 5472
+capture 4.5 cpu_ms 46.3205 gpu_ms 108.875 elapsed_ms 140.437 draws 3 triangles 5472
+capture 4.58333 cpu_ms 62.6421 gpu_ms 85.1876 elapsed_ms 209.795 draws 3 triangles 5472
+capture 4.66667 cpu_ms 56.0343 gpu_ms 95.0923 elapsed_ms 145.453 draws 3 triangles 5472
+capture 4.75 cpu_ms 62.2522 gpu_ms 80.0465 elapsed_ms 168.462 draws 3 triangles 5472
+capture 4.83333 cpu_ms 58.1669 gpu_ms 100.053 elapsed_ms 280.961 draws 3 triangles 5472
+capture 4.91667 cpu_ms 104.772 gpu_ms 73.857 elapsed_ms 295.851 draws 3 triangles 5472
+capture 5 cpu_ms 89.5999 gpu_ms 169.19 elapsed_ms 267.763 draws 3 triangles 2272
+capture 5.08333 cpu_ms 101.763 gpu_ms 145.132 elapsed_ms 204.428 draws 3 triangles 2272
+capture 5.16667 cpu_ms 81.3587 gpu_ms 127.372 elapsed_ms 216.526 draws 3 triangles 2272
+capture 5.25 cpu_ms 29.7978 gpu_ms 108.293 elapsed_ms 172.117 draws 3 triangles 2240
+capture 5.33333 cpu_ms 43.377 gpu_ms 78.1292 elapsed_ms 189.25 draws 3 triangles 5408
+capture 5.41667 cpu_ms 57.8448 gpu_ms 56.7998 elapsed_ms 151.923 draws 3 triangles 5408
+capture 5.5 cpu_ms 66.6701 gpu_ms 93.4815 elapsed_ms 154.028 draws 3 triangles 5408
+capture 5.58333 cpu_ms 54.9266 gpu_ms 80.8088 elapsed_ms 126.113 draws 3 triangles 5344
+capture 5.66667 cpu_ms 34.4343 gpu_ms 91.228 elapsed_ms 107.271 draws 3 triangles 5332
+capture 5.75 cpu_ms 77.2038 gpu_ms 65.4003 elapsed_ms 175.664 draws 3 triangles 5332
+capture 5.83333 cpu_ms 56.3048 gpu_ms 89.9778 elapsed_ms 183.306 draws 3 triangles 5332
+capture 5.91667 cpu_ms 45.7852 gpu_ms 87.6511 elapsed_ms 122.682 draws 3 triangles 2132
+capture 6 cpu_ms 80.4018 gpu_ms 59.3913 elapsed_ms 153.651 draws 3 triangles 2132
+capture 6.08333 cpu_ms 51.4774 gpu_ms 106.449 elapsed_ms 155.038 draws 3 triangles 2132
+capture 6.16667 cpu_ms 41.0537 gpu_ms 57.0181 elapsed_ms 180.003 draws 3 triangles 5344
+capture 6.25 cpu_ms 54.049 gpu_ms 86.6002 elapsed_ms 185.798 draws 3 triangles 5236
+capture 6.33333 cpu_ms 103.509 gpu_ms 105.661 elapsed_ms 175.283 draws 3 triangles 5204
+capture 6.41667 cpu_ms 56.4822 gpu_ms 108.757 elapsed_ms 158.414 draws 3 triangles 5172
+capture 6.5 cpu_ms 34.2813 gpu_ms 87.0499 elapsed_ms 103.667 draws 3 triangles 5172
+capture 6.58333 cpu_ms 94.9692 gpu_ms 70.0516 elapsed_ms 245.346 draws 3 triangles 5172
+capture 6.66667 cpu_ms 132.791 gpu_ms 132.285 elapsed_ms 267.343 draws 3 triangles 5172
+capture 6.75 cpu_ms 69.0735 gpu_ms 142.152 elapsed_ms 253.62 draws 3 triangles 1972
+capture 6.83333 cpu_ms 112.336 gpu_ms 94.067 elapsed_ms 240.475 draws 3 triangles 1972
+capture 6.91667 cpu_ms 63.8611 gpu_ms 128.159 elapsed_ms 266.141 draws 3 triangles 1972
+capture 7 cpu_ms 61.7476 gpu_ms 84.097 elapsed_ms 196.37 draws 3 triangles 1864
+capture 7.08333 cpu_ms 101.439 gpu_ms 83.4834 elapsed_ms 211.696 draws 3 triangles 1788
+capture 7.16667 cpu_ms 102.578 gpu_ms 116.336 elapsed_ms 251.981 draws 3 triangles 1788
+capture 7.25 cpu_ms 72.1239 gpu_ms 120.298 elapsed_ms 229.696 draws 3 triangles 1788
+capture 7.33333 cpu_ms 39.8494 gpu_ms 97.9584 elapsed_ms 141.075 draws 3 triangles 1788
+capture 7.41667 cpu_ms 87.1732 gpu_ms 55.6931 elapsed_ms 189.086 draws 3 triangles 1788
+capture 7.5 cpu_ms 68.3947 gpu_ms 116.078 elapsed_ms 151.698 draws 3 triangles 1788
+capture 7.58333 cpu_ms 59.6865 gpu_ms 97.2477 elapsed_ms 176.714 draws 3 triangles 1788
+capture 7.66667 cpu_ms 65.5141 gpu_ms 56.3213 elapsed_ms 197.071 draws 3 triangles 1788
+capture 7.75 cpu_ms 59.1761 gpu_ms 86.1431 elapsed_ms 175.509 draws 3 triangles 1788
+capture 7.83333 cpu_ms 84.9496 gpu_ms 66.8532 elapsed_ms 174.389 draws 3 triangles 1788
+capture 7.91667 cpu_ms 20.7694 gpu_ms 91.996 elapsed_ms 105.815 draws 3 triangles 1788
+capture 8 cpu_ms 41.5384 gpu_ms 38.0056 elapsed_ms 125.87 draws 3 triangles 1788
+capture 8.08333 cpu_ms 78.9418 gpu_ms 56.089 elapsed_ms 204.228 draws 3 triangles 1788
+capture 8.16667 cpu_ms 80.9122 gpu_ms 109.103 elapsed_ms 204.108 draws 3 triangles 1788
+capture 8.25 cpu_ms 29.7135 gpu_ms 108.145 elapsed_ms 161.023 draws 3 triangles 1788
+capture 8.33333 cpu_ms 45.3854 gpu_ms 75.716 elapsed_ms 203.18 draws 3 triangles 1788
+capture 8.41667 cpu_ms 59.9907 gpu_ms 99.9938 elapsed_ms 199.33 draws 3 triangles 1788
+capture 8.5 cpu_ms 32.5284 gpu_ms 92.2249 elapsed_ms 95.0624 draws 3 triangles 1788
+capture 8.58333 cpu_ms 52.8532 gpu_ms 54.4138 elapsed_ms 164.178 draws 3 triangles 1788
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Objective clear
+label Session   007.1s       Best   007.1s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+wave/2
+wave/3
+state/victory
+capture 8.65 cpu_ms 56.0606 gpu_ms 96.15 elapsed_ms 112.01 draws 3 triangles 1788
+seed 71 ticks 520 actors 226 draws 3 triangles 1788
+seconds 21.712 exit 0
+ffmpeg -hide_banner -loglevel error -y -framerate 12 -i /workspace/scratch/g06/review06/proof/OrbitalArena/play-frames/%06d.png -f f32le -ar 48000 -ac 2 -i /workspace/scratch/g06/review06/proof/OrbitalArena/play.f32le -c:a aac -b:a 128k -threads 2 -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 18 -movflags +faststart /workspace/scratch/g06/review06/proof/OrbitalArena/OrbitalArena.mp4
+seconds 1.309 exit 0

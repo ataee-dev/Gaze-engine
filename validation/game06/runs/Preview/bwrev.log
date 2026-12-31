@@ -1,0 +1,21 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/g06/bw
+[0/2] Re-checking globbed directories...
+[1/8] cd /workspace/scratch/g06/bw/Aurelia && /workspace/scratch/toolchain/lib/python3.12/site-packages/cmake/data/bin/cmake -P /workspace/BW06/Aurelia/Import458.cmake
+[2/8] Building CXX object gaze-sdk/studio/CMakeFiles/gaze_scene.dir/src/Scene.cpp.o
+[3/8] Building CXX object gaze-sdk/CMakeFiles/gaze_render.dir/src/Renderer.cpp.o
+[4/8] Linking CXX static library gaze-sdk/libgaze_render.a
+[5/8] Linking CXX static library gaze-sdk/studio/libgaze_scene.a
+[6/8] Linking CXX executable GazeEngine
+[7/8] Linking CXX executable bin/Aurelia
+Internal ctest changing into directory: /workspace/scratch/g06/bw
+Test project /workspace/scratch/g06/bw
+    Start 1: caldera-capture
+1/2 Test #1: caldera-capture ..................   Passed    0.35 sec
+    Start 2: aurelia-capture
+2/2 Test #2: aurelia-capture ..................   Passed    7.66 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   8.02 sec

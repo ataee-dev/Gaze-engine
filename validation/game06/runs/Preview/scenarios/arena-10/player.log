@@ -1,0 +1,52 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   04 / 05
+label Objective clear
+label Session   007.1s       Best   007.1s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+state/play
+wave/2
+wave/3
+state/victory
+capture 86.65 cpu_ms 51.7219 gpu_ms -1 elapsed_ms 564.373 draws 3 triangles 1788
+seed 71 ticks 5200 actors 226 draws 3 triangles 1788

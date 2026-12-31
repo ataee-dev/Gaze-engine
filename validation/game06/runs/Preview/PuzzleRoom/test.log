@@ -1,0 +1,274 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze
+5 mesh batches
+Puzzle Room / 179 actors
+seconds 0.008 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze --from 0 --ui-shot /workspace/scratch/g06/review06/proof/PuzzleRoom/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.374 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze linux /workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64
+Puzzle Room / 179 actors
+seconds 0.016 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/PuzzleRoom/PuzzleRoom.gaze --bundle windows /workspace/scratch/g06/review06/games/PuzzleRoom/windows-x64
+seconds 0.013 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.467 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/pause.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 53.414 gpu_ms -1 elapsed_ms 139.386 draws 1 triangles 1896
+seed 47 ticks 12 actors 179 draws 1 triangles 1896
+seconds 0.304 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/options.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 108.001 gpu_ms -1 elapsed_ms 155.808 draws 1 triangles 1956
+seed 47 ticks 12 actors 179 draws 1 triangles 1956
+seconds 0.355 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/save.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.8
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 105.604 gpu_ms -1 elapsed_ms 158.075 draws 1 triangles 1848
+seed 47 ticks 18 actors 179 draws 1 triangles 1848
+seconds 0.367 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/load.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.8
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 96.1055 gpu_ms -1 elapsed_ms 144.658 draws 1 triangles 1848
+seed 47 ticks 4 actors 179 draws 1 triangles 1848
+seconds 0.274 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/win.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Objective clear
+label Session   005.6s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+scene/RoomB
+state/victory
+capture 6.13333 cpu_ms 186.363 gpu_ms -1 elapsed_ms 358.634 draws 1 triangles 1956
+seed 71 ticks 369 actors 179 draws 1 triangles 1956
+seconds 0.493 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/lose.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Try again
+label Session   185.0s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 185.233 cpu_ms 102.819 gpu_ms -1 elapsed_ms 417.457 draws 1 triangles 1920
+seed 47 ticks 11115 actors 179 draws 1 triangles 1920
+seconds 0.579 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/retry.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Pick up the orange crate
+label TIME     /    SEC
+label 184.9
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 185.367 cpu_ms 183.599 gpu_ms -1 elapsed_ms 515.975 draws 1 triangles 1920
+seed 47 ticks 11123 actors 179 draws 1 triangles 1920
+seconds 0.704 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/recovery.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 2    /    Pick up the orange crate
+label TIME     /    SEC
+label 182.2
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 100.674 gpu_ms -1 elapsed_ms 152.458 draws 1 triangles 936
+seed 47 ticks 5 actors 179 draws 1 triangles 936
+seconds 0.34 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 8ccaf981939c2fc4ca17a941d372c3c91070e29781767ee547c26d531ac3ab12
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/scene0.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/scene0.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Place on the gold plate
+label TIME     /    SEC
+label 183.9
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 1.08333 cpu_ms 205.617 gpu_ms -1 elapsed_ms 387.246 draws 1 triangles 1644
+seed 71 ticks 66 actors 179 draws 1 triangles 1644
+seconds 0.54 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/scene1.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/scene1.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 1    /    Use the red switch
+label TIME     /    SEC
+label 182.9
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 2.08333 cpu_ms 180.941 gpu_ms -1 elapsed_ms 343.654 draws 1 triangles 1308
+seed 71 ticks 126 actors 179 draws 1 triangles 1308
+seconds 0.499 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/scene2.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/scene2.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 01 / 05     /     PUZZLE ROOM
+label Room 2    /    Place on the gold plate
+label TIME     /    SEC
+label 180.9
+label WASD    Move       Arrows    Turn       E / Click    Interact
+label K   Save      P   Pause
+Lua compiled
+state/play
+scene/RoomB
+capture 4.1 cpu_ms 190.28 gpu_ms -1 elapsed_ms 430.564 draws 1 triangles 564
+seed 71 ticks 247 actors 179 draws 1 triangles 564
+seconds 0.622 exit 0
+/workspace/scratch/g06/review06/games/PuzzleRoom/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/PuzzleRoom/play.json --capture /workspace/scratch/g06/review06/proof/PuzzleRoom/play.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 131.077 gpu_ms -1 elapsed_ms 252.169 draws 1 triangles 1956
+capture 0.0833333 cpu_ms 69.8477 gpu_ms -1 elapsed_ms 166.723 draws 1 triangles 1896
+capture 0.166667 cpu_ms 78.9288 gpu_ms 88.0318 elapsed_ms 144.894 draws 1 triangles 1896
+capture 0.25 cpu_ms 99.8743 gpu_ms 96.2096 elapsed_ms 230.483 draws 1 triangles 1848
+capture 0.333333 cpu_ms 103.177 gpu_ms 141.666 elapsed_ms 264.322 draws 1 triangles 1824
+capture 0.416667 cpu_ms 99.1617 gpu_ms 148.009 elapsed_ms 250.837 draws 1 triangles 1788
+capture 0.5 cpu_ms 91.6001 gpu_ms 143.792 elapsed_ms 233.183 draws 1 triangles 1776
+capture 0.583333 cpu_ms 115.491 gpu_ms 124.206 elapsed_ms 250.216 draws 1 triangles 1776
+capture 0.666667 cpu_ms 95.8613 gpu_ms 156.415 elapsed_ms 171.346 draws 1 triangles 1764
+capture 0.75 cpu_ms 81.7662 gpu_ms 108.501 elapsed_ms 167.035 draws 1 triangles 1740
+capture 0.833333 cpu_ms 75.9712 gpu_ms 97.5677 elapsed_ms 140.918 draws 1 triangles 1704
+capture 0.916667 cpu_ms 95.8618 gpu_ms 92.0976 elapsed_ms 173.53 draws 1 triangles 1680
+capture 1 cpu_ms 88.3194 gpu_ms 104.468 elapsed_ms 166.849 draws 1 triangles 1644
+capture 1.08333 cpu_ms 89.6323 gpu_ms 109.317 elapsed_ms 161.08 draws 1 triangles 1644
+capture 1.16667 cpu_ms 100.109 gpu_ms 106.498 elapsed_ms 218.535 draws 1 triangles 1620
+capture 1.25 cpu_ms 160.549 gpu_ms 126.284 elapsed_ms 320.587 draws 1 triangles 1584
+capture 1.33333 cpu_ms 185.289 gpu_ms 212.992 elapsed_ms 243.765 draws 1 triangles 1572
+capture 1.41667 cpu_ms 105.815 gpu_ms 187.33 elapsed_ms 203.654 draws 1 triangles 1548
+capture 1.5 cpu_ms 136.341 gpu_ms 157.553 elapsed_ms 238.719 draws 1 triangles 1548
+capture 1.58333 cpu_ms 90.0649 gpu_ms 164.371 elapsed_ms 192.963 draws 1 triangles 1500
+capture 1.66667 cpu_ms 72.01 gpu_ms 119.224 elapsed_ms 159.239 draws 1 triangles 1464
+capture 1.75 cpu_ms 159.436 gpu_ms 105.545 elapsed_ms 251.715 draws 1 triangles 1392
+capture 1.83333 cpu_ms 63.7203 gpu_ms 146.204 elapsed_ms 162.287 draws 1 triangles 1368
+capture 1.91667 cpu_ms 69.3874 gpu_ms 115.165 elapsed_ms 132.722 draws 1 triangles 1368
+capture 2 cpu_ms 91.7524 gpu_ms 82.6044 elapsed_ms 191.844 draws 1 triangles 1332
+capture 2.08333 cpu_ms 115.418 gpu_ms 106.423 elapsed_ms 221.944 draws 1 triangles 1308
+capture 2.16667 cpu_ms 134.389 gpu_ms 141.488 elapsed_ms 259.654 draws 1 triangles 1272
+capture 2.25 cpu_ms 72.8844 gpu_ms 171.621 elapsed_ms 174.985 draws 1 triangles 1224
+capture 2.33333 cpu_ms 96.0933 gpu_ms 116.759 elapsed_ms 157.362 draws 1 triangles 1200
+capture 2.41667 cpu_ms 106.732 gpu_ms 130.995 elapsed_ms 164.073 draws 1 triangles 1152
+capture 2.5 cpu_ms 71.3318 gpu_ms 131.599 elapsed_ms 145.141 draws 1 triangles 1092
+capture 2.58333 cpu_ms 44.9673 gpu_ms 85.5862 elapsed_ms 178.912 draws 1 triangles 1032
+capture 2.66667 cpu_ms 93.4585 gpu_ms 75.8299 elapsed_ms 182.549 draws 1 triangles 1032
+capture 2.75 cpu_ms 68.6201 gpu_ms 108.347 elapsed_ms 237.138 draws 1 triangles 900
+capture 2.83333 cpu_ms 51.8195 gpu_ms 99.5072 elapsed_ms 226.477 draws 1 triangles 900
+capture 2.91667 cpu_ms 79.8207 gpu_ms 94.9239 elapsed_ms 226.992 draws 1 triangles 900
+capture 3 cpu_ms 49.4017 gpu_ms 116.151 elapsed_ms 164.546 draws 1 triangles 900
+capture 3.08333 cpu_ms 42.4074 gpu_ms 64.606 elapsed_ms 181.192 draws 1 triangles 852
+capture 3.16667 cpu_ms 91.6488 gpu_ms 68.5035 elapsed_ms 141.71 draws 1 triangles 852
+capture 3.25 cpu_ms 54.865 gpu_ms 106.078 elapsed_ms 153.43 draws 1 triangles 792
+capture 3.33333 cpu_ms 55.877 gpu_ms 87.4727 elapsed_ms 132.136 draws 1 triangles 756
+capture 3.41667 cpu_ms 76.35 gpu_ms 80.6687 elapsed_ms 159.278 draws 1 triangles 756
+capture 3.5 cpu_ms 57.4397 gpu_ms 95.9516 elapsed_ms 222.827 draws 1 triangles 696
+capture 3.58333 cpu_ms 110.8 gpu_ms 112.902 elapsed_ms 228.302 draws 1 triangles 744
+capture 3.66667 cpu_ms 122.316 gpu_ms 128.455 elapsed_ms 352.691 draws 1 triangles 708
+capture 3.75 cpu_ms 130.885 gpu_ms 181.822 elapsed_ms 237.8 draws 1 triangles 684
+capture 3.83333 cpu_ms 127.338 gpu_ms 150.875 elapsed_ms 267.77 draws 1 triangles 672
+capture 3.91667 cpu_ms 85.6891 gpu_ms 166.166 elapsed_ms 215.683 draws 1 triangles 648
+capture 4 cpu_ms 117.525 gpu_ms 110.153 elapsed_ms 238.858 draws 1 triangles 600
+capture 4.08333 cpu_ms 72.6913 gpu_ms 166.633 elapsed_ms 231.756 draws 1 triangles 564
+capture 4.16667 cpu_ms 161.043 gpu_ms 104.345 elapsed_ms 309.148 draws 1 triangles 552
+capture 4.25 cpu_ms 142.889 gpu_ms 202.363 elapsed_ms 299.057 draws 1 triangles 552
+capture 4.33333 cpu_ms 91.5754 gpu_ms 186.4 elapsed_ms 210.865 draws 1 triangles 552
+capture 4.41667 cpu_ms 119.165 gpu_ms 120.02 elapsed_ms 217.618 draws 1 triangles 504
+capture 4.5 cpu_ms 117.324 gpu_ms 143.494 elapsed_ms 237.209 draws 1 triangles 492
+capture 4.58333 cpu_ms 99.543 gpu_ms 159.386 elapsed_ms 199.518 draws 1 triangles 420
+capture 4.66667 cpu_ms 63.8394 gpu_ms 124.383 elapsed_ms 195.097 draws 1 triangles 396
+capture 4.75 cpu_ms 121.784 gpu_ms 103.637 elapsed_ms 198.696 draws 1 triangles 348
+capture 4.83333 cpu_ms 79.7525 gpu_ms 140.15 elapsed_ms 162.132 draws 1 triangles 288
+capture 4.91667 cpu_ms 91.7462 gpu_ms 66.2668 elapsed_ms 174.606 draws 1 triangles 288
+capture 5 cpu_ms 70.5504 gpu_ms 106.151 elapsed_ms 217.146 draws 1 triangles 252
+capture 5.08333 cpu_ms 82.866 gpu_ms 116.051 elapsed_ms 190.282 draws 1 triangles 204
+capture 5.16667 cpu_ms 46.7315 gpu_ms 103.491 elapsed_ms 123.664 draws 1 triangles 204
+capture 5.25 cpu_ms 68.2312 gpu_ms 83.9758 elapsed_ms 129.537 draws 1 triangles 132
+capture 5.33333 cpu_ms 68.9032 gpu_ms 80.4572 elapsed_ms 137.812 draws 1 triangles 84
+capture 5.41667 cpu_ms 48.5941 gpu_ms 92.9611 elapsed_ms 125.1 draws 1 triangles 84
+capture 5.5 cpu_ms 81.7201 gpu_ms 61.9346 elapsed_ms 192.001 draws 1 triangles 72
+capture 5.58333 cpu_ms 23.728 gpu_ms 86.9325 elapsed_ms 159.546 draws 0 triangles 0
+capture 5.66667 cpu_ms 116.678 gpu_ms 39.8608 elapsed_ms 291.549 draws 1 triangles 1956
+capture 5.75 cpu_ms 89.5038 gpu_ms 120.3 elapsed_ms 208.408 draws 1 triangles 1956
+capture 5.83333 cpu_ms 64.1749 gpu_ms 100.222 elapsed_ms 135.566 draws 1 triangles 1956
+capture 5.91667 cpu_ms 92.8076 gpu_ms 59.9154 elapsed_ms 205.277 draws 1 triangles 1956
+capture 6 cpu_ms 77.702 gpu_ms 123.214 elapsed_ms 194.349 draws 1 triangles 1956
+capture 6.08333 cpu_ms 54.88 gpu_ms 97.1541 elapsed_ms 204.492 draws 1 triangles 1956
+label G A Z E     /     PLAY SERIES                   01 / 05
+label Objective clear
+label Session   005.6s       Best   005.6s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+scene/RoomB
+state/victory
+capture 6.13333 cpu_ms 38.7459 gpu_ms 87.4364 elapsed_ms 210.973 draws 1 triangles 1956
+seed 71 ticks 369 actors 179 draws 1 triangles 1956
+seconds 15.57 exit 0
+ffmpeg -hide_banner -loglevel error -y -framerate 12 -i /workspace/scratch/g06/review06/proof/PuzzleRoom/play-frames/%06d.png -f f32le -ar 48000 -ac 2 -i /workspace/scratch/g06/review06/proof/PuzzleRoom/play.f32le -c:a aac -b:a 128k -threads 2 -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 18 -movflags +faststart /workspace/scratch/g06/review06/proof/PuzzleRoom/PuzzleRoom.mp4
+seconds 0.973 exit 0

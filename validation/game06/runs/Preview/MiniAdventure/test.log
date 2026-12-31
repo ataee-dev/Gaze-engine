@@ -1,0 +1,278 @@
+/workspace/scratch/g06/dev/gaze-cli check /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze
+5 mesh batches
+Mini Adventure / 123 actors
+seconds 0.006 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze --from 0 --ui-shot /workspace/scratch/g06/review06/proof/MiniAdventure/studio.png --size 1280 800 --page scene --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.377 exit 0
+/workspace/scratch/g06/dev/gaze-cli bundle /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze linux /workspace/scratch/g06/review06/games/MiniAdventure/linux-x64
+Mini Adventure / 123 actors
+seconds 0.017 exit 0
+/workspace/scratch/g06/dev/gaze-studio --project /workspace/Studio06/samples/game06/MiniAdventure/MiniAdventure.gaze --bundle windows /workspace/scratch/g06/review06/games/MiniAdventure/windows-x64
+seconds 0.017 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/windows-x64/GazeEngine.exe:     file format pei-x86-64
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: SHELL32.dll
+	DLL Name: USER32.dll
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --capture /workspace/scratch/g06/review06/proof/MiniAdventure/menu.png --quality low
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+seconds 0.468 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/pause.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/pause.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Paused
+label Session   000.1s       Best   000.0s
+label Resume
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/pause
+capture 0.183333 cpu_ms 72.6835 gpu_ms -1 elapsed_ms 131.79 draws 4 triangles 2924
+seed 47 ticks 12 actors 123 draws 4 triangles 2924
+seconds 0.301 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/options.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/options.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Settings
+label Q     Quality       High
+label V     Volume       80%
+label B     Interact      E  /  Space
+label F     Language    English / فارسی
+label ENTER     Apply & return
+Lua compiled
+state/options
+state/menu
+state/options
+capture 0.183333 cpu_ms 100.031 gpu_ms -1 elapsed_ms 148.691 draws 4 triangles 2108
+seed 47 ticks 12 actors 123 draws 4 triangles 2108
+seconds 0.314 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/save.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/save.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.283333 cpu_ms 104.749 gpu_ms -1 elapsed_ms 184.473 draws 4 triangles 2924
+seed 47 ticks 18 actors 123 draws 4 triangles 2924
+seconds 0.379 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/load.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/load.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.05 cpu_ms 111.956 gpu_ms -1 elapsed_ms 157.637 draws 4 triangles 2924
+seed 47 ticks 4 actors 123 draws 4 triangles 2924
+seconds 0.298 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/win.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/win.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Objective clear
+label Session   006.2s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/victory
+capture 6.73333 cpu_ms 194.722 gpu_ms -1 elapsed_ms 358.376 draws 4 triangles 2012
+seed 29 ticks 405 actors 123 draws 4 triangles 2012
+seconds 0.524 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/lose.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/lose.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Try again
+label Session   190.0s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/retry
+capture 190.233 cpu_ms 110.05 gpu_ms -1 elapsed_ms 1687.28 draws 4 triangles 2924
+seed 47 ticks 11415 actors 123 draws 4 triangles 2924
+seconds 1.884 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/retry.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/retry.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.9
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+state/retry
+state/play
+capture 190.367 cpu_ms 109.016 gpu_ms -1 elapsed_ms 1206.82 draws 4 triangles 2924
+seed 47 ticks 11423 actors 123 draws 4 triangles 2924
+seconds 1.462 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/recovery.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/recovery.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Reach the beacon
+label TIME     /    SEC
+label 185.8
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.0666667 cpu_ms 126.284 gpu_ms -1 elapsed_ms 176.188 draws 4 triangles 1380
+seed 47 ticks 5 actors 123 draws 4 triangles 1380
+seconds 0.366 exit 0
+Linux fresh-process replay, backup recovery, source unchanged 08811cef61506a22a09a520dc648ac6b25ade6e540a4e23da102e8809f9993ed
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/scene0.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/scene0.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     0 / 3
+label TIME     /    SEC
+label 189.3
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 0.7 cpu_ms 175.525 gpu_ms -1 elapsed_ms 409.282 draws 4 triangles 2712
+seed 29 ticks 43 actors 123 draws 4 triangles 2712
+seconds 0.593 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/scene1.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/scene1.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Collect shards     2 / 3
+label TIME     /    SEC
+label 187.4
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 2.6 cpu_ms 166.283 gpu_ms -1 elapsed_ms 385.303 draws 4 triangles 2044
+seed 29 ticks 157 actors 123 draws 4 triangles 2044
+seconds 0.554 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/scene2.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/scene2.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 02 / 05     /     MINI ADVENTURE
+label Reach the beacon
+label TIME     /    SEC
+label 185.0
+label WASD    Walk       Space    Jump        E    Talk
+label K   Save      P   Pause
+Lua compiled
+state/play
+capture 5 cpu_ms 209.651 gpu_ms -1 elapsed_ms 493.69 draws 4 triangles 1260
+seed 29 ticks 301 actors 123 draws 4 triangles 1260
+seconds 0.812 exit 0
+/workspace/scratch/g06/review06/games/MiniAdventure/linux-x64/Play.sh --replay /workspace/scratch/g06/review06/proof/MiniAdventure/play.json --capture /workspace/scratch/g06/review06/proof/MiniAdventure/play.png
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+capture 0 cpu_ms 100.214 gpu_ms -1 elapsed_ms 205.953 draws 4 triangles 2108
+capture 0.0833333 cpu_ms 74.6592 gpu_ms -1 elapsed_ms 199.482 draws 4 triangles 2924
+capture 0.166667 cpu_ms 66.0161 gpu_ms 77.3434 elapsed_ms 173.115 draws 4 triangles 2924
+capture 0.25 cpu_ms 97.8762 gpu_ms 73.1577 elapsed_ms 200.384 draws 4 triangles 2924
+capture 0.333333 cpu_ms 134.48 gpu_ms 139.521 elapsed_ms 313.436 draws 4 triangles 2912
+capture 0.416667 cpu_ms 105.794 gpu_ms 171.757 elapsed_ms 333.483 draws 4 triangles 2824
+capture 0.5 cpu_ms 108.633 gpu_ms 131.756 elapsed_ms 293.474 draws 4 triangles 2824
+capture 0.583333 cpu_ms 127.405 gpu_ms 139.263 elapsed_ms 258.093 draws 4 triangles 2776
+capture 0.666667 cpu_ms 54.52 gpu_ms 164.219 elapsed_ms 169.152 draws 4 triangles 2712
+capture 0.75 cpu_ms 47.0852 gpu_ms 73.9396 elapsed_ms 152.794 draws 4 triangles 2668
+capture 0.833333 cpu_ms 42.3652 gpu_ms 92.2032 elapsed_ms 182.088 draws 4 triangles 2668
+capture 0.916667 cpu_ms 89.2545 gpu_ms 62.4961 elapsed_ms 209.288 draws 4 triangles 2644
+capture 1 cpu_ms 93.863 gpu_ms 112.993 elapsed_ms 234.946 draws 4 triangles 2532
+capture 1.08333 cpu_ms 98.8742 gpu_ms 100.199 elapsed_ms 234.723 draws 4 triangles 2532
+capture 1.16667 cpu_ms 60.6956 gpu_ms 104.175 elapsed_ms 296.482 draws 4 triangles 2472
+capture 1.25 cpu_ms 158.733 gpu_ms 85.1449 elapsed_ms 329.442 draws 4 triangles 2472
+capture 1.33333 cpu_ms 146.991 gpu_ms 200.207 elapsed_ms 275.103 draws 4 triangles 2472
+capture 1.41667 cpu_ms 112.091 gpu_ms 164.932 elapsed_ms 220.75 draws 4 triangles 2472
+capture 1.5 cpu_ms 84.9484 gpu_ms 143.054 elapsed_ms 239.016 draws 4 triangles 2448
+capture 1.58333 cpu_ms 51.2915 gpu_ms 108.074 elapsed_ms 162.095 draws 4 triangles 2260
+capture 1.66667 cpu_ms 93.794 gpu_ms 90.0637 elapsed_ms 175.398 draws 4 triangles 2260
+capture 1.75 cpu_ms 86.5213 gpu_ms 108.333 elapsed_ms 225.202 draws 4 triangles 2212
+capture 1.83333 cpu_ms 75.1379 gpu_ms 100.622 elapsed_ms 167.151 draws 4 triangles 2212
+capture 1.91667 cpu_ms 80.0505 gpu_ms 95.2832 elapsed_ms 208.365 draws 4 triangles 2212
+capture 2 cpu_ms 94.8161 gpu_ms 108.221 elapsed_ms 270.944 draws 4 triangles 2180
+capture 2.08333 cpu_ms 107.811 gpu_ms 126.893 elapsed_ms 220.866 draws 4 triangles 2144
+capture 2.16667 cpu_ms 83.2356 gpu_ms 133.302 elapsed_ms 206.936 draws 4 triangles 2120
+capture 2.25 cpu_ms 85.048 gpu_ms 123.146 elapsed_ms 132.85 draws 4 triangles 2120
+capture 2.33333 cpu_ms 84.078 gpu_ms 96.6885 elapsed_ms 179.482 draws 4 triangles 2120
+capture 2.41667 cpu_ms 92.2323 gpu_ms 96.3493 elapsed_ms 213.194 draws 4 triangles 2056
+capture 2.5 cpu_ms 83.1741 gpu_ms 108.005 elapsed_ms 200.508 draws 4 triangles 2044
+capture 2.58333 cpu_ms 97.1001 gpu_ms 99.6691 elapsed_ms 201.839 draws 4 triangles 2044
+capture 2.66667 cpu_ms 92.9377 gpu_ms 111.9 elapsed_ms 265.088 draws 4 triangles 2044
+capture 2.75 cpu_ms 105.621 gpu_ms 144.753 elapsed_ms 214.47 draws 4 triangles 2044
+capture 2.83333 cpu_ms 103.442 gpu_ms 120.081 elapsed_ms 181.011 draws 4 triangles 2044
+capture 2.91667 cpu_ms 80.5553 gpu_ms 115.283 elapsed_ms 245.709 draws 4 triangles 2032
+capture 3 cpu_ms 95.5968 gpu_ms 100.39 elapsed_ms 247.045 draws 4 triangles 2032
+capture 3.08333 cpu_ms 103.753 gpu_ms 134.731 elapsed_ms 231.014 draws 4 triangles 1944
+capture 3.16667 cpu_ms 138.302 gpu_ms 124.354 elapsed_ms 283.938 draws 4 triangles 1920
+capture 3.25 cpu_ms 104.139 gpu_ms 150.535 elapsed_ms 300.856 draws 4 triangles 1864
+capture 3.33333 cpu_ms 128.639 gpu_ms 104.449 elapsed_ms 372.286 draws 4 triangles 1788
+capture 3.41667 cpu_ms 100.519 gpu_ms 174.323 elapsed_ms 219.471 draws 4 triangles 1788
+capture 3.5 cpu_ms 80.094 gpu_ms 124.566 elapsed_ms 175.468 draws 4 triangles 1788
+capture 3.58333 cpu_ms 80.9539 gpu_ms 98.7331 elapsed_ms 246.708 draws 4 triangles 1740
+capture 3.66667 cpu_ms 111.271 gpu_ms 113.535 elapsed_ms 322.343 draws 4 triangles 1652
+capture 3.75 cpu_ms 167.522 gpu_ms 166.053 elapsed_ms 363.782 draws 4 triangles 1616
+capture 3.83333 cpu_ms 159.674 gpu_ms 156.007 elapsed_ms 301.378 draws 4 triangles 1592
+capture 3.91667 cpu_ms 94.2542 gpu_ms 185.29 elapsed_ms 221.276 draws 4 triangles 1592
+capture 4 cpu_ms 154.823 gpu_ms 100.826 elapsed_ms 294.071 draws 4 triangles 1592
+capture 4.08333 cpu_ms 111.338 gpu_ms 171.821 elapsed_ms 210.371 draws 4 triangles 1592
+capture 4.16667 cpu_ms 92.1836 gpu_ms 152.115 elapsed_ms 198.017 draws 4 triangles 1468
+capture 4.25 cpu_ms 70.182 gpu_ms 114.631 elapsed_ms 160.006 draws 4 triangles 1380
+capture 4.33333 cpu_ms 106.653 gpu_ms 80.6332 elapsed_ms 237.519 draws 4 triangles 1356
+capture 4.41667 cpu_ms 105.182 gpu_ms 137.765 elapsed_ms 249.713 draws 4 triangles 1332
+capture 4.5 cpu_ms 110.867 gpu_ms 145.286 elapsed_ms 243.285 draws 4 triangles 1332
+capture 4.58333 cpu_ms 108.355 gpu_ms 138.063 elapsed_ms 224.703 draws 4 triangles 1320
+capture 4.66667 cpu_ms 93.7499 gpu_ms 138.554 elapsed_ms 185.446 draws 4 triangles 1320
+capture 4.75 cpu_ms 114.23 gpu_ms 116.052 elapsed_ms 252.565 draws 4 triangles 1272
+capture 4.83333 cpu_ms 86.7284 gpu_ms 154.286 elapsed_ms 207.899 draws 4 triangles 1272
+capture 4.91667 cpu_ms 76.6219 gpu_ms 107.7 elapsed_ms 148.364 draws 4 triangles 1272
+capture 5 cpu_ms 89.1357 gpu_ms 109.284 elapsed_ms 197.514 draws 4 triangles 1260
+capture 5.08333 cpu_ms 96.626 gpu_ms 136.509 elapsed_ms 217.206 draws 4 triangles 1172
+capture 5.16667 cpu_ms 89.4007 gpu_ms 128.249 elapsed_ms 249.784 draws 4 triangles 1112
+capture 5.25 cpu_ms 98.5877 gpu_ms 98.0603 elapsed_ms 284.702 draws 4 triangles 1100
+capture 5.33333 cpu_ms 89.0965 gpu_ms 120.909 elapsed_ms 185.498 draws 4 triangles 1100
+capture 5.41667 cpu_ms 51.1289 gpu_ms 100.08 elapsed_ms 181.123 draws 4 triangles 1064
+capture 5.5 cpu_ms 70.254 gpu_ms 72.2312 elapsed_ms 176.573 draws 4 triangles 1064
+capture 5.58333 cpu_ms 92.7471 gpu_ms 68.7846 elapsed_ms 168.412 draws 4 triangles 1064
+capture 5.66667 cpu_ms 93.2273 gpu_ms 133.963 elapsed_ms 221.232 draws 4 triangles 976
+capture 5.75 cpu_ms 92.8251 gpu_ms 124.85 elapsed_ms 299.953 draws 4 triangles 964
+capture 5.83333 cpu_ms 87.6256 gpu_ms 115.203 elapsed_ms 195.07 draws 4 triangles 876
+capture 5.91667 cpu_ms 51.8185 gpu_ms 100.552 elapsed_ms 130.691 draws 4 triangles 828
+capture 6 cpu_ms 68.6397 gpu_ms 83.4211 elapsed_ms 181.502 draws 4 triangles 828
+capture 6.08333 cpu_ms 58.8025 gpu_ms 80.2069 elapsed_ms 155.616 draws 4 triangles 828
+capture 6.16667 cpu_ms 47.9945 gpu_ms 72.3332 elapsed_ms 147.876 draws 4 triangles 804
+capture 6.25 cpu_ms 87.7405 gpu_ms 60.8517 elapsed_ms 284.333 draws 4 triangles 2012
+capture 6.33333 cpu_ms 91.833 gpu_ms 141.7 elapsed_ms 191.039 draws 4 triangles 2012
+capture 6.41667 cpu_ms 48.607 gpu_ms 107.055 elapsed_ms 105.037 draws 4 triangles 2012
+capture 6.5 cpu_ms 68.4826 gpu_ms 68.2128 elapsed_ms 113.529 draws 4 triangles 2012
+capture 6.58333 cpu_ms 102.687 gpu_ms 81.2081 elapsed_ms 201.994 draws 4 triangles 2012
+capture 6.66667 cpu_ms 71.4584 gpu_ms 159.954 elapsed_ms 173.993 draws 4 triangles 2012
+label G A Z E     /     PLAY SERIES                   02 / 05
+label Objective clear
+label Session   006.2s       Best   006.2s
+label Restart
+label Load checkpoint
+label Settings
+label W / S    Select         ENTER    Confirm
+label M    Main menu       R    Restart
+Lua compiled
+state/play
+state/victory
+capture 6.73333 cpu_ms 66.2064 gpu_ms 86.5213 elapsed_ms 144.215 draws 4 triangles 2012
+seed 29 ticks 405 actors 123 draws 4 triangles 2012
+seconds 18.317 exit 0
+ffmpeg -hide_banner -loglevel error -y -framerate 12 -i /workspace/scratch/g06/review06/proof/MiniAdventure/play-frames/%06d.png -f f32le -ar 48000 -ac 2 -i /workspace/scratch/g06/review06/proof/MiniAdventure/play.f32le -c:a aac -b:a 128k -threads 2 -pix_fmt yuv420p -c:v libx264 -preset veryfast -crf 18 -movflags +faststart /workspace/scratch/g06/review06/proof/MiniAdventure/MiniAdventure.mp4
+seconds 1.317 exit 0
