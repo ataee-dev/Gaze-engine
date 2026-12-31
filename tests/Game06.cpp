@@ -1,5 +1,6 @@
-#include "Runtime.hpp"
+#include "Controls.hpp"
 #include "PlaySession.hpp"
+#include "Runtime.hpp"
 #include "World06.hpp"
 #include <iostream>
 using namespace gaze;
@@ -286,53 +287,79 @@ int main(int argc, char **argv) try {
     require(!scripts.healthy());
     std::cout << "G08 invalid hot edit retained running state and Lua filesystem access was rejected\n";
 
-    auto persistence=Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
-    auto savePath=fs::absolute(root/"persist").string();
+    auto persistence = Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
+    auto savePath = fs::absolute(root / "persist").string();
 #ifdef _WIN32
-    _putenv_s("GAZE_USER_DATA",savePath.c_str());
+    _putenv_s("GAZE_USER_DATA", savePath.c_str());
 #else
-    setenv("GAZE_USER_DATA",savePath.c_str(),1);
+    setenv("GAZE_USER_DATA", savePath.c_str(), 1);
 #endif
     Runtime one;
-    int key=257;
-    one.key=[&](int k){return k==key;};
-    require(one.compileProject(persistence,true));
-    one.evaluate(persistence,0);
-    key=87;
-    auto frame=one.evaluate(persistence,.05f);
-    key=75;one.evaluate(persistence,.06f);
+    int key = 257;
+    one.key = [&](int k) { return k == key; };
+    require(one.compileProject(persistence, true));
+    one.evaluate(persistence, 0);
+    key = 87;
+    auto frame = one.evaluate(persistence, .05f);
+    key = 75;
+    one.evaluate(persistence, .06f);
     require(one.healthy());
-    Runtime two;key=76;two.key=one.key;
-    require(two.compileProject(persistence,true));
-    auto reloaded=two.evaluate(persistence,0);
-    require(two.healthy() && frame.camera.eye==reloaded.camera.eye);
-    auto saved=SaveStore{Config::read(persistence).saveFile()}.load();
+    Runtime two;
+    key = 76;
+    two.key = one.key;
+    require(two.compileProject(persistence, true));
+    auto reloaded = two.evaluate(persistence, 0);
+    require(two.healthy() && frame.camera.eye == reloaded.camera.eye);
+    auto saved = SaveStore{Config::read(persistence).saveFile()}.load();
     require(saved.at("game.room").is_number_integer());
-    std::cout<<"Save regression retained integer room identity and camera coordinates across sessions\n";
+    std::cout << "Save regression retained integer room identity and camera coordinates across sessions\n";
 
-    auto edit=Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
-    edit.save(root/"before.gaze");
+    auto edit = Project::read("samples/game06/PuzzleRoom/PuzzleRoom.gaze");
+    edit.save(root / "before.gaze");
     {
         PlaySession play(edit);
-        int key=257;
-        play.runtime.input=[&](int code){return code==key?1.f:0.f;};
-        play.update(.02,false);
-        key=87;
-        play.update(.1,false);
-        auto position=play.frame.camera.eye;
-        play.clock.paused=true;
-        play.update(1.0,false);
-        require(play.frame.camera.eye==position && play.clock.ticks==7);
-        play.update(0,true);
-        require(play.clock.ticks==8 && play.frame.camera.eye.z<position.z);
-        play.frame.actors.front().transform.position.x=123;
+        int key = 257;
+        play.runtime.input = [&](int code) { return code == key ? 1.f : 0.f; };
+        play.update(.02, false);
+        key = 87;
+        play.update(.1, false);
+        auto position = play.frame.camera.eye;
+        play.clock.paused = true;
+        play.update(1.0, false);
+        require(play.frame.camera.eye == position && play.clock.ticks == 7);
+        play.update(0, true);
+        require(play.clock.ticks == 8 && play.frame.camera.eye.z < position.z);
+        play.frame.actors.front().transform.position.x = 123;
         play.frame.actors.push_back(Actor{});
     }
-    auto author=readText(root/"before.gaze");
-    edit.save(root/"after.gaze");
-    require(author==readText(root/"after.gaze"));
-    require(edit.actors.front().transform.position.x!=123);
-    std::cout<<"E12 pause freezes, step advances once and discarded play changes leave authoring file identical\n";
+    auto author = readText(root / "before.gaze");
+    edit.save(root / "after.gaze");
+    require(author == readText(root / "after.gaze"));
+    require(edit.actors.front().transform.position.x != 123);
+    std::cout << "E12 pause freezes, step advances once and discarded play changes leave authoring file "
+                 "identical\n";
+
+    auto stereo = [](V point) {
+        Frame input;
+        input.camera.eye = {0, 1, 0};
+        input.camera.target = {0, 1, -1};
+        input.sounds.push_back({400, .06f, .9f, point});
+        EffectsMixer mix;
+        mix.submit(input);
+        float pcm[9600];
+        mix.render(pcm, 4800);
+        std::array<double, 2> power{};
+        for (size_t i = 0; i < 9600; i++) {
+            power[i % 2] += pcm[i] * pcm[i];
+            if (i > 6000)
+                require(pcm[i] == 0);
+        }
+        return power;
+    };
+    auto left = stereo({-2, 1, -1}), right = stereo({2, 1, -1}), far = stereo({20, 1, -10});
+    require(left[0] > left[1] * 2 && right[1] > right[0] * 2 && far[1] < right[1] / 10);
+    std::cout << "S04 stereo power L/R " << left[0] << "/" << left[1] << " opposite " << right[0] << "/"
+              << right[1] << " far " << far[1] << " retired\n";
 
     return 0;
 } catch (std::exception &e) {

@@ -74,9 +74,9 @@ def process(name):
         with open(log,'a') as fp:print('Linux fresh-process replay, backup recovery, source unchanged',expected,file=fp)
         print(name,'passed',flush=True)
     if 'video' in sys.argv:
-        win.update(width=640,height=360,stride=5)
+        win.update(width=640,height=360,stride=5,effects=True)
         replay('play',win,root/'film'/name)
-        invoke(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','12','-i',evidence/'play-frames/%06d.png','-threads','2','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','18','-movflags','+faststart',evidence/(name+'.mp4')],log)
+        invoke(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','12','-i',evidence/'play-frames/%06d.png','-f','f32le','-ar','48000','-ac','2','-i',evidence/'play.f32le','-c:a','aac','-b:a','128k','-threads','2','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-crf','18','-movflags','+faststart',evidence/(name+'.mp4')],log)
     if 'shots' in sys.argv:
         for i,tick in enumerate([[66,126,247],[43,157,301],[60,191,771],[62,131,375],[4,470,598,641,1141]][projects.index(name)]):
             part=dict(win,ticks=tick,width=1280,height=720,input=[k for k in win['input'] if k['tick']<tick])

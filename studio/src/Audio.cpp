@@ -12,30 +12,13 @@ namespace gaze {
 struct AudioOutput::Impl {
     ma_device device{};
     std::mutex guard;
-    struct Voice {
-        float age = 0, phase = 0, left = 0, right = 0;
-        EffectSound sound;
-    };
-    Voice voices[32]{};
-    unsigned cursor = 0;
+    EffectsMixer mixer;
     bool started = false;
     static void mix(ma_device *d, void *output, const void *, ma_uint32 n) {
         auto &self = *static_cast<Impl *>(d->pUserData);
         auto *samples = static_cast<float *>(output);
-        std::fill(samples, samples + 2 * n, 0.f);
         std::lock_guard lock(self.guard);
-        for (auto &v : self.voices) {
-            for (unsigned i = 0; i < n && v.age < v.sound.seconds; i++) {
-                float envelope = 1 - v.age / v.sound.seconds;
-                float sample = std::sin(v.phase) * envelope * std::min(v.age * 300, 1.f);
-                v.phase += 6.283185f * v.sound.hz * (.55f + .45f * envelope) / 48000.f;
-                v.age += 1.f / 48000;
-                samples[2 * i] += sample * v.left;
-                samples[2 * i + 1] += sample * v.right;
-            }
-        }
-        for (unsigned i = 0; i < 2 * n; i++)
-            samples[i] = std::clamp(samples[i], -1.f, 1.f);
+        self.mixer.render(samples, n);
     }
     Impl() {
         auto cfg = ma_device_config_init(ma_device_type_playback);
@@ -65,13 +48,33 @@ void AudioOutput::play(const Frame &f) {
     if (!output->started)
         return;
     std::lock_guard lock(output->guard);
+    output->mixer.submit(f);
+}
+void EffectsMixer::render(float *samples, unsigned n) {
+    std::fill(samples, samples + 2 * n, 0.f);
+
+    for (auto &v : voices) {
+        for (unsigned i = 0; i < n && v.age < v.sound.seconds; i++) {
+            float envelope = 1 - v.age / v.sound.seconds;
+            float sample = std::sin(v.phase) * envelope * std::min(v.age * 300, 1.f);
+            v.phase += 6.283185f * v.sound.hz * (.55f + .45f * envelope) / 48000.f;
+            v.age += 1.f / 48000;
+            samples[2 * i] += sample * v.left;
+            samples[2 * i + 1] += sample * v.right;
+        }
+    }
+    for (unsigned i = 0; i < 2 * n; i++)
+        samples[i] = std::clamp(samples[i], -1.f, 1.f);
+}
+
+void EffectsMixer::submit(const Frame &f) {
     for (auto &sound : f.sounds) {
         auto offset = sound.position - f.camera.eye;
         float distance = glm::length(offset);
         auto right = glm::normalize(glm::cross(f.camera.target - f.camera.eye, V(0, 1, 0)));
         float pan = glm::dot(right, offset) / std::max(.01f, distance);
         float gain = .32f * sound.volume / (1.f + .04f * distance * distance);
-        auto &voice = output->voices[output->cursor++ % 32];
+        auto &voice = voices[cursor++ % 32];
         voice = {0, 0, gain * std::sqrt(std::max(0.f, 1 - pan)), gain * std::sqrt(std::max(0.f, 1 + pan)),
                  sound};
     }

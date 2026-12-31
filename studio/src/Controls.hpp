@@ -23,6 +23,18 @@ inline float control(GLFWwindow *window, int code) {
     }
     return 0;
 }
+class EffectsMixer {
+    struct Voice {
+        float age = 0, phase = 0, left = 0, right = 0;
+        EffectSound sound;
+    };
+    Voice voices[32]{};
+    unsigned cursor = 0;
+
+  public:
+    void submit(const Frame &);
+    void render(float *stereo, unsigned frames);
+};
 class AudioOutput {
     struct Impl;
     std::unique_ptr<Impl> output;
