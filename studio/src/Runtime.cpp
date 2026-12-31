@@ -242,6 +242,8 @@ static int api(lua_State *L) {
             float value=0;
             if(it!=g->config.actions.end())for(int key:it->second){
                 float v=c->runtime->input?c->runtime->input(key):(c->runtime->key && c->runtime->key(key)?1.f:0.f);
+                if(key>=600 && key<608)
+                    v=std::clamp((v-g->config.deadzone)*g->config.sensitivity/(1-g->config.deadzone),0.f,1.f);
                 value=std::max(value,v);
             }
             if(op==21)lua_pushboolean(L,value>.15f);else lua_pushnumber(L,value);
@@ -625,6 +627,8 @@ bool Runtime::compileProject(const Project &p,bool persistence){
         if(host->writable && (fs::exists(host->storage.file) || fs::exists(host->storage.file.string()+".bak"))){
             try{host->saved=host->storage.load();}catch(const std::exception&){log("Save corrupt, starting with defaults");}
         }
+        if(!host->saved.contains("quality"))host->saved["quality"]=host->config.quality;
+        if(!host->saved.contains("volume"))host->saved["volume"]=host->config.volume;
         for(auto &[key,codes]:host->config.actions){
             auto id="binding_"+key;
             if(host->saved.contains(id) && host->saved.at(id).is_number_integer() && !codes.empty())

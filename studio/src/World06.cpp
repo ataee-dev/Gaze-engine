@@ -360,6 +360,13 @@ Config Config::read(const Project &p) {
             std::string::npos)
         throw std::invalid_argument("Invalid game identifier");
     c.startup = j.value("startup", "main");
+    c.deadzone=j.value("deadzone",.18f);
+    c.sensitivity=j.value("sensitivity",1.f);
+    c.volume=j.value("volume",.6f);
+    c.quality=j.value("quality",1);
+    if(!(c.deadzone>=0 && c.deadzone<=.85f && c.sensitivity>=.1f && c.sensitivity<=3 &&
+         c.quality>=0 && c.quality<=4 && c.volume>=0 && c.volume<=1))
+        throw std::invalid_argument("Out of range game setting");
     if (j.contains("actions"))
         c.actions = j.at("actions").get<decltype(c.actions)>();
     for (auto &[key, codes] : c.actions)

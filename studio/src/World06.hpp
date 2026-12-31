@@ -114,6 +114,8 @@ struct SaveStore {
 
 struct Config {
     std::string id, startup;
+    float deadzone=.18f,sensitivity=1,volume=.6f;
+    int quality=1;
     std::map<std::string, std::vector<int>> actions;
     static Config read(const Project &p);
     fs::path saveFile() const;

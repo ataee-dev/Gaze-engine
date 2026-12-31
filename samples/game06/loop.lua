@@ -11,7 +11,7 @@ local function reset(load)
     change("play");ping(540)
 end
 function on_start()
-    state="menu";last={};elapsed=0;s=initial();focus=1
+    state=startup_scene=="play" and "play" or "menu";last={};elapsed=0;s=initial();focus=1
     preset=read_value("quality") or 1
     volume=read_value("volume") or .6
     fa=read_value("fa") or false
@@ -24,7 +24,7 @@ local function card()
     local persian={menu="شروع بازی",pause="توقف بازی",victory="پیروزی",retry="تلاش دوباره",options="تنظیمات"}
     text(94,176,45,fa and persian[state] or names[state])
     if state=="options" then
-        text(97,261,23,"Q     Quality       "..({"Low","Medium","High","Ultra"})[preset+1])
+        text(97,261,23,"Q     Quality       "..({"Low","Medium","High","Ultra","Cinematic"})[preset+1])
         text(97,306,23,"V     Volume       "..floor(volume*100+.5).."%")
         text(97,351,23,"B     Interact      E  /  Space")
         text(97,396,23,"F     Language    English / فارسی")
@@ -50,7 +50,7 @@ function on_frame(t,dt)
     end
 
     if state=="options" then
-        if hit.quality then preset=(preset+1)%4 end
+        if hit.quality then preset=(preset+1)%5 end
         if hit.volume then volume=(floor(volume*5+.5)+1)%6/5;ping(420) end
         if hit.language then fa=not fa end
         if hit.bind then bind_key("interact",read_value("binding_interact")==32 and 69 or 32) end

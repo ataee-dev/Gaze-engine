@@ -50,6 +50,7 @@ void gaze::replay(const Project &p, const fs::path &input, const fs::path &image
         renderer->materials(f.materials);
         playClips(*renderer, data, f, time);
         renderer->sync(instances(f, time));
+        if(spec.contains("quality"))f.camera.graphics.quality=qualityIndex(spec.at("quality").get<std::string>());
         stats = renderer->draw(f.camera, w, h, time);
         drawCanvas(*renderer, f, w, h);
         renderer->save(path);

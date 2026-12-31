@@ -361,6 +361,22 @@ int main(int argc, char **argv) try {
     std::cout << "S04 stereo power L/R " << left[0] << "/" << left[1] << " opposite " << right[0] << "/"
               << right[1] << " far " << far[1] << " retired\n";
 
+
+    auto settingsProject=Project::read("studio/projects/Aerofoil.gaze");
+    settingsProject.gameData=R"({"id":"control-test","startup":"play","actions":{"thrust":[600,65]},"quality":3,"deadzone":0.25,"sensitivity":1.5,"volume":0.2})";
+    settingsProject.script="function on_frame() assert(startup_scene=='play'); move(1,axis('thrust'),read_value('quality'),read_value('volume')) end";
+    Runtime controls;
+    float stick=.22f;
+    controls.input=[&](int key){return key==600?stick:0.f;};
+    require(controls.compileProject(settingsProject));
+    auto pose1=controls.evaluate(settingsProject,0).actors[0].transform.position;
+    require(pose1==V(0,3,.2f));
+    stick=.5f;
+    require(controls.evaluate(settingsProject,.1f).actors[0].transform.position.x==.5f);
+    controls.input=[](int key){return key==65?1.f:0.f;};
+    require(controls.evaluate(settingsProject,.2f).actors[0].transform.position.x==1.f);
+    std::cout<<"G06 startup defaults, signed axis dead zone, sensitivity and keyboard fallback passed\n";
+
     return 0;
 } catch (std::exception &e) {
     std::cerr << e.what() << '\n';

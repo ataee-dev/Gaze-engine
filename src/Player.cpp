@@ -83,6 +83,7 @@ int main(int argc, char **argv) try {
         } else frame = runtime.evaluate(scene, t);
         if (!runtime.healthy())
             throw std::runtime_error(runtime.messages.back());
+        if(settings.quality>=0)frame.camera.graphics.quality=settings.quality;
         renderer->materials(frame.materials);
         gaze::playClips(*renderer,data,frame,t);
         renderer->sync(gaze::instances(frame,t));

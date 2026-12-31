@@ -1412,6 +1412,38 @@ struct Editor {
             SetScrollHereY(1);
         EndChild();
     }
+    bool inputSettings(){
+        if(!gameProject() || !CollapsingHeader("GAME SETTINGS  /  Actions and defaults"))return false;
+        auto data=game::Json::parse(p.gameData);
+        auto config=game::Config::read(p);
+        bool changed=InputText("Startup scene",&config.startup);
+        changed|=SliderFloat("Stick dead zone",&config.deadzone,0,.85f);
+        changed|=SliderFloat("Stick sensitivity",&config.sensitivity,.1f,3);
+        changed|=SliderInt("Quality preset",&config.quality,0,4);
+        changed|=SliderFloat("Effects volume",&config.volume,0,1);
+        TextDisabled("Keyboard = GLFW codes, 400+ mouse, 500+ pad, 600-607 signed axes.");
+        for(auto &[name,codes]:config.actions){
+            PushID(name.c_str());
+            TextUnformatted(name.c_str());
+            for(size_t i=0;i<codes.size();i++){
+                SameLine(i?0:180);PushID(int(i));
+                SetNextItemWidth(88);
+                changed|=DragInt("##code",&codes[i],1,32,607,"%d",ImGuiSliderFlags_AlwaysClamp);
+                PopID();
+            }
+            SameLine();
+            if(button("+")){codes.push_back(32);changed=true;}
+            if(codes.size()>1){SameLine();if(button("-")){codes.pop_back();changed=true;}}
+            PopID();
+        }
+        if(!changed)return false;
+        data.update(game::Json{{"startup",config.startup},{"deadzone",config.deadzone},{"sensitivity",config.sensitivity},
+            {"volume",config.volume},{"quality",config.quality},{"actions",config.actions}});
+        auto copy=p;copy.gameData=data.dump();
+        if(!rt.compileProject(copy))return false;
+        p.gameData=copy.gameData;
+        return true;
+    }
     void workspace() {
         panel("##work", 0, T + 2, W, H - B - T - 4, true);
         if (tab == 1) {
@@ -1606,6 +1638,7 @@ struct Editor {
             edited |= DragFloat("Duration (s)", &p.duration, .1f, minLen, 3600, "%.2f",
                                 ImGuiSliderFlags_AlwaysClamp);
             edited |= SliderInt("Timeline FPS", &p.fps, 1, 120);
+            edited |= inputSettings();
             if (edited) {
                 if (!editing)
                     history.push(before);

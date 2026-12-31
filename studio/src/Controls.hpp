@@ -19,7 +19,7 @@ inline float control(GLFWwindow *window, int code) {
         return state.buttons[code - 500] ? 1.f : 0.f;
     if (code >= 600 && code < 608) {
         float v = state.axes[(code - 600) / 2] * (code % 2 ? -1 : 1);
-        return std::clamp((v - .18f) / .82f, 0.f, 1.f);
+        return std::clamp(v, 0.f, 1.f);
     }
     return 0;
 }
