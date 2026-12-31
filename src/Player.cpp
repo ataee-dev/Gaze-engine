@@ -77,6 +77,7 @@ int main(int argc, char **argv) try {
         if(game){
             double now=window?glfwGetTime():0;
             clock.paused=window && !glfwGetWindowAttrib(window,GLFW_FOCUSED);
+            if(clock.paused && frame.usesLayers)audio.play(gaze::Frame{});
             clock.advance(now-previous,[&](double seconds){frame=runtime.evaluate(scene,float(seconds)); if(window)audio.play(frame);});
             previous=now;
             t=float(clock.seconds());

@@ -4,6 +4,10 @@
 struct lua_State;
 namespace gaze {
 struct EffectSound {float hz=0,seconds=0,volume=0;V position{};};
+// Continuous synthesis controls are sampled once per simulation tick. No device state in Lua.
+struct AudioLayer {
+    float hz=80, volume=0, noise=0, cutoff=8000, pan=0, wet=0;
+};
 struct Widget {float x,y,w,h;glm::vec4 color;std::string text;};
 struct Frame {
     Camera camera;
@@ -13,6 +17,8 @@ struct Frame {
     std::vector<MaterialEdit> materials;
     std::vector<Widget> canvas;
     std::vector<EffectSound> sounds;
+    std::array<AudioLayer,8> layers{};
+    bool usesLayers=false;
 };
 struct ScriptState;
 struct GameHost;

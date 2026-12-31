@@ -41,7 +41,7 @@ struct AudioOutput::Impl {
 AudioOutput::AudioOutput() = default;
 AudioOutput::~AudioOutput() = default;
 void AudioOutput::play(const Frame &f) {
-    if (f.sounds.empty())
+    if (f.sounds.empty() && !f.usesLayers && !output)
         return;
     if (!output)
         output = std::make_unique<Impl>();
@@ -53,6 +53,35 @@ void AudioOutput::play(const Frame &f) {
 void EffectsMixer::render(float *samples, unsigned n) {
     std::fill(samples, samples + 2 * n, 0.f);
 
+    if (ambient) for (unsigned i=0;i<n;++i) {
+        float left=0,right=0,sendL=0,sendR=0;
+        for(auto &o:oscillators) {
+            const auto &l=o.target;
+            if(l.volume==0 && o.gain<.00001f)continue;
+            if(o.hz==0)o.hz=l.hz;
+            o.hz+=(l.hz-o.hz)*.0015f;
+            o.gain+=(l.volume-o.gain)*.002f;
+            o.pan+=(l.pan-o.pan)*.002f;
+            o.phase+=o.hz*.000130899694f;
+            if(o.phase>6.2831853f)o.phase-=6.2831853f;
+            random=random*1664525u+1013904223u;
+            float grain=float(random>>8)/8388608.f-1.f;
+            float source=std::sin(o.phase)*(1-l.noise)+grain*l.noise;
+            // One-pole low pass, with separate delay lines for early room reflections.
+            float k=.000130899694f*l.cutoff;
+            o.low+=(source-o.low)*(k/(1+k));
+            float v=.36f*o.low*o.gain;
+            float a=v*(1-o.pan),b=v*(1+o.pan);
+            left+=a;right+=b;
+            sendL+=a*l.wet;sendR+=b*l.wet;
+        }
+        float dl=reflectionsL[(index+4096-1987)%4096],dr=reflectionsR[(index+4096-3067)%4096];
+        reflectionsL[index]=sendL+.46f*dr;
+        reflectionsR[index]=sendR+.49f*dl;
+        samples[i*2]=left+.42f*dl;
+        samples[i*2+1]=right+.42f*dr;
+        index=(index+1)%4096;
+    }
     for (auto &v : voices) {
         for (unsigned i = 0; i < n && v.age < v.sound.seconds; i++) {
             float envelope = 1 - v.age / v.sound.seconds;
@@ -68,6 +97,8 @@ void EffectsMixer::render(float *samples, unsigned n) {
 }
 
 void EffectsMixer::submit(const Frame &f) {
+    ambient=ambient || f.usesLayers;
+    if(ambient)for(size_t i=0;i<oscillators.size();++i)oscillators[i].target=f.layers[i];
     for (auto &sound : f.sounds) {
         auto offset = sound.position - f.camera.eye;
         float distance = glm::length(offset);

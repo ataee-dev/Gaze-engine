@@ -12,6 +12,15 @@ inline float control(GLFWwindow *window, int code) {
         return glfwGetKey(window, code) == GLFW_PRESS ? 1.f : 0.f;
     if (code >= 400 && code <= 400 + GLFW_MOUSE_BUTTON_LAST)
         return glfwGetMouseButton(window, code - 400) == GLFW_PRESS ? 1.f : 0.f;
+    // Virtual thumbstick relative to window centre, gated by a mouse button in the project.
+    if (code >= 608 && code < 612) {
+        double x,y;
+        int w,h;
+        glfwGetCursorPos(window,&x,&y);
+        glfwGetWindowSize(window,&w,&h);
+        double v=code<610 ? 2*x/std::max(1,w)-1 : 2*y/std::max(1,h)-1;
+        return std::clamp(float(v)*(code%2 ? -1.f : 1.f),0.f,1.f);
+    }
     GLFWgamepadstate state{};
     if (!glfwGetGamepadState(GLFW_JOYSTICK_1, &state))
         return 0;
@@ -30,6 +39,14 @@ class EffectsMixer {
     };
     Voice voices[32]{};
     unsigned cursor = 0;
+    struct Oscillator {
+        AudioLayer target;
+        float phase=0, hz=0, gain=0, pan=0, low=0;
+    };
+    std::array<Oscillator,8> oscillators{};
+    unsigned random=39721, index=0;
+    std::array<float,4096> reflectionsL{}, reflectionsR{};
+    bool ambient=false;
 
   public:
     void submit(const Frame &);

@@ -363,6 +363,26 @@ int main(int argc, char **argv) try {
               << right[1] << " far " << far[1] << " retired\n";
 
 
+    {
+        Frame room;
+        room.usesLayers=true;
+        room.layers[0]={128,.55f,.5f,2500,.5f,.8f};
+        EffectsMixer a,b;
+        a.submit(room);b.submit(room);
+        std::vector<float> x(16000),y(16000);
+        a.render(x.data(),8000);
+        b.render(y.data(),2000);b.render(y.data()+4000,6000);
+        require(x==y);
+        double l=0,r=0;
+        for(int i=0;i<8000;i++){l+=x[2*i]*x[2*i];r+=x[2*i+1]*x[2*i+1];}
+        require(r>2*l && l>0);
+        a.submit(Frame{});
+        a.render(x.data(),8000);
+        require(std::abs(x.back())>.00001f);
+        for(int i=0;i<10;i++)a.render(x.data(),8000);
+        require(std::abs(x.back())<.00001f);
+        std::cout<<"S05 deterministic layered audio, stereo power "<<l<<" / "<<r<<" and decaying room tail verified\n";
+    }
     auto settingsProject=Project::read("studio/projects/Aerofoil.gaze");
     settingsProject.gameData=R"({"id":"control-test","startup":"play","actions":{"thrust":[600,65]},"quality":3,"deadzone":0.25,"sensitivity":1.5,"volume":0.2})";
     settingsProject.script="function on_frame() assert(startup_scene=='play'); move(1,axis('thrust'),read_value('quality'),read_value('volume')) end";

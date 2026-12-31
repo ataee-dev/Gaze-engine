@@ -220,6 +220,31 @@ static int api(lua_State *L) {
             f.canvas.push_back({x,y,w,h,color,text});
             return 0;
         }
+        if(op==34){
+            auto slot=luaL_checkinteger(L,1);
+            if(slot<1 || slot>8)return luaL_error(L,"Audio layer must be 1 through 8");
+            f.layers[slot-1]={std::clamp(number(L,2),20.f,12000.f),std::clamp(number(L,3),0.f,1.f),
+                std::clamp(number(L,4),0.f,1.f),std::clamp(number(L,5),30.f,18000.f),
+                std::clamp(number(L,6),-1.f,1.f),std::clamp(number(L,7),0.f,1.f)};
+            f.usesLayers=true;
+            return 0;
+        }
+        if(op==35){
+            auto &g=cam.graphics;
+            g.interfaceWater.enabled=lua_toboolean(L,1);
+            g.interfaceWater.windSpeed=std::clamp(number(L,2),0.f,30.f);
+            g.interfaceWater.waves=std::clamp(number(L,3),0.f,1.f);
+            g.volumetricClouds=lua_toboolean(L,4);
+            g.volumetricFog=lua_toboolean(L,5);
+            g.localReflections=lua_toboolean(L,6);
+            g.contactShadows=lua_toboolean(L,7);
+            g.precipitation.enabled=lua_toboolean(L,8);
+            g.motionBlur=lua_toboolean(L,9);
+            g.meshError=std::clamp(number(L,10),.25f,8.f);
+            g.cloudCover=cam.sky.cover;
+            g.wind=g.interfaceWater.windSpeed*.12f;
+            return 0;
+        }
         if(op==30){
             auto pos=lua_gettop(L)>=6?vec(L,4):cam.eye;
             if(f.sounds.size()<32)f.sounds.push_back({std::clamp(number(L,1),20.f,10000.f),
@@ -493,7 +518,7 @@ struct ScriptState {
 #else
                                ,nullptr,nullptr,nullptr,nullptr
 #endif
-                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label","sound","axis","bind_key","quality"
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label","sound","axis","bind_key","quality","audio_layer","view_options"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
             if(!names[i])continue;
