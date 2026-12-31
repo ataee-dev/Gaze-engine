@@ -14,7 +14,8 @@ end
 local function change(next)
     if state~=next then state=next;focus=1;log("state/"..state) end
 end
-local function save()
+local function save(completed)
+    write_value("completed",completed==true)
     for k,v in pairs(s) do write_value("game."..k,v) end
     write_value("ready",true);write_value("elapsed",elapsed)
     write_value("quality",preset);write_value("volume",volume);write_value("fa",fa)
@@ -26,7 +27,7 @@ local function finish(win)
         local best=read_value("best")
         if not best or elapsed<best then write_value("best",elapsed) end
         write_value("wins",(read_value("wins") or 0)+1)
-        save()
+        save(true)
     end
     ping(win and 860 or 125)
     change(win and "victory" or "retry")

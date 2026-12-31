@@ -7,6 +7,8 @@ local function reset(load)
             if type(old)==type(v) then s[k]=old end
         end
         elapsed=read_value("elapsed") or 0
+        -- A completed checkpoint is a result, so do not advance the winning tick again.
+        if read_value("completed")==true then change("victory");return end
     end
     change("play");ping(540)
 end
