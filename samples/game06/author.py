@@ -55,7 +55,7 @@ def buildmesh(folder,extra):
 def color(hex):
     if type(hex)!=str:return hex
     return [round((int(hex[i:i+2],16)/255)**2.2,4) for i in (0,2,4)]
-actions=dict(accept=[257,500],interact=[69,400,502],pause=[80,507],load=[76,503],reset=[82,501],jump=[32,500],up=[87,265,603],down=[83,264,602],left=[65,601],right=[68,600],camera=[67,504],settings=[79,506],menu=[77,505],save=[75],quality=[81],volume=[86],bind=[66],language=[70],turnLeft=[263,605],turnRight=[262,604],brake=[340,509])
+actions=dict(accept=[257,500],interact=[69,400,502],pause=[80,507],load=[76,503],reset=[82,501],jump=[32,500],up=[87,265,603],down=[83,264,602],left=[65,601],right=[68,600],camera=[67,504],settings=[79,506],menu=[77,505],save=[75],quality=[81],volume=[86],bind=[66],language=[70],weather=[84],turnLeft=[263,605],turnRight=[262,604],brake=[340,509])
 class Build:
     def __init__(self,id,title,number,limit):
         self.dir=root/id

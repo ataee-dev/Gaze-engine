@@ -45,7 +45,7 @@ local function card()
 end
 function on_frame(t,dt)
     local hit={}
-    for _,a in ipairs({"accept","pause","load","reset","interact","camera","settings","quality","volume","menu","save","bind","language","up","down","jump"}) do
+    for _,a in ipairs({"accept","pause","load","reset","interact","camera","settings","quality","volume","menu","save","bind","language","weather","up","down","jump"}) do
         local now=action(a);hit[a]=now and not last[a];last[a]=now
     end
 

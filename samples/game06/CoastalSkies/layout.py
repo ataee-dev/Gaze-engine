@@ -114,7 +114,7 @@ for i in range(1,4):
     add("Body",0,0,0,3,2,2,"EA6136",3,drone)
     add("Span",0,0,0,6,.35,.81,"FDB435",parent=drone)
 p.j['effects']=[dict(copy.deepcopy(sample['effects'][0]),parent=base,origin=[0,0,7],velocity=[0,0,8],rate=154,life=.29,color=[2,.56,.14],size=.12,stretch=2)]
-p.j['shots'][0]['camera']['sky'].update(hour=15.8,cover=.42,fog=.16)
+p.j['shots'][0]['camera']['sky'].update(hour=16.75,cover=.16,fog=.019)
 canopy=next(a for a in p.j["actors"] if a["name"]=="Canopy")
 canopy["pivot"]=canopy["transform"]["position"]=[0,.9,-1.35]
 # Small mechanical detail is attached to the aircraft hierarchy, never baked into the camera.
@@ -161,8 +161,8 @@ for i in range(4):
 
 graphics=p.j["shots"][0]["camera"]["graphics"]
 graphics['interfaceWater'].update(enabled=True,waveMode=1,level=-3,waves=.34,windSpeed=7.8)
-graphics.update(clouds=.7,physicalSky=True,fogDensity=.004)
+graphics.update(clouds=.43,physicalSky=True,fogDensity=.003)
 p.finish()
 (p.dir/'geometry.gltf.render.json').write_text(json.dumps(dict(
-    geometry=dict(optimize=True,lodLevels=3),responses=[0]*11+[1,0],
+    outdoor=True,geometry=dict(optimize=True,lodLevels=3),responses=[0]*11+[1,0],
     fogVolumes=[dict(low=[-15,.1,-11],high=[15,10,16],density=.006,fade=2.1,albedo=[.84,.78,.62])]),indent=2))

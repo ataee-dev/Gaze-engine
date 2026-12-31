@@ -1,4 +1,5 @@
 {
+  "outdoor": true,
   "geometry": {
     "optimize": true,
     "lodLevels": 3

@@ -1,8 +1,9 @@
 local subtitle="F-35    /    Fictional coast flight trial"
 local function initial()
-    return {stage=0,walk=1,x=0,z=0,h=0,roll=0,pitch=0,heading=0,speed=0,seq=0,view=0,points=0,health=3,gear=1,burst=0,pulse=0}
+    return {stage=0,rain=false,walk=1,x=0,z=0,h=0,roll=0,pitch=0,heading=0,speed=0,seq=0,view=0,points=0,health=3,gear=1,burst=0,pulse=0}
 end
 local function update(dt,hit)
+    if hit.weather then s.rain=not s.rain end
     if hit.camera then s.view=(s.view+1)%3 end
     local input=axis("right")-axis("left")
     if s.stage==0 then
@@ -66,7 +67,8 @@ local function render(t)
     rotate(id("Airframe"),s.pitch,math.deg(a),-s.roll)
     local lift=state=="play" and (s.stage==0 and .7 or max(0,.7-s.seq)) or 0
     rotate(id("Canopy"),lift*26,0,0)
-    grade("exposure",s.stage<2 and .7 or .12)
+    grade("exposure",s.stage<2 and -.2 or -.38)
+    if s.rain then weather(16,.55,0,.1,.72,.68) end
     if s.view==1 and s.stage>0 then visible(id("Canopy"),false) end
     for i=0,2 do visible(id("Gear"..i),s.gear>.12);rotate(id("Gear"..i),90*(1-s.gear),0,0) end
     for _,side in ipairs({-1,1}) do
@@ -94,7 +96,7 @@ local function render(t)
         local task=tasks[s.stage+1]
         if s.stage==3 and z< -123 then task="Pulse the drones   /   E     "..s.points end
         if s.stage==5 and z> -108 then task="Release W   /   hold S to stop" end
-        hud(task,"A / D    Bank       C    View       Space    Lift       Speed    "..floor(s.speed*4).."       HP    "..s.health)
+        hud(task,"A/D  Bank    C  View    T  Rain    Space  Lift    Speed   "..floor(s.speed*4).."       HP    "..s.health)
         if s.stage>=2 then
             center()
             if s.burst>0 then rect(474,410,332,4,.28,1,.95) end
