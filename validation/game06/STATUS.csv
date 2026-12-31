@@ -29,7 +29,7 @@ G10,Reusable game rules/UI state through components and scripts,TODO,,,,,,,
 S01,"UI component tree, canvas, layout and anchors",TODO,,,,,,,
 S02,"Text, fonts, Unicode and correct Persian RTL/shaping",IN_PROGRESS,610c3d52548e11ff1339d8af3b628b51fc905c41,python3 validation/game06/runs/S02/hudtest.py then BUILD/GazeEngine --project ../scratch/g06/ui.gaze --quality low --capture mixed.png,"Persian contextual forms, mixed numerals, input support and font fallback","Gaze 1280x720 Linux capture shows connected Persian letters, numbers and Latin text via FriBidi with DejaVu Sans",runs/S02,,"Windows shaping, text input, proper wrapping and fallback need verification"
 S03,"UI events, navigation and binding",TODO,,,,,,,
-S04,"Audio sources/listener, mixer and controls",TODO,,,,,,,
+S04,"Audio sources/listener, mixer and controls",IN_PROGRESS,7f88ba64d44dfcbb48d2fa99fb0eff13436f411d,ctest -R game-systems -V,"Stereo position, distance, channel mix and persistent volume",Near left power 46.83 vs 2.61. Right swapped. Distant channel dropped to 0.153. Retired voices emitted silence.,runs/S04,,Separate channel bus controls and listening on hardware outstanding
 S05,Spatial audio occlusion and reverb zones,TODO,,,,,,,
 S06,"Animation import, clip playback, events and skin/morph",TODO,,,,,,,
 S07,Animation state machine and blending,TODO,,,,,,,

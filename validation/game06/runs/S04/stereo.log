@@ -1,0 +1,90 @@
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/g06/dev
+[0/2] Re-checking globbed directories...
+[1/7] Building CXX object studio/CMakeFiles/gaze_scene.dir/src/Audio.cpp.o
+[2/7] Linking CXX static library studio/libgaze_scene.a
+[3/7] Linking CXX executable gaze-cli
+[4/7] Linking CXX executable GazeEngine
+[5/7] Building CXX object studio/CMakeFiles/game-tests.dir/__/tests/Game06.cpp.o
+[6/7] Linking CXX executable studio/game-tests
+Internal ctest changing into directory: /workspace/scratch/g06/dev
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/workspace/scratch/g06/dev/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/g06/dev/DartConfiguration.tcl
+Test project /workspace/scratch/g06/dev
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 71
+    Start 71: game-systems
+
+71: Test command: /workspace/scratch/g06/dev/studio/game-tests "/workspace/scratch/g06/dev/game-test"
+71: Working Directory: /workspace/Studio06
+71: Test timeout computed to be: 1500
+71: C01 1000 entities reloaded in order, UUID lookup and stale handle checks passed
+71: C02 three level hierarchy, rejected cycle, world/local modes, recursive delete passed
+71: C03 queued spawn and repeated destroy, exactly one lifecycle, new entity updates next tick
+71: C04 two variants retain independent nested overrides after base changes, cycle rejected
+71: C05 async load committed, corrupt scene and cancelled replacement preserved current scene
+71: C06 UTF8 scene round trip preserves hierarchy, component order, UUID reference and extension data. Dangling actor rejected
+71: C07 100 rounds x 100 deferred spawns and destroys retained 100 slots, 10000 updates
+71: C08 relocated glTF with unchanged ID, reachable set, invalidation and missing dependency checked
+71: C09 25 async scene swaps, cached glTF buffers released to zero bytes after final owner
+71: C10 30/60/120 Hz gave 240 steps, pause, single step and half speed verified
+71: C11 v1 save read, atomic v2 replacement, fresh store reload and fallback after corruption passed
+71: C12 configuration defaults, alternative keys and invalid save ID verified
+71: Lua compiled
+71: left enabled
+71: left 2
+71: right enabled
+71: right 5
+71: Signal open
+71: left destroyed
+71: right 10
+71: G01 independent copies of one module received different properties. Signal removed only one instance
+71: G02 all six callbacks on reopened scene containing typed properties passed
+71: G04 typed boolean signal received, removed listener stayed removed, numeric payload rejected
+71: G08 invalid hot edit retained running state and Lua filesystem access was rejected
+71: Save regression retained integer room identity and camera coordinates across sessions
+71: E12 pause freezes, step advances once and discarded play changes leave authoring file identical
+71: S04 stereo power L/R 46.8333/2.60993 opposite 2.60993/46.8333 far 0.152925 retired
+1/2 Test #71: game-systems .....................   Passed    0.08 sec
+test 76
+    Start 76: win-CoastalSkies
+
+76: Test command: /workspace/scratch/g06/dev/gaze-cli "replay" "samples/game06/CoastalSkies/CoastalSkies.gaze" "samples/game06/CoastalSkies/win.json" "/workspace/scratch/g06/dev/CoastalSkies-win.png"
+76: Working Directory: /workspace/Studio06
+76: Test timeout computed to be: 1500
+76: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+76: label G A Z E     /     PLAY SERIES                   05 / 05
+76: label Objective clear
+76: label Session   025.0s       Best   025.0s
+76: label Restart
+76: label Load checkpoint
+76: label Settings
+76: label W / S    Select         ENTER    Confirm
+76: label M    Main menu       R    Restart
+76: Lua compiled
+76: state/play
+76: mission/boarding
+76: mission/flight
+76: mission/pulse
+76: mission/approach
+76: state/victory
+76: capture 26.4833 cpu_ms 118.532 gpu_ms -1 elapsed_ms 236.158 draws 6 triangles 18018
+76: seed 71 ticks 1590 actors 596 draws 6 triangles 18018
+76: Coastal Skies / 596 actors
+2/2 Test #76: win-CoastalSkies .................   Passed    0.42 sec
+
+The following tests passed:
+	game-systems
+	win-CoastalSkies
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.50 sec
