@@ -1,0 +1,24 @@
+#version 450 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler3D medium;
+layout(rgba16f,binding=0) writeonly uniform image3D integrated;
+layout(location=0) uniform vec2 tangent;
+void main(){
+    ivec2 id=ivec2(gl_GlobalInvocationID.xy);
+    ivec3 dim=imageSize(integrated);
+    if(any(greaterThanEqual(id,dim.xy)))return;
+    vec2 uv=(vec2(id)+.5)/vec2(dim.xy);
+    float secant=length(vec3((2.*uv-1.)*tangent,1.));
+    float prev=.09,T=1.;
+    vec3 L=vec3(0);
+    for(int i=0;i<dim.z;++i) {
+        vec4 v=texelFetch(medium,ivec3(id,i),0);
+        float end=.09*pow(2000.,float(i+1)/float(dim.z));
+        float distanceM=(end-prev)*secant;
+        float tr=exp(-v.w*distanceM);
+        L+=v.rgb*T*(v.w>.00001?(1.-tr)/v.w:distanceM);
+        T*=tr;
+        imageStore(integrated,ivec3(id,i),vec4(min(L,vec3(60000)),T));
+        prev=end;
+    }
+}

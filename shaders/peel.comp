@@ -1,0 +1,20 @@
+#version 450 core
+// Accumulated tail behind the explicitly ordered front sheets.
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler2DArray sheets;
+layout(binding=5,rgba32f) uniform image2D weighted;
+layout(binding=6,r32f) uniform image2D transmission;
+void main() {
+    ivec2 pixel=ivec2(gl_GlobalInvocationID.xy);
+    if(any(greaterThanEqual(pixel,imageSize(weighted))))return;
+    vec4 sum=imageLoad(weighted,pixel);
+    float tr=imageLoad(transmission,pixel).r;
+    vec3 rgb=sum.a>0.?sum.rgb*((1.-tr)/sum.a):vec3(0.);
+    for(int i=textureSize(sheets,0).z-1;i>=0;--i) {
+        vec4 sheet=texelFetch(sheets,ivec3(pixel,i),0);
+        rgb=sheet.rgb+(1.-sheet.a)*rgb;
+        tr*=1.-sheet.a;
+    }
+    imageStore(weighted,pixel,vec4(rgb,1.-tr));
+    imageStore(transmission,pixel,vec4(tr));
+}

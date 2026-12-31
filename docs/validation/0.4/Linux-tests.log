@@ -1,0 +1,33 @@
+Test project /tmp/build
+      Start  1: capture
+ 1/14 Test  #1: capture ..........................   Passed   26.87 sec
+      Start  2: visibility
+ 2/14 Test  #2: visibility .......................   Passed   48.79 sec
+      Start  3: invalid_view
+ 3/14 Test  #3: invalid_view .....................   Passed    0.05 sec
+      Start  4: graphics-data
+ 4/14 Test  #4: graphics-data ....................   Passed    0.16 sec
+      Start  5: cascades
+ 5/14 Test  #5: cascades .........................   Passed   74.94 sec
+      Start  6: player
+ 6/14 Test  #6: player ...........................   Passed   56.48 sec
+      Start  7: studio-runtime
+ 7/14 Test  #7: studio-runtime ...................   Passed    0.29 sec
+      Start  8: studio-ui
+ 8/14 Test  #8: studio-ui ........................   Passed   25.73 sec
+      Start  9: cinematic-export
+ 9/14 Test  #9: cinematic-export .................   Passed   71.43 sec
+      Start 10: vehicle-and-water
+10/14 Test #10: vehicle-and-water ................   Passed    5.37 sec
+      Start 11: engine-audio
+11/14 Test #11: engine-audio .....................   Passed    0.32 sec
+      Start 12: storm-render
+12/14 Test #12: storm-render .....................   Passed   34.65 sec
+      Start 13: physics-world
+13/14 Test #13: physics-world ....................   Passed    0.34 sec
+      Start 14: physics-impact
+14/14 Test #14: physics-impact ...................   Passed   13.79 sec
+
+100% tests passed out of 14
+
+Total Test time (real) = 359.29 sec

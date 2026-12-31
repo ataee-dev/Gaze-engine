@@ -1,0 +1,321 @@
+{
+  "actors": [
+    {
+      "enabled": true,
+      "id": 1,
+      "name": "Gallery",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 2,
+      "name": "Linen sofa",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 3,
+      "name": "Coffee table",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 4,
+      "name": "Relief",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 5,
+      "name": "Pendant",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 4,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 6,
+      "name": "Pendant",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 5,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 7,
+      "name": "Pendant",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 6,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cues": [],
+  "duration": 8,
+  "format": 2,
+  "fps": 24,
+  "motion": [],
+  "script": "",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.95,
+          2.15,
+          4.65
+        ],
+        "fov": 46,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.25,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          -0.17,
+          1.8,
+          -1.46
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 0.0
+    },
+    {
+      "camera": {
+        "eye": [
+          1.9500000000000002,
+          2.4299999999999997,
+          4.1000000000000005
+        ],
+        "fov": 46,
+        "grade": {
+          "bars": 0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": -0.25,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.04
+        },
+        "target": [
+          -0.17,
+          1.8,
+          -1.46
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 8
+    }
+  ],
+  "title": "Atelier"
+}

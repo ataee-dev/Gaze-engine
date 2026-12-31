@@ -1,0 +1,8 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 5.66986 s
+Saved "Z:\\workspace\\evidence\\Wine\\Solis.png"
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Frame 1 of 1   636402 triangles   28.9239 m
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Completed

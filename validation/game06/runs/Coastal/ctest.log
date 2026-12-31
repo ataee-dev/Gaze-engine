@@ -1,0 +1,168 @@
+Internal ctest changing into directory: /workspace/scratch/g06/dev
+Test project /workspace/scratch/g06/dev
+      Start 41: cloud-motion
+      Start 25: terrain-road
+ 1/81 Test #41: cloud-motion .....................   Passed   14.49 sec
+      Start 49: hybrid-road
+ 2/81 Test #25: terrain-road .....................   Passed   14.96 sec
+      Start 21: plant-forest
+ 3/81 Test #49: hybrid-road ......................   Passed   11.53 sec
+      Start 53: height-modes
+ 4/81 Test #21: plant-forest .....................   Passed   12.76 sec
+      Start 20: decal-garage
+ 5/81 Test #20: decal-garage .....................   Passed    4.00 sec
+      Start 35: wave-gallery
+ 6/81 Test #35: wave-gallery .....................   Passed    3.53 sec
+      Start 16: geometry-canyon
+ 7/81 Test #53: height-modes .....................   Passed    9.28 sec
+      Start  5: cascades
+ 8/81 Test  #5: cascades .........................   Passed    5.46 sec
+      Start 28: horizon-workshop
+ 9/81 Test #16: geometry-canyon ..................   Passed    8.85 sec
+      Start 43: planet-atmosphere
+10/81 Test #28: horizon-workshop .................   Passed    5.38 sec
+      Start 36: two-sided-water
+11/81 Test #43: planet-atmosphere ................   Passed    5.66 sec
+      Start 51: reflection-boxes
+12/81 Test #36: two-sided-water ..................   Passed    4.63 sec
+      Start 63: material-furnace
+13/81 Test #51: reflection-boxes .................   Passed    5.28 sec
+      Start  2: visibility
+14/81 Test #63: material-furnace .................   Passed    6.43 sec
+      Start 39: ordered-transparency
+15/81 Test  #2: visibility .......................   Passed    7.73 sec
+      Start 40: precipitation
+16/81 Test #39: ordered-transparency .............   Passed    6.23 sec
+      Start 68: cinematic-export
+17/81 Test #40: precipitation ....................   Passed    5.89 sec
+      Start 42: volumetric-fog
+18/81 Test #68: cinematic-export .................   Passed    5.79 sec
+      Start 50: hierarchical-reflections
+19/81 Test #42: volumetric-fog ...................   Passed    5.26 sec
+      Start 47: sun-penumbra
+20/81 Test #50: hierarchical-reflections .........   Passed    5.31 sec
+      Start  6: player
+21/81 Test #47: sun-penumbra .....................   Passed    4.01 sec
+      Start 24: plant-stream-order
+22/81 Test  #6: player ...........................   Passed    3.97 sec
+      Start 44: local-visibility
+23/81 Test #44: local-visibility .................   Passed    1.87 sec
+      Start 48: world-rays
+24/81 Test #24: plant-stream-order ...............   Passed    4.14 sec
+      Start 10: mesh-fracture
+25/81 Test #48: world-rays .......................   Passed    4.02 sec
+      Start 29: shutter-focus
+26/81 Test #10: mesh-fracture ....................   Passed    3.55 sec
+      Start 13: tile-camera
+27/81 Test #29: shutter-focus ....................   Passed    3.26 sec
+      Start 27: mesh-detail
+28/81 Test #13: tile-camera ......................   Passed    3.61 sec
+      Start  1: capture
+29/81 Test #27: mesh-detail ......................   Passed    2.76 sec
+      Start 30: optical-scatter
+30/81 Test  #1: capture ..........................   Passed    2.98 sec
+      Start 38: volume-optics
+31/81 Test #30: optical-scatter ..................   Passed    2.82 sec
+      Start 81: storm-render
+32/81 Test #38: volume-optics ....................   Passed    1.13 sec
+      Start 46: driving-shadow-parity
+33/81 Test #46: driving-shadow-parity ............   Passed    2.22 sec
+      Start 56: optics
+34/81 Test #81: storm-render .....................   Passed    3.18 sec
+      Start 45: contact-visibility
+35/81 Test #45: contact-visibility ...............   Passed    1.03 sec
+      Start 22: plant-wind
+36/81 Test #56: optics ...........................   Passed    1.87 sec
+      Start 64: environment-filter
+37/81 Test #64: environment-filter ...............   Passed    1.68 sec
+      Start 37: glass-gallery
+38/81 Test #22: plant-wind .......................   Passed    2.00 sec
+      Start 32: temporal-vehicle
+39/81 Test #37: glass-gallery ....................   Passed    1.44 sec
+      Start 15: camera-visibility
+40/81 Test #32: temporal-vehicle .................   Passed    1.59 sec
+      Start 55: material-import
+41/81 Test #15: camera-visibility ................   Passed    1.26 sec
+      Start 57: coating
+42/81 Test #55: material-import ..................   Passed    1.14 sec
+      Start 17: geometry-stream
+43/81 Test #57: coating ..........................   Passed    1.34 sec
+      Start 31: metered-doorway
+44/81 Test #17: geometry-stream ..................   Passed    1.32 sec
+      Start 61: dynamic-probes
+45/81 Test #61: dynamic-probes ...................   Passed    1.77 sec
+      Start 65: warehouse-parity
+46/81 Test #31: metered-doorway ..................   Passed    2.15 sec
+      Start 79: vehicle-and-water
+47/81 Test #65: warehouse-parity .................   Passed    1.17 sec
+      Start 78: physics-impact
+48/81 Test #79: vehicle-and-water ................   Passed    1.36 sec
+      Start 54: material-edit
+49/81 Test #78: physics-impact ...................   Passed    1.26 sec
+      Start 19: decal-layers
+50/81 Test #54: material-edit ....................   Passed    1.03 sec
+      Start 11: mesh-animation
+51/81 Test #11: mesh-animation ...................   Passed    0.52 sec
+      Start  7: gl-device
+52/81 Test #19: decal-layers .....................   Passed    0.53 sec
+      Start 67: studio-ui
+53/81 Test  #7: gl-device ........................   Passed    0.49 sec
+      Start 70: replay-seeded
+54/81 Test #70: replay-seeded ....................   Passed    0.30 sec
+      Start 59: photometry
+55/81 Test #59: photometry .......................   Passed    0.47 sec
+      Start 34: wave-spectrum
+56/81 Test #34: wave-spectrum ....................   Passed    0.40 sec
+      Start 60: diffuse-transport
+57/81 Test #60: diffuse-transport ................   Passed    0.37 sec
+      Start 76: win-CoastalSkies
+58/81 Test #67: studio-ui ........................   Passed    4.37 sec
+      Start 74: win-MiniCircuit
+59/81 Test #74: win-MiniCircuit ..................   Passed    0.95 sec
+      Start  9: transient-image-reuse
+60/81 Test  #9: transient-image-reuse ............   Passed    0.13 sec
+      Start 73: win-MiniAdventure
+61/81 Test #73: win-MiniAdventure ................   Passed    0.91 sec
+      Start 75: win-OrbitalArena
+62/81 Test #76: win-CoastalSkies .................   Passed    4.43 sec
+      Start 72: win-PuzzleRoom
+63/81 Test #72: win-PuzzleRoom ...................   Passed    0.67 sec
+      Start  8: program-cache
+64/81 Test #75: win-OrbitalArena .................   Passed    0.84 sec
+      Start 62: cluster-coverage
+65/81 Test  #8: program-cache ....................   Passed    0.08 sec
+      Start 77: physics-world
+66/81 Test #77: physics-world ....................   Passed    0.03 sec
+      Start 26: terrain-topology
+67/81 Test #62: cluster-coverage .................   Passed    0.04 sec
+      Start 80: engine-audio
+68/81 Test #26: terrain-topology .................   Passed    0.03 sec
+      Start 23: plant-spacing
+69/81 Test #80: engine-audio .....................   Passed    0.02 sec
+      Start 66: studio-runtime
+70/81 Test #66: studio-runtime ...................   Passed    0.02 sec
+      Start 14: tile-archive
+71/81 Test #23: plant-spacing ....................   Passed    0.02 sec
+      Start 18: geometry-archive
+72/81 Test #18: geometry-archive .................   Passed    0.00 sec
+      Start 12: mesh-processing
+73/81 Test #14: tile-archive .....................   Passed    0.02 sec
+      Start 52: height-import
+74/81 Test #12: mesh-processing ..................   Passed    0.01 sec
+      Start 58: frame-graph
+75/81 Test #58: frame-graph ......................   Passed    0.00 sec
+      Start 71: game-systems
+76/81 Test #52: height-import ....................   Passed    0.01 sec
+      Start  4: graphics-data
+77/81 Test  #4: graphics-data ....................   Passed    0.01 sec
+      Start 33: stable-placement-identity
+78/81 Test #33: stable-placement-identity ........   Passed    0.01 sec
+      Start 69: studio-scene
+79/81 Test #69: studio-scene .....................   Passed    0.05 sec
+      Start  3: invalid_view
+80/81 Test  #3: invalid_view .....................   Passed    0.01 sec
+81/81 Test #71: game-systems .....................   Passed    0.32 sec
+
+100% tests passed, 0 tests failed out of 81
+
+Total Test time (real) = 115.89 sec

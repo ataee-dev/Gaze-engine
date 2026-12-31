@@ -1,0 +1,43 @@
+#version 450 core
+#include "lens_common.glsl"
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy),size=imageSize(result);
+    if(any(greaterThanEqual(p,size)))return;
+    vec4 central=texelFetch(field,p,0);
+    vec3 sharp=texelFetch(scene,p,0).rgb;
+    if(params.z==1) {
+        storeRGB(p,vec3(max(0.,central.x),max(0.,-central.x),abs(central.y))/12.);
+        return;
+    }
+    vec2 major=envelope(p).xy;
+    float speed=length(central.xy);
+    // Persist the local direction on moving objects. A stationary sample can
+    // receive a nearer object moving through its position during the shutter.
+    vec2 line=speed>.75?central.xy:major;
+    float extent=length(line);
+    if(extent<.75) {storeRGB(p,sharp);return;}
+    int count=clamp(int(ceil(extent)),4,params.x);
+    vec3 sum=vec3(0);
+    for(int i=0;i<count;i++) {
+        float t=(float(i)+.5)/float(count)-.5;
+        vec2 offset=line*t;
+        ivec2 q=clamp(p+ivec2(round(offset)),ivec2(0),size-1);
+        vec4 sampleData=texelFetch(field,q,0);
+        float other=length(sampleData.xy);
+        float support=0.;
+        if(other>.5) {
+            vec2 dir=sampleData.xy/other;
+            float along=dot(offset,dir);
+            float across=length(offset-dir*along);
+            support=(1.-smoothstep(.45,1.4,across))*(1.-smoothstep(.5*other-.6,.5*other+.6,abs(along)));
+        }
+        float separation=sampleData.w-central.w;
+        float tolerance=max(.002,.012*central.w);
+        float local=smoothstep(.35,1.2,speed);
+        // Keep motion behind a nearer stationary occluder from bleeding over it.
+        float weight=mix(support,local,smoothstep(-tolerance,tolerance,separation));
+        if(speed<.35 && separation>=0.)weight=0.;
+        sum+=mix(sharp,texelFetch(scene,q,0).rgb,weight);
+    }
+    storeRGB(p,sum/float(count));
+}

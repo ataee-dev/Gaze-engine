@@ -1,0 +1,30 @@
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+label 06     /     COASTAL SKIES
+label Fly through the gates     1 / 3
+label SCORE     00000
+label 00  /  13
+label SPEED
+label 112
+label km/h
+label ALTITUDE
+label 023
+label m
+label HDG    355
+label ENGINE
+label 090%
+label FUEL
+label 097%
+label AIRFRAME
+label 100%
+label HULL   100      FUEL   097
+label RPM   90%     ASSIST
+label GEAR   UP     FLAPS   EXT
+label CANNON   96    ROCKETS   05
+label W / S    Power      A / D    Bank      Arrows    Pitch      C    View      H    Assist
+label T   Weather     N   Time     K   Save     P   Pause
+label Flight saved
+Lua compiled
+state/menu
+state/play
+capture 0.133333 cpu_ms 141.694 gpu_ms -1 elapsed_ms 181.064 draws 15 triangles 54950
+seed 71 ticks 9 actors 975 draws 15 triangles 54950

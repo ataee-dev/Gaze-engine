@@ -1,0 +1,143 @@
+#version 450 core
+#define GAZE_PLANET
+#include "planet_lookup.glsl"
+layout(local_size_x=8,local_size_y=8) in;
+layout(binding=0) uniform sampler3D vapor;
+layout(binding=1) uniform sampler2D previousCloud;
+layout(binding=0,rgba16f) writeonly uniform image2D skyField;
+layout(binding=1,r16f) writeonly uniform image2D groundField;
+layout(binding=2,rgba16f) writeonly uniform image2D cloudDiffuse;
+layout(location=0) uniform vec3 observer;
+layout(location=1) uniform vec3 source;
+layout(location=2) uniform vec4 weather; // coverage, optical scale, wind speed, seconds
+layout(location=3) uniform vec4 oldEye; // km, delta seconds
+layout(location=4) uniform vec4 control; // steps, history, frame, shadow pass
+layout(location=5) uniform vec2 groundOrigin;
+const float cloudLow=1.1,cloudHigh=2.65;
+const vec2 wind=vec2(.018,-.007);
+const float pi=3.14159265359;
+float field(vec3 p,float scale) {
+    return textureLod(vapor,scale*p/64.,0.).x;
+}
+float cloudDensity(vec3 p,bool detailed) {
+    float h=(p.y-cloudLow)/(cloudHigh-cloudLow);
+    if(h<=0. || h>=1.)return 0.;
+    p.xz-=wind*weather.z*weather.w;
+    float cover=clamp(weather.x+.24*(field(vec3(p.x*.34,5.64,p.z*.34),1.)-.5),0.,1.);
+    float body=smoothstep(.0,.13,h)*(1.-smoothstep(.38+.38*cover,1.,h));
+    p.y*=1.24;
+    p.xz+=h*vec2(.22,-.13);
+    float n=.54*field(p,1.24)+.28*field(p,2.77)+.18*field(p,6.21);
+    float erosion=detailed?.095*(field(p,14.)-.5)+.047*(field(p,31.)-.5):0.;
+    float edge=.705-.45*cover;
+    return body*smoothstep(edge,edge+.18,n+erosion)*weather.y;
+}
+float shadow(vec2 ground) {
+    if(source.y<=.012)return 1.;
+    float lengthKm=(cloudHigh-cloudLow)/(16.*source.y);
+    float tau=0.;
+    for(int i=0;i<16;++i) {
+        float h=mix(cloudLow,cloudHigh,(float(i)+.5)/16.);
+        vec3 p=vec3(ground.x,0,ground.y)+source*(h/source.y);
+        tau+=cloudDensity(p,false)*lengthKm*5.2;
+        if(tau>7.)break;
+    }
+    return exp(-tau);
+}
+vec2 lookup(vec3 d) {
+    return vec2(atan(d.x,-d.z)*.15915494+.5,sqrt(max(d.y,0.)));
+}
+float phase(float mu,float g) {
+    return .07957747*(1.-g*g)/pow(max(.00001,1.+g*g-2.*g*mu),1.5);
+}
+void main() {
+    ivec2 id=ivec2(gl_GlobalInvocationID.xy);
+    if(control.w>1.5) {
+        // Integrate the current dome into an irradiance field indexed by
+        // normal azimuth and elevation, including back-facing slopes.
+        vec2 st=(vec2(id)+.5)/vec2(imageSize(cloudDiffuse));
+        float angle=(st.x-.5)*2.*pi,y=st.y*2.-1.,r=sqrt(1.-y*y);
+        vec3 n=vec3(sin(angle)*r,y,-cos(angle)*r),sum=vec3(0);
+        for(int i=0;i<192;i++) {
+            float mu=(float(i)+.5)/96.-1.;
+            float a=float(i)*2.39996323;
+            vec3 d=vec3(sin(a)*sqrt(1.-mu*mu),mu,-cos(a)*sqrt(1.-mu*mu));
+            vec3 L=skyRadiance(d,source);
+            if(mu>0.) {
+                vec4 cloud=textureLod(previousCloud,lookup(d),0.);
+                L=cloud.rgb+L*cloud.a;
+            } else L*=1.-.75*weather.x;
+            sum+=L*max(0.,dot(n,d));
+        }
+        imageStore(cloudDiffuse,id,vec4(sum*(4./192.),1.));
+        return;
+    }
+    if(control.w>0.) {
+        ivec2 size=imageSize(groundField);
+        if(any(greaterThanEqual(id,size)))return;
+        vec2 ground=groundOrigin+((vec2(id)+.5)/vec2(size)-.5)*5.12;
+        imageStore(groundField,id,vec4(shadow(ground)));
+        return;
+    }
+    ivec2 size=imageSize(skyField);
+    if(any(greaterThanEqual(id,size)))return;
+    vec2 uv=(vec2(id)+.5)/vec2(size);
+    float mu=uv.y*uv.y,az=(uv.x-.5)*2.*pi;
+    vec3 d=vec3(sin(az)*sqrt(1.-mu*mu),mu,-cos(az)*sqrt(1.-mu*mu));
+    float a=max(0.,(cloudLow-observer.y)/mu);
+    float b=min(48.,(cloudHigh-observer.y)/mu);
+    if(b<=a) {imageStore(skyField,id,vec4(0,0,0,1));return;}
+    float dl=(b-a)/control.x;
+    float jitter=fract(dot(vec2(id),vec2(.75487767,.56984029))+control.z*.618034);
+    vec3 L=vec3(0);
+    float T=1.,moment=0.;
+    vec3 direct=planetState.z*beamTr(1.9,source.y);
+    float cosine=dot(d,source);
+    float lobe=.78*phase(cosine,.69)+.22*phase(cosine,-.26);
+    vec3 diffuse=diffuseSky(vec3(0.,1.,0.),source);
+    for(int i=0;i<int(control.x);++i) {
+        float t=a+(float(i)+.22+.56*jitter)*dl;
+        vec3 p=observer+d*t;
+        float rho=cloudDensity(p,true);
+        if(rho<.0005)continue;
+        float tau=0.;
+        // Four expanding intervals along the light path through the same medium.
+        float prev=0.;
+        for(int j=1;j<=4;j++) {
+            float end=.086*float(j*j);
+            tau+=cloudDensity(p+source*(.5*(prev+end)),false)*(end-prev)*5.2;
+            prev=end;
+        }
+        float h=clamp((p.y-cloudLow)/(cloudHigh-cloudLow),0.,1.);
+        vec3 incoming=direct*(lobe*exp(-tau)+.035*exp(-.35*tau))+
+                      diffuse*mix(.28,1.15,h);
+        // Approximate the diffuse flux transmitted through an optically
+        // thick scattering slab using its reduced optical depth.
+        float reduced=.31*5.2*weather.y*(cloudHigh-cloudLow)*weather.x;
+        vec3 flux=direct*max(0.,source.y)*.31831/(1.+.75*reduced);
+        incoming+=flux*.6*(1.-exp(-.65*tau));
+        float attenuation=exp(-rho*dl*5.2);
+        float weight=T*(1.-attenuation);
+        L+=incoming*(.995*weight);
+        moment+=t*weight;
+        T*=attenuation;
+        if(T<.005)break;
+    }
+    float distanceKm=moment/max(.0001,1.-T);
+    vec3 tr=exp(-vec3(.0102,.018,.0375)*distanceKm);
+    L=L*tr+skyRadiance(d,source)*(1.-tr)*(1.-T);
+    vec4 result=vec4(L,T);
+    if(control.y>0. && T<.999) {
+        vec3 oldPos=observer+d*distanceKm;
+        oldPos.xz-=wind*weather.z*oldEye.w;
+        vec3 back=normalize(oldPos-oldEye.xyz);
+        if(back.y>0.) {
+            vec4 past=textureLod(previousCloud,lookup(back),0.);
+            float stable=1.-smoothstep(.025,.19,abs(past.a-T));
+            vec3 band=.22*L+vec3(.001);
+            past.rgb=clamp(past.rgb,L-band,L+band);
+            result=mix(result,past,.78*stable);
+        }
+    }
+    imageStore(skyField,id,result);
+}

@@ -1,0 +1,776 @@
+{
+  "actors": [
+    {
+      "enabled": true,
+      "id": 1,
+      "name": "Shore",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 2,
+      "name": "Ridgeline",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 1,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 3,
+      "name": "Lake",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 2,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 4,
+      "name": "Granite 1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 3,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 5,
+      "name": "Granite 2",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 4,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 6,
+      "name": "Granite 3",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 5,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 7,
+      "name": "Granite 4",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 6,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 8,
+      "name": "Granite 5 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 7,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 9,
+      "name": "Granite 6 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 8,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 10,
+      "name": "Granite 7 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 9,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 11,
+      "name": "Granite 8 / small",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 10,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 12,
+      "name": "Silver fir 0",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 11,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 13,
+      "name": "Silver fir 1",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 12,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 14,
+      "name": "Silver fir 2",
+      "parent": 0,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 13,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 15,
+      "name": "Fjord lodge",
+      "parent": 0,
+      "pivot": [
+        6.0,
+        0.0,
+        -10.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 14,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          0.0,
+          -10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "enabled": true,
+      "id": 16,
+      "name": "Timber jetty",
+      "parent": 0,
+      "pivot": [
+        1.0,
+        0.0,
+        -1.0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 15,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          1.0,
+          0.0,
+          -1.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "cues": [
+    {
+      "duration": 2.5,
+      "event": "opening",
+      "text": "SOLIS  /  THE FJORD",
+      "time": 0.6499999761581421
+    },
+    {
+      "duration": 3.0,
+      "event": "pier",
+      "text": "Follow the lights along the pier.",
+      "time": 4.0
+    },
+    {
+      "duration": 2.799999952316284,
+      "event": "dusk",
+      "text": "Last light on the water.",
+      "time": 8.0
+    }
+  ],
+  "duration": 12.0,
+  "format": 2,
+  "fps": 24,
+  "motion": [],
+  "script": "-- A soft fade and subtle breathing movement, evaluated in seconds.\nfunction on_start()\n    log(\"Director ready\")\nend\n\nfunction on_event(tag, time)\n    log(tag)\nend\n\nfunction on_frame(t, dt, duration)\n    grade(\"fade\", math.max(0, 1 - t / 0.55, 1 - (duration - t) / 0.8))\n    grade(\"saturation\", 1.04 + 0.025 * math.sin(t))\n    offset_camera(0, 0.022 * math.sin(1.7 * t), 0)\nend\n",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          -6.0,
+          9.0,
+          25.0
+        ],
+        "fov": 42.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          -0.5,
+          4.199999809265137,
+          -13.0
+        ]
+      },
+      "ease": 1,
+      "label": "Establishing",
+      "time": 0.0
+    },
+    {
+      "camera": {
+        "eye": [
+          -4.0,
+          5.0,
+          19.0
+        ],
+        "fov": 39.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          2.0,
+          3.799999952316284,
+          -11.0
+        ]
+      },
+      "ease": 2,
+      "label": "Reach shore",
+      "time": 3.799999952316284
+    },
+    {
+      "camera": {
+        "eye": [
+          -8.0,
+          2.299999952316284,
+          6.0
+        ],
+        "fov": 39.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          5.400000095367432,
+          3.630000114440918,
+          -10.0
+        ]
+      },
+      "ease": 1,
+      "label": "Pier",
+      "time": 4.0
+    },
+    {
+      "camera": {
+        "eye": [
+          -5.300000190734863,
+          1.7999999523162842,
+          3.0
+        ],
+        "fov": 42.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          6.0,
+          3.0,
+          -10.0
+        ]
+      },
+      "ease": 2,
+      "label": "Approach",
+      "time": 7.800000190734863
+    },
+    {
+      "camera": {
+        "eye": [
+          0.0,
+          2.0999999046325684,
+          18.0
+        ],
+        "fov": 44.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          -1.0,
+          3.549999952316284,
+          -10.0
+        ]
+      },
+      "ease": 1,
+      "label": "Golden hour",
+      "time": 8.0
+    },
+    {
+      "camera": {
+        "eye": [
+          1.7999999523162842,
+          2.5999999046325684,
+          16.0
+        ],
+        "fov": 43.0,
+        "grade": {
+          "bars": 0.12600000202655792,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.17000000178813934
+        },
+        "target": [
+          1.0,
+          3.450000047683716,
+          -10.0
+        ]
+      },
+      "ease": 1,
+      "label": "Fade out",
+      "time": 12.0
+    }
+  ],
+  "title": "Solis Fjord"
+}

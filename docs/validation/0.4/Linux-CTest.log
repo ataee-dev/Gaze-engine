@@ -1,0 +1,250 @@
+Start testing: Dec 26 15:27 +0330
+----------------------------------------------------------
+1/14 Testing: capture
+1/14 Test: capture
+Command: "/tmp/build/solis" "--capture" "/tmp/build/test.png" "--size" "480" "270" "--balanced"
+Directory: /workspace/Gaze-engine
+"capture" start time: Dec 26 15:27 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 22.2916 s
+Saved "/tmp/build/test.png"
+<end of output>
+Test time =  26.87 sec
+----------------------------------------------------------
+Test Pass Reason:
+Required regular expression found. Regex=[Saved]
+"capture" end time: Dec 26 15:28 +0330
+"capture" time elapsed: 00:00:26
+----------------------------------------------------------
+
+2/14 Testing: visibility
+2/14 Test: visibility
+Command: "/tmp/buildtools/cmake/data/bin/cmake" "-DAPP=/tmp/build/solis" "-DOUTPUT=/tmp/build" "-P" "/workspace/Gaze-engine/tests/compare.cmake"
+Directory: /workspace/Gaze-engine
+"visibility" start time: Dec 26 15:28 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 11.4849 s
+Saved "/tmp/build/visible.png"
+
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 13596/13596 instances, 1350763 triangles. All passes (cold): 17.8074 s
+Saved "/tmp/build/all.png"
+
+Identical PNGs with and without frustum culling
+<end of output>
+Test time =  48.79 sec
+----------------------------------------------------------
+Test Passed.
+"visibility" end time: Dec 26 15:28 +0330
+"visibility" time elapsed: 00:00:48
+----------------------------------------------------------
+
+3/14 Testing: invalid_view
+3/14 Test: invalid_view
+Command: "/tmp/build/solis" "--view" "0"
+Directory: /tmp/build
+"invalid_view" start time: Dec 26 15:28 +0330
+Output:
+----------------------------------------------------------
+Solis: Use sizes 64..8192, views 1..3
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"invalid_view" end time: Dec 26 15:28 +0330
+"invalid_view" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/14 Testing: graphics-data
+4/14 Test: graphics-data
+Command: "/tmp/build/graphics-tests"
+Directory: /tmp/build
+"graphics-data" start time: Dec 26 15:28 +0330
+Output:
+----------------------------------------------------------
+Graphics tests passed
+<end of output>
+Test time =   0.16 sec
+----------------------------------------------------------
+Test Passed.
+"graphics-data" end time: Dec 26 15:28 +0330
+"graphics-data" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/14 Testing: cascades
+5/14 Test: cascades
+Command: "/tmp/build/solis" "--capture" "/tmp/build/cascades.png" "--size" "384" "216" "--quality" "ultra"
+Directory: /workspace/Gaze-engine
+"cascades" start time: Dec 26 15:28 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 60.7274 s
+Saved "/tmp/build/cascades.png"
+<end of output>
+Test time =  74.94 sec
+----------------------------------------------------------
+Test Passed.
+"cascades" end time: Dec 26 15:30 +0330
+"cascades" time elapsed: 00:01:14
+----------------------------------------------------------
+
+6/14 Testing: player
+6/14 Test: player
+Command: "/tmp/build/GazeEngine" "--quality" "low" "--capture" "/tmp/build/player.png"
+Directory: /workspace/Gaze-engine
+"player" start time: Dec 26 15:30 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+<end of output>
+Test time =  56.48 sec
+----------------------------------------------------------
+Test Passed.
+"player" end time: Dec 26 15:31 +0330
+"player" time elapsed: 00:00:56
+----------------------------------------------------------
+
+7/14 Testing: studio-runtime
+7/14 Test: studio-runtime
+Command: "/tmp/build/studio/gaze-tests" "/tmp/build/plugins/halation.so" "/tmp/build"
+Directory: /workspace/Gaze-engine
+"studio-runtime" start time: Dec 26 15:31 +0330
+Output:
+----------------------------------------------------------
+Runtime passed
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"studio-runtime" end time: Dec 26 15:31 +0330
+"studio-runtime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/14 Testing: studio-ui
+8/14 Test: studio-ui
+Command: "/tmp/build/gaze-studio" "--ui-shot" "/tmp/build/editor.png" "--size" "1280" "800"
+Directory: /workspace/Gaze-engine
+"studio-ui" start time: Dec 26 15:31 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+<end of output>
+Test time =  25.73 sec
+----------------------------------------------------------
+Test Passed.
+"studio-ui" end time: Dec 26 15:31 +0330
+"studio-ui" time elapsed: 00:00:25
+----------------------------------------------------------
+
+9/14 Testing: cinematic-export
+9/14 Test: cinematic-export
+Command: "/tmp/buildtools/cmake/data/bin/cmake" "-DAPP=/tmp/build/gaze-studio" "-DPLUGIN=/tmp/build/plugins/halation.so" "-DOUTPUT=/tmp/build" "-P" "/workspace/Gaze-engine/tests/Export.cmake"
+Directory: /workspace/Gaze-engine
+"cinematic-export" start time: Dec 26 15:31 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+1/2
+2/2
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+<end of output>
+Test time =  71.43 sec
+----------------------------------------------------------
+Test Passed.
+"cinematic-export" end time: Dec 26 15:32 +0330
+"cinematic-export" time elapsed: 00:01:11
+----------------------------------------------------------
+
+10/14 Testing: vehicle-and-water
+10/14 Test: vehicle-and-water
+Command: "/tmp/build/drive/test-pass"
+Directory: /workspace/Gaze-engine
+"vehicle-and-water" start time: Dec 26 15:32 +0330
+Output:
+----------------------------------------------------------
+Stopping distance 11.3216 m
+Lap 8 sectors, 71.0464 seconds, penalty 0
+Stopping distance 14.3318 m
+Lap 8 sectors, 79.8692 seconds, penalty 0
+Stopping distance 19.6708 m
+Lap 8 sectors, 96.7234 seconds, penalty 0
+<end of output>
+Test time =   5.37 sec
+----------------------------------------------------------
+Test Passed.
+"vehicle-and-water" end time: Dec 26 15:32 +0330
+"vehicle-and-water" time elapsed: 00:00:05
+----------------------------------------------------------
+
+11/14 Testing: engine-audio
+11/14 Test: engine-audio
+Command: "/tmp/buildtools/cmake/data/bin/cmake" "-DAPP=/tmp/build/vesper" "-DOUTPUT=/tmp/build" "-P" "/workspace/Gaze-engine/tests/Sound.cmake"
+Directory: /workspace/Gaze-engine
+"engine-audio" start time: Dec 26 15:32 +0330
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"engine-audio" end time: Dec 26 15:32 +0330
+"engine-audio" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/14 Testing: storm-render
+12/14 Test: storm-render
+Command: "/tmp/build/vesper" "--weather" "rain" "--seconds" "3" "--demo" "--capture" "/tmp/build/storm.png" "--size" "640" "360"
+Directory: /workspace/Gaze-engine
+"storm-render" start time: Dec 26 15:32 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Frame 1 of 1   636402 triangles   28.9239 m
+<end of output>
+Test time =  34.65 sec
+----------------------------------------------------------
+Test Passed.
+"storm-render" end time: Dec 26 15:33 +0330
+"storm-render" time elapsed: 00:00:34
+----------------------------------------------------------
+
+13/14 Testing: physics-world
+13/14 Test: physics-world
+Command: "/tmp/build/physics/physics-tests"
+Directory: /tmp/build/physics
+"physics-world" start time: Dec 26 15:33 +0330
+Output:
+----------------------------------------------------------
+Physics passed
+<end of output>
+Test time =   0.34 sec
+----------------------------------------------------------
+Test Passed.
+"physics-world" end time: Dec 26 15:33 +0330
+"physics-world" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/14 Testing: physics-impact
+14/14 Test: physics-impact
+Command: "/tmp/build/PhysicsDemo" "--seconds" ".71" "--quality" "high" "--size" "384" "216" "--capture" "/tmp/build/impact.png"
+Directory: /workspace/Gaze-engine
+"physics-impact" start time: Dec 26 15:33 +0330
+Output:
+----------------------------------------------------------
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2 crates fractured, 121 moving parts and bodies
+<end of output>
+Test time =  13.79 sec
+----------------------------------------------------------
+Test Pass Reason:
+Required regular expression found. Regex=[[1-9][0-9]* crates fractured]
+"physics-impact" end time: Dec 26 15:33 +0330
+"physics-impact" time elapsed: 00:00:13
+----------------------------------------------------------
+
+End testing: Dec 26 15:33 +0330

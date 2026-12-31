@@ -1,0 +1,289 @@
+{
+  "actors": [
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 1,
+      "name": "Aerofoil",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "baseMap": "",
+  "blank": true,
+  "cues": [],
+  "duration": 300,
+  "effects": [
+    {
+      "burst": false,
+      "color": [
+        6.0,
+        1.7999999523162842,
+        0.30000001192092896
+      ],
+      "enabled": true,
+      "endColor": [
+        0.1,
+        0.08,
+        1.3
+      ],
+      "gravity": [
+        0,
+        -1,
+        0
+      ],
+      "life": 0.85,
+      "name": "Plasma",
+      "origin": [
+        0,
+        -0.45,
+        0
+      ],
+      "parent": 0,
+      "rate": 240,
+      "seed": 1,
+      "size": 0.035,
+      "spread": 0.32,
+      "start": 0.0,
+      "stretch": 4,
+      "velocity": [
+        0,
+        -0.65,
+        -2
+      ]
+    }
+  ],
+  "format": 2,
+  "fps": 24,
+  "materials": [],
+  "models": [
+    {
+      "clip": 0,
+      "file": "../../tests/assets/wing/wing.gltf",
+      "loop": true,
+      "speed": 1.0,
+      "start": 0.0
+    }
+  ],
+  "motion": [],
+  "script": "-- Arrow keys or WASD move the rig. Space changes the exhaust and clip speed.\nlocal x,y,rig\nfunction on_start()\n    x,y=0,0\n    rig=find_actor(\"Aerofoil\")\nend\nlocal function axis(plus,altPlus,minus,altMinus)\n    return ((key_down(plus) or key_down(altPlus)) and 1 or 0)\n          -((key_down(minus) or key_down(altMinus)) and 1 or 0)\nend\nfunction on_frame(t,dt,duration)\n    local horizontal=axis(68,262,65,263)\n    local vertical=axis(87,265,83,264)\n    local boost=key_down(32)\n    local step=math.min(dt,.1)*(boost and 4 or 2)\n    x=math.max(-1.6,math.min(1.6,x+step*horizontal))\n    y=math.max(-.8,math.min(.8,y+step*vertical))\n    local altitude=y+.14*math.sin(2*t)\n    if rig then\n        move(rig,x,altitude,0)\n        rotate(rig,0,10*math.sin(t),-horizontal*13)\n    end\n    emitter(1,true,x,altitude-.45,0)\n    if boost then fx_color(1,8,2,.25) else fx_color(1,.15,3,7) end\n    play_clip(1,1,boost and 2 or 1)\nend\n",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.6,
+          1.85,
+          5.5
+        ],
+        "fov": 43,
+        "grade": {
+          "bars": 0.0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.0
+        },
+        "graphics": {
+          "antialias": 0,
+          "ao": 0.6499999761581421,
+          "aoDebug": 0,
+          "aoHistory": true,
+          "aoSpecular": true,
+          "areaSamples": 4,
+          "bakedLighting": true,
+          "bloomDebug": false,
+          "bloomStretch": 1.0,
+          "bloomThreshold": 1.0,
+          "boxProjection": true,
+          "cloudCover": 0.550000011920929,
+          "cloudHistory": true,
+          "cloudShadows": true,
+          "clouds": 1.0,
+          "clusterDebug": false,
+          "clustered": true,
+          "contactDebug": false,
+          "contactDistance": 0.36000001430511475,
+          "contactShadows": false,
+          "contrast": 1.0,
+          "decalDebug": 0,
+          "decals": true,
+          "depthOfField": false,
+          "diffusion": true,
+          "directLights": true,
+          "environmentYaw": 0.0,
+          "fabric": true,
+          "filteredIBL": false,
+          "flakes": true,
+          "fogAnisotropy": 0.5299999713897705,
+          "fogDebug": 0,
+          "fogDensity": 0.012000000104308128,
+          "fogShadows": true,
+          "fogTemporal": true,
+          "fogVolumes": true,
+          "geometryDebug": 0,
+          "heightLimit": 3,
+          "heightShadows": true,
+          "horizonAO": false,
+          "hybridRoad": false,
+          "indirectDiffuse": true,
+          "interfaceWater": {
+            "caustics": true,
+            "debug": 0,
+            "enabled": false,
+            "extinction": [
+              0.4699999988079071,
+              0.13500000536441803,
+              0.0729999989271164
+            ],
+            "foam": true,
+            "ior": 1.3329999446868896,
+            "level": 0.0,
+            "scattering": [
+              0.012000000104308128,
+              0.16699999570846558,
+              0.20999999344348907
+            ],
+            "waveMode": 0,
+            "waves": 0.3499999940395355,
+            "windHeading": -0.5,
+            "windSpeed": 10.0
+          },
+          "layeredCoat": true,
+          "lensBloom": false,
+          "lensDebug": 0,
+          "localReflections": true,
+          "localShadows": false,
+          "meshError": 1.5,
+          "metering": {
+            "aperture": 4.0,
+            "fall": 3.5,
+            "hdr": false,
+            "iso": 100.0,
+            "local": 0.0,
+            "look": 0,
+            "mode": 0,
+            "peak": 1000.0,
+            "rise": 1.600000023841858,
+            "shutter": 0.00800000037997961,
+            "white": 203.0
+          },
+          "motionBlur": false,
+          "multipleScattering": false,
+          "physicalSky": false,
+          "planarRoad": true,
+          "precipitation": {
+            "enabled": false,
+            "impacts": true,
+            "lighting": true,
+            "particles": true,
+            "temperature": 4.0
+          },
+          "probeDebug": false,
+          "probeGI": true,
+          "quality": -1,
+          "radius": 0.7200000286102295,
+          "rayDenoise": true,
+          "rayReflections": false,
+          "reflectionDebug": false,
+          "reflectionHistory": true,
+          "renderScale": 0.6669999957084656,
+          "roadDebug": false,
+          "screenGI": false,
+          "screenReflections": false,
+          "sensorHeight": 24.0,
+          "shadowDebug": false,
+          "sharpen": 0.11999999731779099,
+          "shutterAngle": 180.0,
+          "softLocalShadows": true,
+          "streamGeometry": true,
+          "streamTextures": true,
+          "sunDepthBias": 0.14000000059604645,
+          "sunFilter": 0,
+          "sunNormalBias": 0.41999998688697815,
+          "sunRadius": 0.004650000017136335,
+          "taa": true,
+          "temporalDebug": 0,
+          "terrainDebug": 0,
+          "terrainHeights": true,
+          "terrainRange": 24.0,
+          "terrainTriplanar": true,
+          "tileAnisotropy": 4,
+          "tileDebug": 0,
+          "transmission": false,
+          "transparencyLayers": 0,
+          "vegetation": true,
+          "vignette": 0.6000000238418579,
+          "volumetricClouds": false,
+          "volumetricFog": false,
+          "water": 1.0,
+          "wind": 1.0
+        },
+        "sky": {
+          "cover": 0.0,
+          "fog": 0.0,
+          "hour": 16.5,
+          "rain": 0.0,
+          "snow": 0.0,
+          "wet": 0.0
+        },
+        "target": [
+          0,
+          -0.15,
+          0
+        ]
+      },
+      "ease": 1,
+      "label": "Main",
+      "time": 0.0
+    }
+  ],
+  "title": "Aerofoil"
+}

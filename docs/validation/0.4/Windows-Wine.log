@@ -1,0 +1,13 @@
+Physics passed
+Graphics tests passed
+Runtime passed
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 4.92707 s
+Saved "Z:\\workspace\\v04\\evidence\\Wine\\Solis.png"
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+Frame 1 of 1   772434 triangles   28.9239 m
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2 crates fractured, 121 moving parts and bodies
+Completed

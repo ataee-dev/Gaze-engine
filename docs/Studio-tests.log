@@ -1,0 +1,74 @@
+UpdateCTestConfiguration  from :/workspace/Gaze-engine/build/DartConfiguration.tcl
+Parse Config file:/workspace/Gaze-engine/build/DartConfiguration.tcl
+Test project /workspace/Gaze-engine/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: capture
+
+1: Test command: /workspace/Gaze-engine/build/solis "--capture" "/workspace/Gaze-engine/build/test.png" "--size" "480" "270" "--balanced"
+1: Working Directory: /workspace/Gaze-engine
+1: Test timeout computed to be: 1500
+1: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+1: Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 0.817994 s
+1: Saved "/workspace/Gaze-engine/build/test.png"
+1/6 Test #1: capture ..........................   Passed    2.01 sec
+test 2
+    Start 2: visibility
+
+2: Test command: /workspace/scratch/deps/cmake/data/bin/cmake "-DAPP=/workspace/Gaze-engine/build/solis" "-DOUTPUT=/workspace/Gaze-engine/build" "-P" "/workspace/Gaze-engine/tests/compare.cmake"
+2: Working Directory: /workspace/Gaze-engine
+2: Test timeout computed to be: 1500
+2: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2: Main pass: 22 draws, 3420/13596 instances, 928667 triangles. All passes (cold): 0.7475 s
+2: Saved "/workspace/Gaze-engine/build/visible.png"
+2: 
+2: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+2: Main pass: 22 draws, 13596/13596 instances, 1350763 triangles. All passes (cold): 0.76999 s
+2: Saved "/workspace/Gaze-engine/build/all.png"
+2: 
+2: Identical PNGs with and without frustum culling
+2/6 Test #2: visibility .......................   Passed    3.91 sec
+test 3
+    Start 3: invalid_view
+
+3: Test command: /workspace/Gaze-engine/build/solis "--view" "0"
+3: Working Directory: /workspace/Gaze-engine/build
+3: Test timeout computed to be: 1500
+3: Solis: Use sizes 64..8192, views 1..3
+3/6 Test #3: invalid_view .....................   Passed    0.00 sec
+test 4
+    Start 4: studio-runtime
+
+4: Test command: /workspace/Gaze-engine/build/studio/gaze-tests "/workspace/Gaze-engine/build/plugins/halation.so" "/workspace/Gaze-engine/build"
+4: Working Directory: /workspace/Gaze-engine
+4: Test timeout computed to be: 1500
+4: Runtime passed
+4/6 Test #4: studio-runtime ...................   Passed    0.00 sec
+test 5
+    Start 5: studio-ui
+
+5: Test command: /workspace/Gaze-engine/build/gaze-studio "--ui-shot" "/workspace/Gaze-engine/build/editor.png" "--size" "1280" "800"
+5: Working Directory: /workspace/Gaze-engine
+5: Test timeout computed to be: 1500
+5: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+5/6 Test #5: studio-ui ........................   Passed    2.44 sec
+test 6
+    Start 6: cinematic-export
+
+6: Test command: /workspace/scratch/deps/cmake/data/bin/cmake "-DAPP=/workspace/Gaze-engine/build/gaze-studio" "-DPLUGIN=/workspace/Gaze-engine/build/plugins/halation.so" "-DOUTPUT=/workspace/Gaze-engine/build" "-P" "/workspace/Gaze-engine/tests/Export.cmake"
+6: Working Directory: /workspace/Gaze-engine
+6: Test timeout computed to be: 1500
+6: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+6: 1/2
+6: 2/2
+6: llvmpipe (LLVM 19.1.7, 256 bits) | 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1
+6/6 Test #6: cinematic-export .................   Passed    3.41 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  11.78 sec

@@ -1,0 +1,4 @@
+76fa958 P5 Record flight, weather, mixer, archive and landing results against 751e9e9
+751e9e9 P5 Build interactive Coastal Skies flight, editable airframe, weather, audio, HUD and landing tests
+3531780 S05 Add continuous, filtered stereo layers with room tails, pointer axes and scriptable weather quality
+03a4d2e V06 Document the preview, rerun all regressions and verify fresh-process flight training results

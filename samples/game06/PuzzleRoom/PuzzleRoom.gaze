@@ -1,0 +1,9827 @@
+{
+  "actors": [
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 1,
+      "name": "Deck",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.1511,
+        0.2271,
+        0.2508
+      ],
+      "transform": {
+        "position": [
+          0,
+          -0.17,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          12,
+          0.32,
+          30
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 2,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 3,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 4,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 5,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 6,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 7,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 8,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 9,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 10,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 11,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 12,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 13,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 14,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 15,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 16,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -4,
+          0.0,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 17,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 18,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 19,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 20,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 21,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 22,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 23,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 24,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 25,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 26,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 27,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 28,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 29,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 30,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 31,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          -2,
+          0.0,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 32,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 33,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 34,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 35,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 36,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 37,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 38,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 39,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 40,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 41,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 42,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 43,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 44,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 45,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 46,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.0,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 47,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 48,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 49,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 50,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 51,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 52,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 53,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 54,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 55,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 56,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 57,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 58,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 59,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 60,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 61,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          2,
+          0.0,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 62,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 63,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 64,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 65,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 66,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 67,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 68,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 69,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 70,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          -2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 71,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 72,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 73,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 74,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 75,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 76,
+      "name": "Panel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3787,
+        0.4704,
+        0.4878
+      ],
+      "transform": {
+        "position": [
+          4,
+          0.0,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.98,
+          0.02,
+          1.98
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 77,
+      "name": "Wall",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7012,
+        0.7893,
+        0.7742
+      ],
+      "transform": {
+        "position": [
+          -5.7,
+          1.9,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.42,
+          4,
+          30
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 78,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 79,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 80,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 81,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 82,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 83,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 84,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 85,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 86,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 87,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 88,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 89,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 90,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 91,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 92,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 93,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 94,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 95,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 96,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 97,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 98,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 99,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 100,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 101,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 102,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 103,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -16.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 104,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -16.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 105,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          -5.38,
+          1.95,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 106,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          3.54,
+          -19.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 107,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          -5.29,
+          0.75,
+          -19.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 108,
+      "name": "Wall",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7012,
+        0.7893,
+        0.7742
+      ],
+      "transform": {
+        "position": [
+          5.7,
+          1.9,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.42,
+          4,
+          30
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 109,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 110,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 111,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 112,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 113,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 114,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 115,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 116,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 117,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 118,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 119,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 120,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 121,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 122,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 123,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -4.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 124,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 125,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 126,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 127,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 128,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 129,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 130,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 131,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 132,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 133,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 134,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -16.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 135,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -16.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 136,
+      "name": "Frame",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.06,
+        0.0846
+      ],
+      "transform": {
+        "position": [
+          5.38,
+          1.95,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.24,
+          4,
+          0.32
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 137,
+      "name": "Skylight",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.5,
+        2.5,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          3.54,
+          -19.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.34,
+          0.18,
+          2.38
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 138,
+      "name": "Bumper",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0033,
+        0.2716,
+        0.325
+      ],
+      "transform": {
+        "position": [
+          5.29,
+          0.75,
+          -19.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          0.45,
+          2.7
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 139,
+      "name": "Back",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6456,
+        0.7372,
+        0.7299
+      ],
+      "transform": {
+        "position": [
+          0,
+          2,
+          10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          11,
+          4,
+          0.3
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 140,
+      "name": "Bulkhead",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6592,
+        0.7372,
+        0.7227
+      ],
+      "transform": {
+        "position": [
+          -3.58,
+          2,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.35,
+          4,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 141,
+      "name": "Stripe",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0072,
+        0.1701,
+        0.2158
+      ],
+      "transform": {
+        "position": [
+          -3.58,
+          1.23,
+          -3.7199999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.2,
+          0.7,
+          0.08
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 142,
+      "name": "Portal",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0179,
+        0.043,
+        0.0619
+      ],
+      "transform": {
+        "position": [
+          -1.52,
+          1.57,
+          -3.71
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.3,
+          3.14,
+          0.45
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 143,
+      "name": "Edge",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3,
+        1.6,
+        1.2
+      ],
+      "transform": {
+        "position": [
+          -1.45,
+          1.57,
+          -3.4699999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.09,
+          2.8,
+          0.025
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 144,
+      "name": "Bulkhead",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6592,
+        0.7372,
+        0.7227
+      ],
+      "transform": {
+        "position": [
+          3.58,
+          2,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.35,
+          4,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 145,
+      "name": "Stripe",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0072,
+        0.1701,
+        0.2158
+      ],
+      "transform": {
+        "position": [
+          3.58,
+          1.23,
+          -3.7199999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.2,
+          0.7,
+          0.08
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 146,
+      "name": "Portal",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0179,
+        0.043,
+        0.0619
+      ],
+      "transform": {
+        "position": [
+          1.52,
+          1.57,
+          -3.71
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.3,
+          3.14,
+          0.45
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 147,
+      "name": "Edge",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3,
+        1.6,
+        1.2
+      ],
+      "transform": {
+        "position": [
+          1.45,
+          1.57,
+          -3.4699999999999998
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.09,
+          2.8,
+          0.025
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 148,
+      "name": "Lintel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0097,
+        0.043,
+        0.0528
+      ],
+      "transform": {
+        "position": [
+          0,
+          3.5,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.6,
+          0.9,
+          0.6
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 149,
+      "name": "Door1",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0014,
+        0.2195,
+        0.2674
+      ],
+      "transform": {
+        "position": [
+          0,
+          1.5,
+          -4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.84,
+          3,
+          0.4
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": true,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 150,
+      "name": "Plate1",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7969,
+        0.3838,
+        0.0254
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          0.1,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 151,
+      "name": "Switch1",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        0.1304,
+        0.0316
+      ],
+      "transform": {
+        "position": [
+          1.85,
+          1.16,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.45,
+          0.48,
+          0.4
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 152,
+      "name": "Stand",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.0385,
+        0.0658
+      ],
+      "transform": {
+        "position": [
+          1.85,
+          0.54,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          1.1,
+          0.24
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 153,
+      "name": "Cube1",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.8751,
+        0.1511,
+        0.0161
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.51,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 154,
+      "name": "Seal",
+      "parent": 153,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.017,
+        0.0415,
+        0.0677
+      ],
+      "transform": {
+        "position": [
+          0,
+          -0.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          0.095,
+          1.04
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 155,
+      "name": "Seal",
+      "parent": 153,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.017,
+        0.0415,
+        0.0677
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          0.095,
+          1.04
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 156,
+      "name": "Handle",
+      "parent": 153,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7083,
+        0.9658,
+        0.9075
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.4,
+          0.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 157,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 158,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          0.6000000000000001
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 159,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          2.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 160,
+      "name": "Bulkhead",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6592,
+        0.7372,
+        0.7227
+      ],
+      "transform": {
+        "position": [
+          -3.58,
+          2,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.35,
+          4,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 161,
+      "name": "Stripe",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0072,
+        0.1701,
+        0.2158
+      ],
+      "transform": {
+        "position": [
+          -3.58,
+          1.23,
+          -17.72
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.2,
+          0.7,
+          0.08
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 162,
+      "name": "Portal",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0179,
+        0.043,
+        0.0619
+      ],
+      "transform": {
+        "position": [
+          -1.52,
+          1.57,
+          -17.71
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.3,
+          3.14,
+          0.45
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 163,
+      "name": "Edge",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3,
+        1.6,
+        1.2
+      ],
+      "transform": {
+        "position": [
+          -1.45,
+          1.57,
+          -17.47
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.09,
+          2.8,
+          0.025
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 164,
+      "name": "Bulkhead",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.6592,
+        0.7372,
+        0.7227
+      ],
+      "transform": {
+        "position": [
+          3.58,
+          2,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.35,
+          4,
+          0.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 165,
+      "name": "Stripe",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0072,
+        0.1701,
+        0.2158
+      ],
+      "transform": {
+        "position": [
+          3.58,
+          1.23,
+          -17.72
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          4.2,
+          0.7,
+          0.08
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 166,
+      "name": "Portal",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0179,
+        0.043,
+        0.0619
+      ],
+      "transform": {
+        "position": [
+          1.52,
+          1.57,
+          -17.71
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.3,
+          3.14,
+          0.45
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 167,
+      "name": "Edge",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.3,
+        1.6,
+        1.2
+      ],
+      "transform": {
+        "position": [
+          1.45,
+          1.57,
+          -17.47
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.09,
+          2.8,
+          0.025
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 168,
+      "name": "Lintel",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0097,
+        0.043,
+        0.0528
+      ],
+      "transform": {
+        "position": [
+          0,
+          3.5,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          3.6,
+          0.9,
+          0.6
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 169,
+      "name": "Door2",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0014,
+        0.2195,
+        0.2674
+      ],
+      "transform": {
+        "position": [
+          0,
+          1.5,
+          -18
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2.84,
+          3,
+          0.4
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 1,
+        "sensor": true,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 170,
+      "name": "Plate2",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7969,
+        0.3838,
+        0.0254
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.05,
+          -14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          2,
+          0.1,
+          2
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 171,
+      "name": "Switch2",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        1.0,
+        0.1304,
+        0.0316
+      ],
+      "transform": {
+        "position": [
+          1.85,
+          1.16,
+          -17
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.45,
+          0.48,
+          0.4
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 172,
+      "name": "Stand",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0303,
+        0.0385,
+        0.0658
+      ],
+      "transform": {
+        "position": [
+          1.85,
+          0.54,
+          -17
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.26,
+          1.1,
+          0.24
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 3,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 173,
+      "name": "Cube2",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7155,
+        0.3787,
+        0.06
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.51,
+          -9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 174,
+      "name": "Seal",
+      "parent": 173,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.017,
+        0.0415,
+        0.0677
+      ],
+      "transform": {
+        "position": [
+          0,
+          -0.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          0.095,
+          1.04
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 175,
+      "name": "Seal",
+      "parent": 173,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.017,
+        0.0415,
+        0.0677
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.35,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.04,
+          0.095,
+          1.04
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 176,
+      "name": "Handle",
+      "parent": 173,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.7083,
+        0.9658,
+        0.9075
+      ],
+      "transform": {
+        "position": [
+          0,
+          0.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.4,
+          0.12,
+          0.19
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 177,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          -15.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 178,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          -13.4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    },
+    {
+      "collider": {
+        "bounce": 0.20000000298023224,
+        "ccd": false,
+        "damping": 0.05000000074505806,
+        "friction": 0.5799999833106995,
+        "group": 0,
+        "half": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "mask": 255,
+        "mass": 10.0,
+        "mode": 0,
+        "sensor": false,
+        "shape": 0
+      },
+      "enabled": true,
+      "id": 179,
+      "name": "Locker",
+      "parent": 0,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rough": 0.0,
+      "single": false,
+      "source": 0,
+      "tint": [
+        0.0546,
+        0.1975,
+        0.2428
+      ],
+      "transform": {
+        "position": [
+          -4.1,
+          0.7,
+          -11.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1.4,
+          1.4,
+          1.5
+        ]
+      }
+    }
+  ],
+  "baseMap": "",
+  "blank": true,
+  "cues": [],
+  "duration": 3600,
+  "effects": [],
+  "format": 3,
+  "fps": 60,
+  "materials": [],
+  "models": [
+    {
+      "clip": 0,
+      "file": "geometry.gltf",
+      "loop": true,
+      "speed": 1.0,
+      "start": 0.0
+    }
+  ],
+  "motion": [],
+  "script": "local title=\"Puzzle Room\"\nlocal edition=\"01 / 05\"\nlocal limit=185\nlocal state, prior, elapsed, last, s, volume, preset, fa, focus\nlocal floor,sin,cos,abs,min,max=math.floor,math.sin,math.cos,math.abs,math.min,math.max\nlocal function clamp(v,a,b) return max(a,min(b,v)) end\nlocal function distance(x,z,a,b) return math.sqrt((x-a)^2+(z-b)^2) end\nlocal function id(name) return assert(find_actor(name),name) end\nlocal function rect(x,y,w,h,r,g,b,a) panel(x,y,w,h,r,g,b,a or 1) end\nlocal function text(x,y,size,str,r,g,b,width)\n    label(x,y,width or (1255-x),size,r or .94,g or .98,b or 1,1,tostring(str))\nend\nlocal function mint(x,y,size,str) text(x,y,size,str,.32,.94,.79) end\nlocal function ping(pitch,x,y,z)\n    if x then sound(pitch,.17,volume,x,y,z) else sound(pitch,.12,volume) end\nend\nlocal function change(next)\n    if state~=next then state=next;focus=1;log(\"state/\"..state) end\nend\nlocal function save(completed)\n    write_value(\"completed\",completed==true)\n    for k,v in pairs(s) do write_value(\"game.\"..k,v) end\n    write_value(\"ready\",true);write_value(\"elapsed\",elapsed)\n    write_value(\"quality\",preset);write_value(\"volume\",volume);write_value(\"fa\",fa)\n    save_game()\nend\nlocal function finish(win)\n    if state~=\"play\" then return end\n    if win then\n        local best=read_value(\"best\")\n        if not best or elapsed<best then write_value(\"best\",elapsed) end\n        write_value(\"wins\",(read_value(\"wins\") or 0)+1)\n        save(true)\n    end\n    ping(win and 860 or 125)\n    change(win and \"victory\" or \"retry\")\nend\nlocal function hud(goal,info)\n    if state~=\"play\" then return end\n    rect(36,34,550,78,.028,.068,.107,.91)\n    rect(36,34,5,78,.33,.94,.76)\n    mint(61,44,19,edition..\"     /     \"..string.upper(title))\n    text(60,70,26,goal)\n    rect(1057,34,187,78,.028,.068,.107,.91)\n    text(1080,45,19,\"TIME     /    SEC\")\n    mint(1080,68,31,string.format(\"%05.1f\",max(0,limit-elapsed)))\n    rect(36,636,1208,49,.028,.068,.107,.91)\n    text(57,648,22,info)\n    mint(966,648,21,\"K   Save      P   Pause\")\nend\nlocal function center()\n    rect(631,359,18,2,1,1,1);rect(639,351,2,18,1,1,1)\nend\n\nlocal subtitle=\"Restore power to the maintenance lab.\"\nlocal function initial() return {x=0,z=8,yaw=0,room=1,hold=false,placed=false,open=false,timer=0} end\nlocal function update(dt,hit)\n    local gate=s.room==1 and -4 or -18\n    local x,z=s.x,s.z\n    s.yaw=s.yaw+dt*1.9*(axis(\"turnRight\")-axis(\"turnLeft\"))\n    local u,v=axis(\"right\")-axis(\"left\"),axis(\"up\")-axis(\"down\")\n    local speed=dt*4.5/max(1,math.sqrt(u*u+v*v))\n    s.x=clamp(x+(u*cos(s.yaw)+v*sin(s.yaw))*speed,-5,5)\n    s.z=clamp(z+(u*sin(s.yaw)-v*cos(s.yaw))*speed,gate-1,gate+13)\n    if s.x< -3 and s.z<gate+7 and s.z>gate+2 then s.x=x;s.z=z end\n    if not s.open or abs(s.x)>1.1 then s.z=max(gate+.8,s.z) end\n    if hit.interact then\n        if not s.placed and not s.hold and distance(x,z,0,gate+9)<2.2 then\n            s.hold=true;ping(480)\n        elseif s.hold and distance(x,z,0,gate+4)<2 then\n            s.hold=false;s.placed=true;ping(560,0,1,gate+4)\n        elseif s.placed and distance(x,z,1.85,gate+1)<2.45 then\n            s.open=true;s.timer=6;ping(785,1.85,1,gate+1)\n        end\n    end\n    if s.open then\n        s.timer=s.timer-dt\n        if s.room==2 and s.timer<=0 then s.open=false end\n        if s.z<gate-.15 then\n            if s.room==2 then finish(true)\n            else s=initial();s.room=2;s.z=-5.4;save();log(\"scene/RoomB\") end\n        end\n    end\nend\nlocal function render(t)\n    local r=floor(s.room)\n    signal(\"lock\",r-1+(s.open and 1 or 0))\n    local gate=r==1 and -4 or -18\n    if r==2 then move(id(\"Cube1\"),0,.6,0) end\n    local target=id(\"Cube\"..r)\n    if s.hold then move(target,s.x+1.24*sin(s.yaw)+.45,1,s.z-1.24*cos(s.yaw))\n    elseif s.placed then move(target,0,.61,gate+4) end\n    if s.open then tint(id(\"Switch\"..r),.2,2,.4) end\n    if state==\"menu\" or state==\"options\" or state==\"victory\" then camera(-4,3.5,9,1,.6,2,54)\n    else\n        camera(s.x,1.65,s.z,s.x+sin(s.yaw),1.43,s.z-cos(s.yaw),69)\n        center()\n        local task=s.open and (\"Cross the door\"..(r==2 and string.format(\"   %.1fs\",s.timer) or \"\")) or s.placed and \"Use the red switch\" or s.hold and \"Place on the gold plate\" or \"Pick up the orange crate\"\n        hud(\"Room \"..r..\"    /    \"..task,\"WASD    Move       Arrows    Turn       E / Click    Interact\")\n    end\nend\n\nlocal function reset(load)\n    s=initial()\n    elapsed=0\n    if load and read_value(\"ready\") then\n        for k,v in pairs(s) do\n            local old=read_value(\"game.\"..k)\n            if type(old)==type(v) then s[k]=old end\n        end\n        elapsed=read_value(\"elapsed\") or 0\n        -- A completed checkpoint is a result, so do not advance the winning tick again.\n        if read_value(\"completed\")==true then change(\"victory\");return end\n    end\n    change(\"play\");ping(540)\nend\nfunction on_start()\n    state=startup_scene==\"play\" and \"play\" or \"menu\";last={};elapsed=0;s=initial();focus=1\n    preset=read_value(\"quality\") or 1\n    volume=read_value(\"volume\") or .6\n    fa=read_value(\"fa\") or false\nend\nlocal function card()\n    rect(56,85,492,550,.025,.063,.1,.94)\n    rect(56,85,492,5,.31,.92,.78)\n    mint(97,124,21,\"G A Z E     /     PLAY SERIES                   \"..edition)\n    local names={menu=title,pause=\"Paused\",victory=\"Objective clear\",retry=\"Try again\",options=\"Settings\"}\n    local persian={menu=\"شروع بازی\",pause=\"توقف بازی\",victory=\"پیروزی\",retry=\"تلاش دوباره\",options=\"تنظیمات\"}\n    text(94,176,45,fa and persian[state] or names[state])\n    if state==\"options\" then\n        text(97,261,23,\"Q     Quality       \"..({\"Low\",\"Medium\",\"High\",\"Ultra\",\"Cinematic\"})[preset+1])\n        text(97,306,23,\"V     Volume       \"..floor(volume*100+.5)..\"%\")\n        text(97,351,23,\"B     Interact      E  /  Space\")\n        text(97,396,23,\"F     Language    English / فارسی\")\n        mint(97,523,24,\"ENTER     Apply & return\")\n    else\n        local hint=state==\"menu\" and subtitle or string.format(\"Session   %05.1fs       Best   %05.1fs\",elapsed,read_value(\"best\") or 0)\n        text(97,242,22,hint,.66,.79,.85,403)\n        local opts={state==\"pause\" and \"Resume\" or state==\"menu\" and \"Start\" or \"Restart\",\"Load checkpoint\",\"Settings\"}\n        if fa then opts={state==\"pause\" and \"ادامه\" or \"شروع\",\"بارگذاری\",\"تنظیمات\"} end\n        for i=1,3 do\n            local y=320+i*57-57\n            if focus==i then rect(93,y,415,49,.31,.92,.78);text(113,y+11,25,opts[i],.024,.09,.13)\n            else rect(93,y,415,49,.12,.19,.25);text(113,y+11,25,opts[i]) end\n        end\n        text(97,534,20,\"W / S    Select         ENTER    Confirm\",.72,.84,.91)\n        mint(97,574,18,state==\"menu\" and \"O   Settings      L   Load      ESC   Exit\" or \"M    Main menu       R    Restart\")\n    end\nend\nfunction on_frame(t,dt)\n    local hit={}\n    for _,a in ipairs({\"accept\",\"pause\",\"load\",\"reset\",\"interact\",\"camera\",\"settings\",\"quality\",\"volume\",\"menu\",\"save\",\"bind\",\"language\",\"weather\",\"up\",\"down\",\"jump\"}) do\n        local now=action(a);hit[a]=now and not last[a];last[a]=now\n    end\n\n    if state==\"options\" then\n        if hit.quality then preset=(preset+1)%5 end\n        if hit.volume then volume=(floor(volume*5+.5)+1)%6/5;ping(420) end\n        if hit.language then fa=not fa end\n        if hit.bind then bind_key(\"interact\",read_value(\"binding_interact\")==32 and 69 or 32) end\n        if hit.accept or hit.settings then\n            write_value(\"quality\",preset);write_value(\"volume\",volume);write_value(\"fa\",fa);save_game()\n            change(prior)\n        end\n    elseif state==\"play\" then\n        if hit.pause then change(\"pause\")\n        elseif hit.reset then reset(false)\n        elseif hit.save then save();ping(650)\n        else\n            local delta=min(dt,.1)\n            elapsed=elapsed+delta\n            if elapsed>=limit then finish(false) else update(delta,hit) end\n        end\n    else\n        if hit.up or hit.down then focus=1+(focus-1+(hit.down and 1 or -1))%3;ping(370) end\n        if hit.menu then change(\"menu\");s=initial()\n        elseif hit.settings or (hit.accept and focus==3) then prior=state;change(\"options\")\n        elseif hit.load or (hit.accept and focus==2) then reset(true)\n        elseif hit.reset then reset(false)\n        elseif (hit.pause or hit.accept) and state==\"pause\" then change(\"play\")\n        elseif hit.accept then reset(false) end\n    end\n    quality(preset)\n    render(t)\n    if state~=\"play\" then card() end\nend\n",
+  "shots": [
+    {
+      "camera": {
+        "eye": [
+          2.6,
+          1.85,
+          5.5
+        ],
+        "fov": 43,
+        "grade": {
+          "bars": 0.0,
+          "bloom": 1.0,
+          "blur": 0.0,
+          "exposure": 0.0,
+          "fade": 0.0,
+          "focus": 20.0,
+          "saturation": 1.0,
+          "warmth": 0.0
+        },
+        "graphics": {
+          "antialias": 0,
+          "ao": 0.6499999761581421,
+          "aoDebug": 0,
+          "aoHistory": true,
+          "aoSpecular": true,
+          "areaSamples": 4,
+          "bakedLighting": true,
+          "bloomDebug": false,
+          "bloomStretch": 1.0,
+          "bloomThreshold": 1.0,
+          "boxProjection": true,
+          "cloudCover": 0.550000011920929,
+          "cloudHistory": true,
+          "cloudShadows": true,
+          "clouds": 1.0,
+          "clusterDebug": false,
+          "clustered": true,
+          "contactDebug": false,
+          "contactDistance": 0.36000001430511475,
+          "contactShadows": false,
+          "contrast": 1.0,
+          "decalDebug": 0,
+          "decals": true,
+          "depthOfField": false,
+          "diffusion": true,
+          "directLights": true,
+          "environmentYaw": 0.0,
+          "fabric": true,
+          "filteredIBL": false,
+          "flakes": true,
+          "fogAnisotropy": 0.5299999713897705,
+          "fogDebug": 0,
+          "fogDensity": 0.012000000104308128,
+          "fogShadows": true,
+          "fogTemporal": true,
+          "fogVolumes": true,
+          "geometryDebug": 0,
+          "heightLimit": 3,
+          "heightShadows": true,
+          "horizonAO": false,
+          "hybridRoad": false,
+          "indirectDiffuse": true,
+          "interfaceWater": {
+            "caustics": true,
+            "debug": 0,
+            "enabled": false,
+            "extinction": [
+              0.4699999988079071,
+              0.13500000536441803,
+              0.0729999989271164
+            ],
+            "foam": true,
+            "ior": 1.3329999446868896,
+            "level": 0.0,
+            "scattering": [
+              0.012000000104308128,
+              0.16699999570846558,
+              0.20999999344348907
+            ],
+            "waveMode": 0,
+            "waves": 0.3499999940395355,
+            "windHeading": -0.5,
+            "windSpeed": 10.0
+          },
+          "layeredCoat": true,
+          "lensBloom": false,
+          "lensDebug": 0,
+          "localReflections": true,
+          "localShadows": false,
+          "meshError": 1.5,
+          "metering": {
+            "aperture": 4.0,
+            "fall": 3.5,
+            "hdr": false,
+            "iso": 100.0,
+            "local": 0.0,
+            "look": 0,
+            "mode": 0,
+            "peak": 1000.0,
+            "rise": 1.600000023841858,
+            "shutter": 0.00800000037997961,
+            "white": 203.0
+          },
+          "motionBlur": false,
+          "multipleScattering": false,
+          "physicalSky": false,
+          "planarRoad": true,
+          "precipitation": {
+            "enabled": false,
+            "impacts": true,
+            "lighting": true,
+            "particles": true,
+            "temperature": 4.0
+          },
+          "probeDebug": false,
+          "probeGI": true,
+          "quality": -1,
+          "radius": 0.7200000286102295,
+          "rayDenoise": true,
+          "rayReflections": false,
+          "reflectionDebug": false,
+          "reflectionHistory": true,
+          "renderScale": 0.6669999957084656,
+          "roadDebug": false,
+          "screenGI": false,
+          "screenReflections": false,
+          "sensorHeight": 24.0,
+          "shadowDebug": false,
+          "sharpen": 0.11999999731779099,
+          "shutterAngle": 180.0,
+          "softLocalShadows": true,
+          "streamGeometry": true,
+          "streamTextures": true,
+          "sunDepthBias": 0.14000000059604645,
+          "sunFilter": 0,
+          "sunNormalBias": 0.41999998688697815,
+          "sunRadius": 0.004650000017136335,
+          "taa": true,
+          "temporalDebug": 0,
+          "terrainDebug": 0,
+          "terrainHeights": true,
+          "terrainRange": 24.0,
+          "terrainTriplanar": true,
+          "tileAnisotropy": 4,
+          "tileDebug": 0,
+          "transmission": false,
+          "transparencyLayers": 0,
+          "vegetation": true,
+          "vignette": 0.6000000238418579,
+          "volumetricClouds": false,
+          "volumetricFog": false,
+          "water": 1.0,
+          "wind": 1.0
+        },
+        "sky": {
+          "cover": 0.24,
+          "fog": 0.0,
+          "hour": 14.5,
+          "rain": 0.0,
+          "snow": 0.0,
+          "wet": 0.0
+        },
+        "target": [
+          0,
+          -0.15,
+          0
+        ]
+      },
+      "ease": 1,
+      "label": "Main",
+      "time": 0.0
+    }
+  ],
+  "title": "Puzzle Room",
+  "game": {
+    "id": "PuzzleRoom",
+    "version": 1,
+    "fixedStep": true,
+    "actions": {
+      "accept": [
+        257,
+        500
+      ],
+      "interact": [
+        69,
+        400,
+        502
+      ],
+      "pause": [
+        80,
+        507
+      ],
+      "load": [
+        76,
+        503
+      ],
+      "reset": [
+        82,
+        501
+      ],
+      "jump": [
+        32,
+        500
+      ],
+      "up": [
+        87,
+        265,
+        603
+      ],
+      "down": [
+        83,
+        264,
+        602
+      ],
+      "left": [
+        65,
+        601
+      ],
+      "right": [
+        68,
+        600
+      ],
+      "camera": [
+        67,
+        504
+      ],
+      "settings": [
+        79,
+        506
+      ],
+      "menu": [
+        77,
+        505
+      ],
+      "save": [
+        75
+      ],
+      "quality": [
+        81
+      ],
+      "volume": [
+        86
+      ],
+      "bind": [
+        66
+      ],
+      "language": [
+        70
+      ],
+      "weather": [
+        84
+      ],
+      "turnLeft": [
+        263,
+        605
+      ],
+      "turnRight": [
+        262,
+        604
+      ],
+      "brake": [
+        340,
+        509
+      ]
+    },
+    "entities": [
+      {
+        "uuid": "9892a72a-0b54-5d33-8210-71ba29f3b02d",
+        "actor": 149,
+        "components": {
+          "Script": {
+            "module": "slider",
+            "version": 1,
+            "properties": {
+              "z": -4,
+              "stage": 1
+            }
+          }
+        },
+        "prefab": "Door"
+      },
+      {
+        "uuid": "ee4c28c0-ddba-5833-8061-68959441e64b",
+        "actor": 169,
+        "components": {
+          "Script": {
+            "module": "slider",
+            "version": 1,
+            "properties": {
+              "z": -18,
+              "stage": 2
+            }
+          }
+        },
+        "prefab": "Door"
+      }
+    ],
+    "modules": {
+      "slider": "local lift=0\nfunction on_signal(name,n)\n if name==\"lock\" then lift=n>=property(\"stage\") and 3.8 or 0 end\nend\nfunction on_update(dt) move(self_id,0,1.5+lift,property(\"z\")) end"
+    },
+    "prefabs": {
+      "Door": {
+        "components": {
+          "Script": {
+            "module": "slider",
+            "version": 1,
+            "properties": {
+              "stage": 1
+            }
+          }
+        }
+      }
+    },
+    "signals": {
+      "lock": "number"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+/build*/
+/out/
+/.cache/
+*.user
+.vs/
+imgui.ini
+__pycache__/
+/Solis-*.png
+/renders/
+/studio/projects/Untitled.gaze
+*.gaze.tmp
+*.lua.tmp
+
+/vesper-best.txt
+/Vesper-*.png

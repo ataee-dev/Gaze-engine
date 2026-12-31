@@ -1,0 +1,34 @@
+#version 450 core
+layout(local_size_x=64) in;
+struct Page {vec4 sphere;uvec4 base,detail;};
+struct Command {uint count,instances,first,vertex,instance;};
+layout(std430,binding=0) readonly buffer Directory { Page pages[]; };
+layout(std430,binding=1) buffer Draws { Command draws[]; };
+layout(binding=0) uniform sampler2D farthest;
+layout(location=0) uniform mat4 vp;
+layout(location=4) uniform uint groups;
+void main(){
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=groups || draws[i].count==0u)return;
+    vec4 sphere=pages[i].sphere;
+    vec3 lo=vec3(1.),hi=vec3(-1.);
+    // The projected bounding cube contains the projected sphere provided
+    // all corners are in front of the near plane. Keep uncertain cases.
+    for(int j=0;j<8;j++){
+        vec3 signum=vec3(j&1,(j>>1)&1,j>>2)*2.-1.;
+        vec4 p=vp*vec4(sphere.xyz+signum*sphere.w,1.);
+        if(p.w<=0. || p.z<=-p.w)return;
+        vec3 q=p.xyz/p.w*.5+.5;
+        lo=min(lo,q);hi=max(hi,q);
+    }
+    vec2 size=vec2(textureSize(farthest,0));
+    vec2 a=clamp(lo.xy-2./size,0.,1.),b=clamp(hi.xy+2./size,0.,1.);
+    vec2 span=(b-a)*size;
+    int level=clamp(int(ceil(log2(max(1.,max(span.x,span.y))))),0,textureQueryLevels(farthest)-1);
+    ivec2 extent=max(ivec2(1),ivec2(size)>>level);
+    ivec2 begin=min(ivec2(a*extent),extent-1),end=min(ivec2(b*extent),extent-1);
+    for(int y=begin.y;y<=end.y;y++)for(int x=begin.x;x<=end.x;x++)
+        if(texelFetch(farthest,ivec2(x,y),level).r+0.00001>=lo.z)return;
+    // The second half of the command buffer belongs to shadows and mirrors.
+    draws[i].count=0u;
+}
