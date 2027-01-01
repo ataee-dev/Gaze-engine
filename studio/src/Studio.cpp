@@ -94,7 +94,7 @@ int main(int argc, char **argv) try {
             script = fs::absolute(next());
         else if (arg == "--page") {
             std::string name = next();
-            page = name=="assets"?7:name=="vfx"?8:name == "lua"       ? 1
+            page = name=="profiler"?10:name=="curves"?9:name=="assets"?7:name=="vfx"?8:name == "lua"       ? 1
                    : name == "plugins" ? 2
                    : name == "export"  ? 3
                    : name == "project" ? 4
@@ -170,7 +170,7 @@ int main(int argc, char **argv) try {
         return 0;
     }
     if (display.win) {
-        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.6 preview");
+        glfwSetWindowTitle(display.win, "Gaze Studio  /  0.7");
         glfwSetWindowSizeLimits(display.win, 1100, 700, GLFW_DONT_CARE, GLFW_DONT_CARE);
     }
     return edit(display.win, renderer, data,settings, project, runtime, ui, file, w, h, exe, page, from);

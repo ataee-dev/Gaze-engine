@@ -67,6 +67,9 @@ struct Project {
     std::vector<Model> models;
     std::vector<Emitter> effects;
     static Project empty();
+    void eraseEffect(size_t index);
+    void saveEffect(size_t index,const fs::path &) const;
+    void importEffect(const fs::path &);
     std::string title = "Solis Fjord", script;
     float duration = 12;
     int fps = 24;

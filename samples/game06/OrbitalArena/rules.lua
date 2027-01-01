@@ -34,6 +34,8 @@ local function update(dt,hit)
 end
 local function render(t)
     move(id("Pilot"),s.x,1.1,s.z)
+    emitter(1,s.burst>0,s.x,1,s.z)
+    fx_power(1,1,math.max(0,t-(.6-s.burst)))
     rotate(id("Pilot"),0,0,8*sin(s.age*3))
     if s.shield>2 then tint(id("Core"),.1,.92,3) elseif s.inv>0 then tint(id("Core"),3,.1,.2) end
     for i=1,6 do

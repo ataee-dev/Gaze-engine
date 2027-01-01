@@ -131,7 +131,7 @@ end
 local function menu(t)
     if state=="gallery" then
         box(0,0,1280,84,ink,.91);box(0,630,1280,90,ink,.94)
-        flag(55,34,amber);txt(139,24,32,"F-35    /    LIGHTNING II")
+        flag(55,34,amber);txt(139,24,32,"VX-7    /    PEREGRINE")
         txt(1017,30,21,"01     /     01    AIRFRAME",mint)
         txt(61,660,23,tr("A   D    Orbit           ENTER    Select & start           BACKSPACE    Return","چرخش با کلیدهای حرکت          تأیید برای شروع          بازگشت با بک‌اسپیس"))
         return
@@ -155,7 +155,7 @@ local function menu(t)
     flag(57,52,amber);txt(133,52,18,"G A Z E     /     A I R    W I N G",paper)
     if state=="menu" then
         txt(52,114,72,"COASTAL",paper);txt(52,181,72,"SKIES",paper)
-        box(60,271,32,2,amber);txt(105,260,20,"F-35    /    LIGHTNING II",amber)
+        box(60,271,32,2,amber);txt(105,260,20,"VX-7    /    PEREGRINE",amber)
         box(961,44,268,39,ink,.8);box(979,59,8,8,mint)
         txt(1002,54,17,"HANGAR   07      /      READY",paper)
         txt(983,643,17,"MOUNTAIN COAST     /     01",paper)

@@ -9805,7 +9805,7 @@
       }
     ],
     "modules": {
-      "slider": "local lift=0\nfunction on_signal(name,n)\n if name==\"lock\" then lift=n>=property(\"stage\") and 3.8 or 0 end\nend\nfunction on_update(dt) move(self_id,0,1.5+lift,property(\"z\")) end"
+      "slider": "local lift,goal,velocity=0,0,0\nfunction on_signal(name,n)\n if name==\"lock\" then goal=n>=property(\"stage\") and 3.8 or 0 end\nend\nfunction on_update(dt)\n    -- Exact critically damped step, independent of render rate.\n    local error=lift-goal\n    local slope=velocity+16*error\n    local decay=math.exp(-16*dt)\n    lift=goal+(error+slope*dt)*decay\n    velocity=(velocity-16*slope*dt)*decay\n    move(self_id,0,1.5+lift,property(\"z\"))\nend"
     },
     "prefabs": {
       "Door": {

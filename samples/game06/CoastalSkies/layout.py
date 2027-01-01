@@ -1,4 +1,4 @@
-p=Build("CoastalSkies","F-35   /   Coastal Skies",5,720)
+p=Build("CoastalSkies","VX-7   /   Coastal Skies",5,720)
 add=p.add
 def loft(frames,n=24):
     answer=[];layers=[]
@@ -393,6 +393,11 @@ for actor in p.j['actors']:
         actor["transform"]["scale"]=[.32,.22,.55]
     if name.startswith(("Alarm","Approach beacon")):actor["source"]=fixtures["Port"]
     if name=="Button":actor["source"]=fixtures["Cyan"]
+for fx,style in zip(p.j['effects'],(6,8,7,7,2,4,7)):fx['style']=style
+p.j['effects'][0].update(color=[2.6,.65,.14],radius=1.38,light=7,origin=[0,0,6.27])
+p.j['effects'][1].update(size=.032,stretch=9)
+p.j['effects'][4].update(gain=.68,radius=.85)
+p.j['effects'][5].update(light=19,size=.055,stretch=6)
 p.finish()
 lights=[]
 for z in (-7,5,12):

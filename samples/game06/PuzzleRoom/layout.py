@@ -13,11 +13,19 @@ for sign in (-1,1):
         add("Bumper",sign*5.29,.75,z-1.5,.26,.45,2.7,'138D99')
 add('Back',0,2,10.5,11,4,.3,'D1DEDD')
 p.g['signals']={'lock':'number'}
-p.g['modules']={'slider':'''local lift=0
+p.g['modules']={'slider':'''local lift,goal,velocity=0,0,0
 function on_signal(name,n)
- if name=="lock" then lift=n>=property("stage") and 3.8 or 0 end
+ if name=="lock" then goal=n>=property("stage") and 3.8 or 0 end
 end
-function on_update(dt) move(self_id,0,1.5+lift,property("z")) end'''}
+function on_update(dt)
+    -- Exact critically damped step, independent of render rate.
+    local error=lift-goal
+    local slope=velocity+16*error
+    local decay=math.exp(-16*dt)
+    lift=goal+(error+slope*dt)*decay
+    velocity=(velocity-16*slope*dt)*decay
+    move(self_id,0,1.5+lift,property("z"))
+end'''}
 p.g['prefabs']['Door']={'components':{'Script':{'module':'slider','version':1,'properties':{'stage':1}}}}
 for room,z in enumerate((-4,-18),1):
     for side in (-1,1):

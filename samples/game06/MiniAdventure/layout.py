@@ -24,4 +24,11 @@ for name,c,x,z in [('Scout','F27C45',0,9),('Keeper','7794F1',1.25,-8)]:
         add("Optics",side*.24,.71,.76,.12,.12,.05,[.2,2.,2.],parent=base)
         add("Arm",side*.66,.02,0,.25,.6,.51,"274150",parent=base)
         add(name+"Foot"+str(side),side*.27,-.55,0,.34,.48,.65,"274150",parent=base)
+scout=next(a for a in p.j['actors'] if a['name']=='Scout')
+scout['source']=-1
+for a in p.j['actors']:
+    if a['parent']==scout['id']:a['enabled']=False
+p.j['models'].append(dict(file='Kestrel.glb',pose=dict(gpu=True,layer=2,ik=[
+    dict(tip=b,pole=[0,.4,1],level=True) for b in (5,11)])))
+add('Ranger',0,.02,9,1,1,1,'FFFFFF',4)
 p.finish()

@@ -57,7 +57,7 @@ void gaze::replay(const Project &p, const fs::path &input, const fs::path &image
         auto now = std::chrono::steady_clock::now();
         std::cout << "capture " << time << " cpu_ms " << stats.cpuMs << " gpu_ms " << stats.gpuMs
                   << " elapsed_ms " << std::chrono::duration<double, std::milli>(now - start).count()
-                  << " draws " << stats.draws << " triangles " << stats.triangles << '\n';
+                  << " particles " << stats.particles << " volumes " << stats.volumes << " draws " << stats.draws << " triangles " << stats.triangles << '\n';
         start = now;
     };
     for (int tick = 0; tick < count; tick++) {

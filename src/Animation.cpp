@@ -375,6 +375,14 @@ std::vector<AnimatedBatch> Animation::sample(size_t clip,float seconds,const Pos
         float x=(l*l-r*r+d*d)/(2*d);
         aim(base,b-a,axis*x+side*std::sqrt(std::max(0.f,l*l-x*x)),ik.weight);
         aim(mid,position(ik.tip)-position(mid),a+axis*d-position(mid),ik.weight);
+        if(ik.level) {
+            auto &foot=nodes[ik.tip];
+            mat3 basis(world[mid]);
+            for(int i=0;i<3;i++)basis[i]=unit(basis[i],mat3(1)[i]);
+            auto target=inverse(normalize(quat_cast(basis)));
+            foot.orientation=normalize(slerp(foot.orientation,target,ik.weight));
+            update();
+        }
     }
     std::vector<AnimatedBatch> pose;
     pose.reserve(data->bindings.size());

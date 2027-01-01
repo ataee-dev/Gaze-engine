@@ -28,4 +28,6 @@ for x in (-1,1):
 p.j['effects']=[dict(copy.deepcopy(sample['effects'][0]),parent=car,origin=[0,-.35,1.55],velocity=[0,.1,1.3],rate=55,life=.4,color=[1,.72,.28],size=.055,stretch=1)]
 p.g['modules']={'drive':'''function on_update(dt) write_value("top_speed",property("topSpeed")) end'''}
 p.prop('vehicle',car,'drive',topSpeed=13.0)
+p.j['effects'][0].update(name='Tire dust',style=7,origin=[0,-.55,1.36],velocity=[0,.65,2.1],area=.67,
+    gravity=[0,-.17,0],spread=.34,life=.76,size=.16,color=[.54,.35,.17],endColor=[.68,.54,.39],gain=.34)
 p.finish()

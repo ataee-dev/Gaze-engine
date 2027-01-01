@@ -42,7 +42,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Cue, time, duration, text, event)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(MaterialEdit, id, base, sheen, extinction, roughness, metallic, ior,
     normalScale, occlusion, coat, coatRoughness, anisotropy, rotation, sheenRoughness, subsurface,
     radius, thickness, alpha, cutoff, mode, unlit, transmission)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Effector,tip,target,pole,weight)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Effector,tip,target,pole,weight,level)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PoseControls,layer,mask,fk,morph,root,blend,weight,euler,offset,ik,gpu)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(CurveKey,time,value,ease)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Curve,channel,target,keys)
@@ -83,6 +83,28 @@ Actor *Project::find(int id) {
             return &a;
     return nullptr;
 }
+void Project::eraseEffect(size_t index) {
+    if(index>=effects.size())throw std::out_of_range("Unknown effect");
+    auto bound=[](const Curve &c){return c.channel==Gain || c.channel==Power;};
+    std::erase_if(curves,[&](auto &c){return bound(c) && size_t(c.target)==index;});
+    for(auto &c:curves)if(bound(c) && size_t(c.target)>index)--c.target;
+    effects.erase(effects.begin()+index);
+}
+void Project::saveEffect(size_t index,const fs::path &path) const {
+    validate();
+    auto e=effects.at(index);
+    e.parent=0;
+    writeText(path,json{{"gazeFX",1},{"emitter",e}}.dump(2));
+}
+void Project::importEffect(const fs::path &path) {
+    auto doc=json::parse(readText(path));
+    if(doc.at("gazeFX")!=1)throw std::invalid_argument("Unsupported effect asset");
+    Project next=*this;
+    next.effects.push_back(doc.at("emitter").get<Emitter>());
+    next.effects.back().parent=0;
+    next.validate();
+    effects=std::move(next.effects);
+}
 void Project::erase(int id) {
     auto game=json::parse(gameData);
     if(game.contains("entities")){
@@ -113,7 +135,7 @@ void Project::eraseTree(int id) {
         gameData=game.dump();
     }
     std::erase_if(actors,[&](auto &a){return removed.contains(a.id);});
-    std::erase_if(effects,[&](auto &e){return removed.contains(e.parent);});
+    for(size_t i=effects.size();i>0;--i)if(removed.contains(effects[i-1].parent))eraseEffect(i-1);
     std::erase_if(motion,[&](auto &m){return removed.contains(m.actor);});
 }
 static const Actor *lookup(const std::vector<Actor> &actors, int id) {

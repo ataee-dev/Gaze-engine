@@ -233,7 +233,7 @@ void bundle(const Project &p,const fs::path &exe,const fs::path &dest,bool windo
         Runtime host;
         if(!host.compileProject(checked))throw std::runtime_error(host.messages.back());
         assemble(checked);
-        writeText(tmp/"README.txt",p.title+" | Gaze Studio 0.6 preview\nRun "+
+        writeText(tmp/"README.txt",p.title+" | Gaze Studio 0.7\nRun "+
             (windows?"Play.cmd":"./Play.sh")+" from this folder. OpenGL 4.5 is required.\n"+
             (p.gameData=="{}"?"":"Enter starts. P pauses. O opens settings at the menu. Use the in-game bindings to save and load. M returns from pause. ESC quits.\n"));
         fs::rename(tmp,dest);

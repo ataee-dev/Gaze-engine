@@ -20,4 +20,7 @@ for i in range(1,7):
 for i in range(1,4):add("Energy"+str(i),0,1,0,1,1.36,1,"FCC446",3)
 for i in range(1,101):add("Spark"+str(i),0,0,0,.12,.12,.12,[1.76,.49,2.17],3)
 add("Exit",0,.12,-10.65,4,.2,2,[.24,2.4,.74],1)
+p.j['effects']=[dict(name='Shield discharge',style=8,burst=True,rate=470,size=.035,stretch=5,
+    origin=[0,1,0],velocity=[0,.24,0],gravity=[0,-.8,0],spread=5.1,life=.6,
+    color=[.22,5,9],endColor=[.43,.04,1.4],seed=173,light=17)]
 p.finish()

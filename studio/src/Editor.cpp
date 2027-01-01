@@ -17,6 +17,8 @@
 #include <imgui_impl_opengl3.h>
 #include <imgui_internal.h>
 #include <map>
+#include <sstream>
+#include <fstream>
 #include <misc/cpp/imgui_stdlib.h>
 #include <stb_image_write.h>
 namespace gaze {
@@ -174,6 +176,7 @@ struct Editor {
         tab=7;
         rt.log("Imported "+path.filename().string());
     }
+    #include "StudioTools.inl"
     void assetsUI() {
         panel("##assets",0,T+2,L,H-T-B-4,true);
         title("MODEL LIBRARY");
@@ -182,6 +185,15 @@ struct Editor {
         InputTextWithHint("##source","Path to model",&modelPath);
         if(button("Import model",true,-1))addModel(modelPath);
         TextWrapped("Or drop a model onto the editor.");
+        if(button("Reimport from disk",false,-1)) {
+            auto next=assemble(p);
+            if(next.batches.size()!=map.batches.size())throw std::runtime_error("Mesh count changed. Import as a new model.");
+            for(size_t i=0;i<map.batches.size();++i)
+                if(next.batches[i].source!=map.batches[i].source || next.batches[i].meshName!=map.batches[i].meshName)
+                    throw std::runtime_error("Mesh identities changed. Import as a new model.");
+            rebuild(p);
+            rt.log("Reimported models");
+        }
         Separator();
         for(size_t i=0;i<p.models.size();++i) {
             PushID(int(i));
@@ -209,6 +221,7 @@ struct Editor {
                 changed|=SliderFloat("Speed",&m.speed,0,4,"%.2fx",ImGuiSliderFlags_AlwaysClamp);
                 changed|=SliderFloat("Start",&m.start,0,p.duration,"%.2f s",ImGuiSliderFlags_AlwaysClamp);
                 changed|=Checkbox("Loop clip",&m.loop);
+                changed|=poseTools(m,*animation);
                 changedEdit(before,changed);
                 if(button("Play from start",true)){seek(m.start);rt.reset();play();}
             } else TextWrapped("Static mesh. Use the Scene inspector to record motion keys.");
@@ -225,10 +238,25 @@ struct Editor {
     }
     void effectsUI() {
         panel("##emitters",0,T+2,L,H-T-B-4,true);
-        title("PARTICLES");
+        title("EFFECTS");
+        SetNextItemWidth(-1);
+        InputText("##preset",&presetPath);
+        if(button("Load FX")) {
+            auto next=p;
+            next.importEffect(presetPath);
+            mark();
+            p=std::move(next);emitter=int(p.effects.size())-1;lastTime=-1;
+        }
+        SameLine();
+        if(button("Save FX") && !p.effects.empty()) {
+            if(fs::path(presetPath).extension()!=".gfx")throw std::invalid_argument("Choose a .gfx effect path");
+            p.saveEffect(std::clamp(emitter,0,int(p.effects.size())-1),presetPath);
+            rt.log("Saved "+presetPath);
+        }
+        Separator();
         faint("Add a preset");
-        for(int i=0;i<3;i++) {
-            const char *names[]={"Sparks","Fireflies","Burst"};
+        for(int i=0;i<10;i++) {
+            const char *names[]={"Sparks","Fireflies","Burst","Fire","Smoke","Dust","Rain","Snow","Exhaust","Mesh"};
             if(button(names[i],i==0,-1) && p.effects.size()<64) {
                 mark();
                 auto &e=p.effects.emplace_back();
@@ -236,6 +264,14 @@ struct Editor {
                 e.origin=camera.target;
                 if(i==1){e.spread=.6f;e.velocity={0,.25f,0};e.gravity={0,0,0};e.color={1,5,2};e.endColor={0,1,1};e.stretch=1;e.life=3;e.rate=30;}
                 if(i==2){e.velocity={0,1,0};e.burst=true;e.spread=4;e.rate=200;e.start=t;}
+                int styles[]={Sparks,Energy,Flare,Flame,Plume,Dust,Rain,Snow,Exhaust,MeshParticle};
+                e.style=styles[i];
+                if(i==0){e.size=.007f;e.stretch=9;e.collide=true;e.gravity.y=-9.81f;}
+                if(i==2 || i==3 || i==4){e.color=V(1);e.light=i==2?80:i==3?15:0;}
+                if(i==5){e.color=V(.51,.32,.15);e.endColor=V(.6,.5,.4);e.size=.32f;e.stretch=1;e.gain=.36f;e.gravity=V(0);e.velocity.y=.6f;}
+                if(i==6 || i==7){e.velocity.y=i==6?-9.f:-1.f;e.gravity=V(0);e.spread=.1f;e.size=.014f;e.stretch=i==6?13:1;
+                    e.color=e.endColor=V(.62,.85,1);e.area=5;e.origin.y+=5;e.collide=true;e.restitution=0;e.rate=850;e.life=i==6?1:6;}
+                if(i==8){e.velocity=V(0,0,1);e.color=V(2,.6,.18);}
                 emitter=int(p.effects.size())-1;
                 lastTime=-1;
             }
@@ -269,7 +305,23 @@ struct Editor {
             changed|=DragFloat3("Velocity",&e.velocity.x,.02f);
             changed|=DragFloat3("Gravity",&e.gravity.x,.02f);
             auto slide=[&](const char *name,float &v,float a,float b){changed|=SliderFloat(name,&v,a,b,"%.3f",ImGuiSliderFlags_AlwaysClamp);};
+            changed|=Combo("Renderer",&e.style,"Mesh\0Flame\0Smoke\0Flare\0Sparks\0Rain\0Exhaust\0Dust\0Energy\0Snow\0");
             slide("Start",e.start,0,p.duration);
+            if(e.style) {
+                slide("Gain",e.gain,0,8);
+                slide("Light",e.light,0,200);
+                slide("Radius",e.radius,.01f,10);
+                changed|=DragFloat3("Wind",&e.wind.x,.01f);
+                if(e.style<=Flare || e.style==Exhaust)slide("Turbulence",e.turbulence,0,5);
+                else {
+                    slide("Area",e.area,0,50);
+                    changed|=Checkbox("Collision",&e.collide);
+                    if(e.collide){
+                        changed|=DragFloat("Floor",&e.floor,.01f);
+                        slide("Bounce",e.restitution,0,1);
+                    }
+                }
+            }
             slide("Life",e.life,.01f,30);
             changed|=SliderInt(e.burst?"Count":"Rate",&e.rate,1,2048,"%d",ImGuiSliderFlags_AlwaysClamp);
             slide("Size",e.size,.001f,1);
@@ -281,7 +333,7 @@ struct Editor {
             changedEdit(before,changed);
             if(button("Replay",true)){seek(e.start);rt.reset();play();}
             SameLine();
-            if(button("Remove")){mark();p.effects.erase(p.effects.begin()+emitter);}
+            if(button("Remove")){mark();p.eraseEffect(emitter);lastTime=-1;}
         }
         End();
     }
@@ -290,6 +342,7 @@ struct Editor {
         dirty = true;
     }
     void recover() {
+        lastTime=-1;
         inspect = 1;
         renderFps = p.fps;
         shot = p.shots.empty() ? -1 : 0;
@@ -537,14 +590,14 @@ struct Editor {
         PopFont();
         SameLine(127);
         SetCursorPosY(18);
-        TextColored(dim, "STUDIO   /   0.6");
+        TextColored(dim, "STUDIO   /   0.7");
         SameLine(230);
-        const char *tabs[] = {"Scene","Assets","VFX","Lua","Plugins","Export"};
-        const int pages[]={0,7,8,1,2,3};
-        for (int i = 0; i < 6; i++) {
+        const char *tabs[] = {"Scene","Assets","VFX","Curves","Profiler","Lua","Plugins","Export"};
+        const int pages[]={0,7,8,9,10,1,2,3};
+        for (int i = 0; i < 8; i++) {
             if (i)
                 SameLine();
-            if (button(tabs[i], tab == pages[i], 73))
+            if (button(tabs[i], tab == pages[i], std::min(78.f,(W-639)/8)))
                 tab = pages[i];
         }
         SameLine(W - 353);
@@ -665,6 +718,7 @@ struct Editor {
             renderer->sync(visible);
             rt.renderHooks(*renderer,map,nullptr);
             stats = renderer->draw(camera, rw, rh, t);
+            captureStats();
             rt.renderHooks(*renderer,map,&stats);
             drawCanvas(*renderer,frame,rw,rh);
             lastTime = t;
@@ -675,6 +729,7 @@ struct Editor {
         }
         SetCursorScreenPos(at);
         ImGui::Image((ImTextureID)renderer->preview(), {imgW, imgH}, {0, 1}, {1, 0});
+        overlayRig(at,imgW,imgH);
         bool hover = IsItemHovered();
         auto dl = GetWindowDrawList();
         if (grid)
@@ -1272,6 +1327,10 @@ struct Editor {
         DragFloat("##speed", &speed, .01f, .1f, 4, "%.2fx", ImGuiSliderFlags_AlwaysClamp);
         SameLine();
         TextColored(mint, "%05.2f / %.2f s", t, p.duration);
+        if(tab==8 && !p.effects.empty()) {
+            SameLine(W-344);
+            Checkbox("Graph",&graphOpen);
+        }
         SameLine(W - 248);
         if (button("+ Camera")) {
             tab = 0;
@@ -1283,6 +1342,10 @@ struct Editor {
             addCue();
         }
         Separator();
+        if(tab==8 && graphOpen && !p.effects.empty()) {
+            graph(p.effects.at(std::clamp(emitter,0,int(p.effects.size())-1)));
+            End();return;
+        }
         auto dl = GetWindowDrawList();
         auto origin = GetCursorScreenPos();
         float left = 154, top = origin.y + 23, span = W - left - 26, row = (B - 91) / 3;
@@ -1694,6 +1757,9 @@ struct Editor {
         } else if(tab==7 || tab==8) {
             if(tab==7)assetsUI();else effectsUI();
             viewport();
+        } else if(tab==9 || tab==10) {
+            viewport();
+            if(tab==9)curveTools();else profiler();
         } else workspace();
         timeline();
     }
@@ -1724,6 +1790,7 @@ int edit(GLFWwindow *win, std::unique_ptr<Renderer> &renderer, Map &map, Setting
     }
     else
         editor.tab = page;
+    if(page==7)for(int i=0;i<int(map.tracks.size());i++)if(map.tracks[i].animation){editor.asset=i;break;}
     bool shot = !uiFile.empty();
     GLuint fbo = 0, tex = 0;
     if (shot) {
