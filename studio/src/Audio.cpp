@@ -1,3 +1,9 @@
+// miniaudio pulls in the Windows SDK. Keep min/max macros out of the mixer.
+#if defined(_WIN32) && !defined(NOMINMAX)
+#define NOMINMAX
+#endif
+#include <algorithm>
+#include <cmath>
 #include "Controls.hpp"
 #include <mutex>
 #define MA_NO_ENGINE
