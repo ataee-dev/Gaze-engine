@@ -5,6 +5,8 @@
 #include <map>
 #include "Terrain.hpp"
 #include "Animation.hpp"
+#include "SkinDispatch.hpp"
+#include "EffectPass.hpp"
 #include "Environment.hpp"
 #include "EnvironmentFilter.hpp"
 #include "DirectionalAlbedo.hpp"
@@ -333,6 +335,31 @@ struct Frustum {
 };
 class GLRenderer final : public Renderer {
     Settings opt;
+    gaze::EffectPass fx;
+    Target fxColor;
+    size_t transientLights=0;
+    void effects(const std::vector<gaze::ActiveEffect> &items) override {
+        fx.active=items;
+        if(!transientLights && std::none_of(items.begin(),items.end(),[](auto &a){return a.source.light>0;}))return;
+        auto rig=currentRig;
+        rig.lights.resize(rig.lights.size()-std::min(transientLights,rig.lights.size()));
+        size_t base=rig.lights.size();
+        for(const auto &a:items)if(a.source.light>0) {
+            auto &e=a.source;
+            auto &l=rig.lights.emplace_back();
+            l.position=fx.origin(a)+fx.axis(a)*(.44f*e.radius);
+            l.color=max(e.color,vec3(0));
+            if(e.style==gaze::Flame || e.style==gaze::Flare)l.color*=vec3(1,.27f,.045f);
+            float envelope=e.burst?std::exp(-5*a.elapsed/e.life):1+.07f*std::sin(a.elapsed*27+float(e.seed));
+            l.intensity=e.light*e.gain*envelope;
+            l.range=12*e.radius;l.radius=.35f*e.radius;l.castsShadow=false;
+        }
+        selectSurface(true);
+        emitters.set(rig);
+        currentRig=std::move(rig);
+        transientLights=currentRig.lights.size()-base;
+        dirtyLights=true;
+    }
     std::vector<GLuint> ids,cutouts;
     std::vector<Mesh> meshes;
     std::shared_ptr<const gaze::Animation> animation;
@@ -1916,7 +1943,17 @@ class GLRenderer final : public Renderer {
             });
             postInputs.emplace_back("resolved AA");
         }
-        auto lensInput=[&]{return useTAA || morph?current.color:resolvedColor();};
+        auto baseImage=[&]{return useTAA || morph?current.color:resolvedColor();};
+        if(!fx.active.empty()) {
+            graph.add("Volume and particle lighting",postInputs,"effects HDR",[&] {
+                fxColor.resize(displayWidth,displayHeight,GL_RGBA16F,false);
+                fxColor.bind();
+                glBindVertexArray(empty);
+                fx.draw(baseImage(),scene.depth,fxColor.color,displayWidth,displayHeight,c,vp,profile.samples,stats);
+            });
+            postInputs.emplace_back("effects HDR");
+        }
+        auto lensInput=[&]{return fx.active.empty()?baseImage():fxColor.color;};
         if(blur || focus) {
             graph.add("lens vectors",postInputs,"circle and displacement",[&] {
                 mat4 sky=priorVP*translate(mat4(1),lastCamera.eye-c.eye)*inverse(colorVP);
@@ -2007,7 +2044,9 @@ class GLRenderer final : public Renderer {
             }
             ~Seamless(){if(restore)glDisable(GL_TEXTURE_CUBE_MAP_SEAMLESS);}
         } seamless(useIBL || localEnabled);
-        gaze::submit(graph, useTAA ? "nextHistory" : "display");
+        std::vector<std::pair<std::string,double>> costs;
+        gaze::submit(graph, useTAA ? "nextHistory" : "display", &costs);
+        stats.passTimes=std::move(costs);
         stats.tileBytes=streamed.tileBytes;stats.tileResident=streamed.tileResident;
         stats.tileSlots=streamed.tileSlots;stats.tileFaults=streamed.tileFaults;
         stats.tileReads=streamed.tileReads;stats.tileEvictions=streamed.tileEvictions;
@@ -2120,7 +2159,7 @@ class GLRenderer final : public Renderer {
         selectSurface(!rig.lights.empty() || generate);
         if(authoredShader)emitters.set(rig);
         else rig.validate();
-        if(&rig!=&currentRig)currentRig=rig;
+        if(&rig!=&currentRig){currentRig=rig;transientLights=0;}
         local.invalidate();
         hasHistory=false;
         chartSize=0; // The stored transport is no longer valid for this light rig.
@@ -2148,18 +2187,26 @@ class GLRenderer final : public Renderer {
         const auto &t=animationTracks.at(track);
         if(t.animation)applyPose(*t.animation,t.first,clip,seconds);
     }
-    void applyPose(const gaze::Animation &anim,size_t offset,size_t clip,float seconds) {
-        auto pose=anim.sample(clip,seconds);
+    gaze::SkinDispatch skin;
+    void poseTrack(size_t track,size_t clip,float seconds,const gaze::PoseControls &ctl,float layer) override {
+        const auto &t=animationTracks.at(track);
+        if(t.animation)applyPose(*t.animation,t.first,clip,seconds,ctl,layer);
+    }
+    void applyPose(const gaze::Animation &anim,size_t offset,size_t clip,float seconds,
+                   const gaze::PoseControls &ctl={},float layer=0) {
+        auto pose=anim.sample(clip,seconds,ctl,layer);
         if(offset+pose.size()>meshes.size())throw std::logic_error("Animated batches removed");
         for(size_t i=0;i<pose.size();i++)
             if(meshes[offset+i].original.size()!=1 ||
+               (pose[i].skin && pose[i].skin->size()!=meshes[offset+i].vertexCount) ||
                (!pose[i].vertices.empty() && pose[i].vertices.size()!=meshes[offset+i].vertexCount))
                 throw std::logic_error("Animated mesh layout changed");
         for(size_t i=0;i<pose.size();i++) {
             auto &m=meshes[offset+i];
             auto &p=pose[i];
-            if(!p.vertices.empty()) {
-                glNamedBufferSubData(m.vbo,0,GLsizeiptr(p.vertices.size()*sizeof(Vertex)),p.vertices.data());
+            if(p.skin || !p.vertices.empty()) {
+                if(p.skin)skin.run(p,m.vbo,offset+i);
+                else glNamedBufferSubData(m.vbo,0,GLsizeiptr(p.vertices.size()*sizeof(Vertex)),p.vertices.data());
                 m.center=p.center;
                 m.radius=p.radius+(m.mat.heightMap>=0?m.mat.heightScale:0.f);
             }
@@ -2169,7 +2216,7 @@ class GLRenderer final : public Renderer {
                 m.transforms.clear();
                 m.bounds.clear();
                 m.append(p.world,{1,1,1,0});
-                m.transforms.back().prior=p.vertices.empty()?prior:mat4(0);
+                m.transforms.back().prior=(!p.skin && p.vertices.empty())?prior:mat4(0);
             } else {
                 gaze::PlacementGroup group;
                 for(auto &item:previous)if(item.source==m.source) {
@@ -2178,7 +2225,7 @@ class GLRenderer final : public Renderer {
                 }
                 group.match();
                 group.rebuild(m,false);
-                if(!p.vertices.empty())for(auto &a:m.transforms)a.prior=mat4(0);
+                if(p.skin || !p.vertices.empty())for(auto &a:m.transforms)a.prior=mat4(0);
             }
         }
         chartSize=0;

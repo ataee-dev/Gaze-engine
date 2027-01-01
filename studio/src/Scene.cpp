@@ -67,6 +67,16 @@ Map assemble(const Project &p,Project *addLast) {
         Map in(model.file,true);
         if(in.animation && size_t(model.clip)>=in.animation->list().size())
             throw std::runtime_error("Clip missing in "+model.file);
+        if(in.animation) {
+            const auto &a=*in.animation;
+            const auto &c=model.pose;
+            auto valid=[&](int i){return i==-1 || size_t(i)<a.nodes().size();};
+            if(!valid(c.fk) || !valid(c.mask) || !valid(c.root) ||
+               (c.layer>=0 && size_t(c.layer)>=a.list().size()) ||
+               (c.morph>=0 && size_t(c.morph)>=a.morphCount()))throw std::runtime_error("Invalid pose binding in "+model.file);
+            for(auto &goal:c.ik)if(goal.tip>=0 && (!valid(goal.tip) || a.parent(goal.tip)<0 || a.parent(a.parent(goal.tip))<0))
+                throw std::runtime_error("IK needs two parent bones");
+        }
         append(out,std::move(in),&model==&p.models.back()?addLast:nullptr);
     }
     out.batches.push_back(sprite());
@@ -99,10 +109,26 @@ void playClips(Renderer &r,const Map &map,const Frame &frame,float t) {
         auto &anim=map.tracks.at(i).animation;
         if(!anim)continue;
         if(size_t(m.clip)>=anim->list().size())throw std::runtime_error("Invalid animation clip");
-        float duration=anim->list()[m.clip].duration;
-        float time=std::max(0.f,t-m.start)*m.speed;
-        r.animateTrack(i,m.clip,m.loop && duration>0?std::fmod(time,duration):std::min(time,duration));
+        auto at=[&](int clip) {
+            float duration=anim->list().at(clip).duration;
+            float time=m.sampleTime>=0?m.sampleTime:std::max(0.f,t-m.start)*m.speed;
+            return m.loop && duration>0?std::fmod(time,duration):std::min(time,duration);
+        };
+        r.poseTrack(i,m.clip,at(m.clip),m.pose,m.pose.layer<0?0:at(m.pose.layer));
     }
+    std::vector<ActiveEffect> active;
+    for(const auto &e:frame.effects) {
+        float age=t-e.start;
+        if(!e.enabled || !e.style || e.links!=7 || age<0 || (e.burst && age>=e.life) || e.gain<=0)continue;
+        glm::mat4 root(1);
+        if(e.parent) {
+            auto it=std::find_if(frame.actors.begin(),frame.actors.end(),[&](auto &a){return a.id==e.parent;});
+            if(it==frame.actors.end() || !it->enabled)continue;
+            root=worldOf(frame.actors,e.parent);
+        }
+        active.push_back({e,root,age});
+    }
+    r.effects(active);
 }
 std::vector<Placement> instances(const Frame &frame,float t) {
     auto out=placements(frame.actors);
@@ -110,7 +136,7 @@ std::vector<Placement> instances(const Frame &frame,float t) {
     for(size_t i=0;i<frame.effects.size() && budget;i++) {
         const auto &e=frame.effects[i];
         float elapsed=t-e.start;
-        if(!e.enabled || elapsed<0 || (e.burst && elapsed>=e.life))continue;
+        if(e.style || e.links!=7 || !e.enabled || elapsed<0 || (e.burst && elapsed>=e.life))continue;
         glm::mat4 root(1);
         if(e.parent) {
             auto a=std::find_if(frame.actors.begin(),frame.actors.end(),[&](auto &a){return a.id==e.parent;});

@@ -42,9 +42,13 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Cue, time, duration, text, event)
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(MaterialEdit, id, base, sheen, extinction, roughness, metallic, ior,
     normalScale, occlusion, coat, coatRoughness, anisotropy, rotation, sheenRoughness, subsurface,
     radius, thickness, alpha, cutoff, mode, unlit, transmission)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Model,file,clip,speed,start,loop)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Emitter,name,origin,velocity,gravity,color,endColor,spread,size,stretch,life,start,rate,seed,parent,burst,enabled)
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Project, blank, baseMap, models, effects, title, script, duration, fps, actors, shots, cues, motion, materials)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Effector,tip,target,pole,weight)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(PoseControls,layer,mask,fk,morph,root,blend,weight,euler,offset,ik,gpu)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(CurveKey,time,value,ease)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Curve,channel,target,keys)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Model,file,clip,speed,start,loop,pose)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Emitter,name,origin,velocity,gravity,color,endColor,spread,size,stretch,life,start,rate,seed,parent,burst,enabled,style,links,collide,wind,radius,gain,floor,restitution,turbulence,light,area)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Project, blank, baseMap, models, effects, title, script, duration, fps, actors, shots, cues, motion, materials, curves)
 std::string readText(const fs::path &p) {
     std::ifstream in(p, std::ios::binary);
     if (!in || fs::file_size(p) > 16000000)
@@ -276,6 +280,23 @@ void Project::validate() const {
         valid(e.color) && valid(e.endColor) && e.rate>=1 && e.rate<=2048 && e.life>=.01f &&
         e.life<=30 && e.size>=.001f && e.size<=50 && e.stretch>=1 && e.stretch<=50 &&
         e.spread>=0 && e.spread<=100 && e.start>=0 && e.start<=3600 && (!e.parent || ids.contains(e.parent)));
+    for(auto &m:models) {
+        const auto &c=m.pose;
+        check(c.blend>=0 && c.blend<=1 && c.weight>=0 && c.weight<=1 && c.ik.size()<=16 &&
+              valid(c.euler) && valid(c.offset) && c.layer>=-1 && c.root>=-1 && c.fk>=-1 && c.morph>=-1 && c.mask>=-1);
+        for(auto &x:c.ik)check(x.tip>=-1 && x.weight>=0 && x.weight<=1 && valid(x.target) && valid(x.pole));
+    }
+    for(auto &e:effects)check(e.style>=0 && e.style<=Snow && e.links>=0 && e.links<=7 &&
+        valid(e.wind) && e.radius>=.01f && e.radius<=100 && e.gain>=0 && e.gain<=100 &&
+        finite(e.floor) && e.restitution>=0 && e.restitution<=1 && e.turbulence>=0 &&
+        e.turbulence<=5 && e.light>=0 && e.light<=10000 && e.area>=0 && e.area<=500);
+    check(curves.size()<=256);
+    for(auto &c:curves) {
+        check(c.channel>=0 && c.channel<=Fov && c.target>=0 && !c.keys.empty() && c.keys.size()<=4096);
+        if(c.channel==Gain || c.channel==Power)check(size_t(c.target)<effects.size());
+        if(c.channel>=LayerMix && c.channel<=RootZ)check(size_t(c.target)<models.size());
+        for(auto &k:c.keys)check(k.time>=0 && k.time<=duration && finite(k.value) && k.ease>=0 && k.ease<=Spline);
+    }
     auto time = [&](float t) { return t >= 0 && t <= duration; };
     for (auto k : shots) {
         check(time(k.time) && k.ease >= 0 && k.ease < 4);
@@ -310,7 +331,7 @@ Project Project::read(const fs::path &path) {
     if(!j.contains("materials"))j["materials"]=json::array();
     if(!j.contains("blank"))j["blank"]=false;
     if(!j.contains("baseMap"))j["baseMap"]="";
-    for(auto name:{"models","effects"})if(!j.contains(name))j[name]=json::array();
+    for(auto name:{"models","effects","curves"})if(!j.contains(name))j[name]=json::array();
     auto p = j.get<Project>();
     if (j.at("format")==3) {
         if (!j.at("game").is_object()) throw std::runtime_error("Expected game object");
@@ -393,6 +414,9 @@ template <class T, class F> static auto interpolate(std::vector<T> track, float 
                       (-x + 3.f * y - 3.f * z + w) * t * t * t);
     }
     return value(a) * (1.f - t) + value(b) * t;
+}
+float Curve::at(float time) const {
+    return keys.empty()?0:interpolate(keys,time,[](auto &k){return k.value;});
 }
 Camera Project::camera(float t) const {
     if (shots.empty())

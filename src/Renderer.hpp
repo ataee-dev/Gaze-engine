@@ -1,5 +1,7 @@
 #pragma once
 #include "Atmosphere.hpp"
+#include "Pose.hpp"
+#include "Effects.hpp"
 #include "Graphics.hpp"
 #include "DisplayTransform.hpp"
 #include "Map.hpp"
@@ -107,6 +109,8 @@ struct Settings {
     bool viewCulling=true;
 };
 struct Stats {
+    int particles=0,volumes=0;
+    std::vector<std::pair<std::string,double>> passTimes;
     double cpuMs = 0, gpuMs = -1;
     bool physicalSky=false, skyUpdated=false;
     size_t boxCulled=0,geometryOccluded=0,occlusionTriangles=0;
@@ -172,6 +176,10 @@ class Renderer {
         if(track)throw std::out_of_range("Unknown animation");
         animate(clip,seconds);
     }
+    virtual void poseTrack(size_t track,size_t clip,float seconds,const gaze::PoseControls &,float) {
+        animateTrack(track,clip,seconds);
+    }
+    virtual void effects(const std::vector<gaze::ActiveEffect> &) {}
     virtual void sync(const std::vector<Placement> &) = 0;
     virtual uintptr_t preview() const = 0;
     virtual void present() = 0;

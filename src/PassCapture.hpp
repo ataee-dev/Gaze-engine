@@ -9,10 +9,14 @@
 namespace gaze {
 // An opt-in synchronous trace. The normal frame loop issues no extra GL
 // queries or file I/O. FBO writes and texture fetches use ordered GL commands.
-inline void submit(FrameGraph &graph, const std::string &result) {
+inline void submit(FrameGraph &graph, const std::string &result,std::vector<std::pair<std::string,double>> *times=nullptr) {
     const char *path = std::getenv("GAZE_PASS_TRACE");
     if (!path || !*path) {
-        graph.run(result, [](const auto &pass){pass.issue();});
+        graph.run(result, [&](const auto &pass){
+            auto start=std::chrono::steady_clock::now();
+            pass.issue();
+            if(times)times->emplace_back(pass.name,std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count());
+        });
         return;
     }
     std::ofstream out(path,std::ios::app);
@@ -26,6 +30,7 @@ inline void submit(FrameGraph &graph, const std::string &result) {
         try { p.issue(); }
         catch (...) { glDeleteQueries(2,q); throw; }
         double cpu = std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+        if(times)times->emplace_back(p.name,cpu);
         glQueryCounter(q[1],GL_TIMESTAMP);
         GLuint64 a=0,b=0;
         glGetQueryObjectui64v(q[0],GL_QUERY_RESULT,&a);

@@ -51,15 +51,16 @@ struct Model {
     int clip=0;
     float speed=1, start=0;
     bool loop=true;
+    PoseControls pose;
+    float sampleTime=-1;
 };
-struct Emitter {
-    std::string name="Sparks";
-    V origin{0,1,0}, velocity{0,3,0}, gravity{0,-4,0};
-    V color{6,1.8f,.3f}, endColor{1,.05f,0};
-    float spread=1.5f, size=.055f, stretch=3, life=1, start=0;
-    int rate=90, seed=1, parent=0;
-    bool burst=false, enabled=true;
+struct CurveKey {float time=0,value=0; int ease=Smooth;};
+struct Curve {
+    int channel=0, target=0;
+    std::vector<CurveKey> keys;
+    float at(float time) const;
 };
+enum Channel { Exposure, Focus, Aperture, CameraShake, Gain, Power, LayerMix, Morph, RootX, RootY, RootZ, AudioGain, Fov };
 struct Project {
     bool blank=false;
     std::string baseMap;
@@ -71,6 +72,7 @@ struct Project {
     int fps = 24;
     std::vector<Actor> actors;
     std::vector<MaterialEdit> materials;
+    std::vector<Curve> curves;
     std::vector<Shot> shots;
     std::vector<Cue> cues;
     std::vector<Motion> motion;

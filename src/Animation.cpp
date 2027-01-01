@@ -67,7 +67,13 @@ struct Track {
 };
 struct Delta {vec3 p{0},n{0},t{0};};
 struct Influence {size_t joint;float weight;};
+struct Box {
+    vec3 lo{1e30f},hi{-1e30f};
+    void include(vec3 v){lo=min(lo,v);hi=max(hi,v);}
+};
 struct Binding {
+    std::shared_ptr<std::vector<SkinVertex>> gpu;
+    std::vector<Box> hulls;
     size_t node;
     std::vector<Vertex> base;
     std::vector<std::vector<Delta>> targets;
@@ -106,6 +112,26 @@ void readSkin(Binding &b,const cgltf_data &raw,const cgltf_primitive &pr,
         for(auto &w:v)w.weight/=total;
     }
 }
+// Linear blend skinning is a convex combination. The transformed joint
+// hulls bound every vertex without reading the compute buffer back to the CPU.
+void prepareSkin(Binding &b) {
+    if(b.joints.empty() || !b.targets.empty() || !b.faces.empty() ||
+       std::any_of(b.influences.begin(),b.influences.end(),[](auto &w){return w.size()>4;}))return;
+    b.gpu=std::make_shared<std::vector<SkinVertex>>(b.base.size());
+    b.hulls.resize(b.joints.size());
+    for(size_t i=0;i<b.base.size();++i) {
+        auto &v=b.gpu->at(i);
+        v.position=vec4(b.base[i].p,1);
+        v.normal=vec4(b.base[i].n,0);
+        v.tangent=b.base[i].tangent;
+        int j=0;
+        for(auto w:b.influences[i]) {
+            b.hulls[w.joint].include(b.base[i].p);
+            v.indices[j]=uint32_t(w.joint);
+            v.weights[j++]=w.weight;
+        }
+    }
+}
 void readTargets(Binding &b,const cgltf_primitive &pr,const std::vector<uint32_t> &remap) {
     for(size_t i=0;i<pr.targets_count;i++) {
         auto &target=pr.targets[i];
@@ -129,7 +155,7 @@ vec3 unit(vec3 v,vec3 fallback) {
     float q=dot(v,v);
     return q>1.e-20f && std::isfinite(q)?v/std::sqrt(q):fallback;
 }
-AnimatedBatch deform(const Binding &b,const std::vector<mat4> &world,const Node &node) {
+AnimatedBatch deform(const Binding &b,const std::vector<mat4> &world,const Node &node,bool gpu) {
     AnimatedBatch out;
     // The global joint palette already contains ancestor transforms. Applying
     // the mesh node again would double-transform skinned assets.
@@ -137,6 +163,21 @@ AnimatedBatch deform(const Binding &b,const std::vector<mat4> &world,const Node 
     if(b.base.empty())return out;
     std::vector<mat4> palette;
     for(size_t j=0;j<b.joints.size();j++)palette.push_back(world.at(b.joints[j])*b.inverseBind[j]);
+    if(gpu && b.gpu) {
+        Box bounds;
+        for(size_t i=0;i<palette.size();++i) {
+            const auto &box=b.hulls[i];
+            if(box.lo.x>box.hi.x)continue;
+            for(int k=0;k<8;++k)
+                bounds.include(vec3(palette[i]*vec4((k&1)?box.lo.x:box.hi.x,(k&2)?box.lo.y:box.hi.y,
+                                                    (k&4)?box.lo.z:box.hi.z,1)));
+        }
+        out.center=.5f*(bounds.lo+bounds.hi);
+        out.radius=.5f*distance(bounds.lo,bounds.hi);
+        out.palette=std::move(palette);
+        out.skin=b.gpu;
+        return out;
+    }
     out.vertices=b.base;
     vec3 lo(1.e30f),hi(-1.e30f);
     for(size_t k=0;k<b.base.size();k++) {
@@ -195,6 +236,7 @@ Animation::Animation(const cgltf_data &raw,const Map &map,const std::vector<Anim
     for(size_t i=0;i<raw.nodes_count;i++) {
         const auto &src=raw.nodes[i];
         auto &n=d->nodes.emplace_back();
+        names.emplace_back(src.name?src.name:("Node "+std::to_string(i)));
         if(src.parent)n.parent=src.parent-raw.nodes;
         else d->order.push_back(i);
         n.matrix=src.has_matrix;
@@ -262,23 +304,82 @@ Animation::Animation(const cgltf_data &raw,const Map &map,const std::vector<Anim
             if(!cgltf_find_accessor(&pr,cgltf_attribute_type_normal,0))b.faces=map.batches[i].indices;
             if(node.skin)readSkin(b,raw,pr,*node.skin,s.remap);
             readTargets(b,pr,s.remap);
+            prepareSkin(b);
         }
     }
     data=d;
 }
-std::vector<AnimatedBatch> Animation::sample(size_t clip,float seconds) const {
-    check(std::isfinite(seconds),"Animation time");
+int Animation::parent(int node) const {
+    size_t p=data->nodes.at(node).parent;
+    return p==SIZE_MAX?-1:int(p);
+}
+size_t Animation::morphCount() const {
+    size_t n=0;
+    for(const auto &node:data->nodes)n=std::max(n,node.weights.size());
+    return n;
+}
+std::vector<AnimatedBatch> Animation::sample(size_t clip,float seconds,const PoseControls &ctl,
+                                             float layerSeconds,std::vector<mat4> *skeleton) const {
+    check(std::isfinite(seconds) && std::isfinite(layerSeconds),"Animation time");
     auto nodes=data->nodes;
     for(auto &track:data->tracks.at(clip))track.apply(nodes[track.node],seconds);
+    if(ctl.layer>=0 && ctl.blend>0) {
+        auto other=data->nodes;
+        for(auto &track:data->tracks.at(ctl.layer))track.apply(other[track.node],layerSeconds);
+        std::vector<bool> mask(nodes.size());
+        for(auto i:data->order) {
+            auto &a=nodes[i],&b=other[i];
+            mask[i]=ctl.mask<0 || int(i)==ctl.mask || (a.parent!=SIZE_MAX && mask[a.parent]);
+            if(!mask[i])continue;
+            a.orientation=normalize(slerp(a.orientation,b.orientation,ctl.blend));
+            a.translation=mix(a.translation,b.translation,ctl.blend);
+            a.scale=mix(a.scale,b.scale,ctl.blend);
+            for(size_t j=0;j<a.weights.size();++j)a.weights[j]=mix(a.weights[j],b.weights[j],ctl.blend);
+        }
+    }
+    if(ctl.fk>=0)nodes.at(ctl.fk).orientation*=quat(radians(ctl.euler));
+    if(ctl.root>=0)nodes.at(ctl.root).translation+=ctl.offset;
+    if(ctl.morph>=0)for(auto &n:nodes)if(size_t(ctl.morph)<n.weights.size())n.weights[ctl.morph]=ctl.weight;
     std::vector<mat4> world(nodes.size());
-    for(auto i:data->order) {
-        auto &n=nodes[i];
-        mat4 local=n.matrix?n.local:translate(mat4(1),n.translation)*mat4_cast(n.orientation)*scale(mat4(1),n.scale);
-        world[i]=n.parent==SIZE_MAX?local:world[n.parent]*local;
+    auto update=[&] {
+        for(auto i:data->order) {
+            auto &n=nodes[i];
+            mat4 local=n.matrix?n.local:translate(mat4(1),n.translation)*mat4_cast(n.orientation)*scale(mat4(1),n.scale);
+            world[i]=n.parent==SIZE_MAX?local:world[n.parent]*local;
+        }
+    };
+    update();
+    auto position=[&](int i){return vec3(world.at(i)[3]);};
+    auto aim=[&](int joint,vec3 from,vec3 to,float weight) {
+        auto &n=nodes[joint];
+        check(!n.matrix,"IK requires TRS joints");
+        mat3 basis=n.parent==SIZE_MAX?mat3(1):mat3(world[n.parent]);
+        check(std::abs(determinant(basis))>1.e-10f,"Singular IK chain");
+        from=unit(inverse(basis)*from,vec3(0,1,0));
+        to=unit(inverse(basis)*to,from);
+        quat delta(from,to);
+        n.orientation=normalize(slerp(n.orientation,delta*n.orientation,weight));
+        update();
+    };
+    for(const auto &ik:ctl.ik) {
+        if(ik.tip<0 || ik.weight<=0)continue;
+        int mid=parent(ik.tip),base=mid<0?-1:parent(mid);
+        check(base>=0,"IK needs two parent bones");
+        auto a=position(base),b=position(mid),c=position(ik.tip);
+        float l=distance(a,b),r=distance(b,c);
+        if(std::min(l,r)<1e-5f)continue;
+        float d=std::clamp(distance(ik.target,a),std::abs(l-r)+1e-6f,l+r-1e-6f);
+        vec3 axis=unit(ik.target-a,unit(c-a,vec3(0,-1,0)));
+        vec3 pole=ik.pole-a;
+        vec3 side=unit(pole-axis*dot(pole,axis),normalize(cross(axis,std::abs(axis.x)<.8f?vec3(1,0,0):vec3(0,1,0))));
+        float x=(l*l-r*r+d*d)/(2*d);
+        aim(base,b-a,axis*x+side*std::sqrt(std::max(0.f,l*l-x*x)),ik.weight);
+        aim(mid,position(ik.tip)-position(mid),a+axis*d-position(mid),ik.weight);
     }
     std::vector<AnimatedBatch> pose;
     pose.reserve(data->bindings.size());
-    for(auto &binding:data->bindings)pose.push_back(deform(binding,world,nodes[binding.node]));
+    for(auto &binding:data->bindings)pose.push_back(deform(binding,world,nodes[binding.node],ctl.gpu));
+    if(skeleton)*skeleton=std::move(world);
     return pose;
 }
 }

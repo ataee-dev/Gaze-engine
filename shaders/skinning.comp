@@ -1,0 +1,29 @@
+#version 450 core
+layout(local_size_x=128) in;
+struct Influence { vec4 p,n,t,w; uvec4 j; };
+layout(std430,binding=0) readonly buffer Source { Influence rest[]; };
+layout(std430,binding=1) readonly buffer Joints { mat4 palette[]; };
+layout(std430,binding=2) writeonly buffer Mesh { float vertices[]; };
+layout(location=0) uniform uint count;
+vec3 unit(vec3 v,vec3 fallback) {return dot(v,v)>1.e-20?normalize(v):fallback;}
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=count)return;
+    Influence s=rest[i];
+    mat4 m=mat4(0.);
+    for(int k=0;k<4;k++)m+=s.w[k]*palette[s.j[k]];
+    vec3 p=(m*s.p).xyz;
+    mat3 linear=mat3(m);
+    float d=determinant(linear);
+    vec3 n=unit(abs(d)>1.e-10?transpose(inverse(linear))*s.n.xyz:s.n.xyz,s.n.xyz);
+    vec3 t=linear*s.t.xyz;
+    vec3 axis=abs(n.z)<.9?vec3(0,0,1):vec3(0,1,0);
+    if(s.t.w!=0.)t=unit(t-n*dot(n,t),normalize(cross(axis,n)));
+    uint a=i*21u;
+    for(uint k=0;k<3;k++){
+        vertices[a+k]=p[k];
+        vertices[a+3+k]=n[k];
+        vertices[a+8+k]=t[k];
+    }
+    vertices[a+11]=d<0.?-s.t.w:s.t.w;
+}

@@ -208,6 +208,32 @@ static int api(lua_State *L) {
         return luaL_error(L, "Scene access requires a callback");
     auto &cam = c->frame->camera;
     auto &f=*c->frame;
+    if(op==36) {
+        auto i=luaL_checkinteger(L,1);
+        if(i<1 || size_t(i)>f.effects.size())return luaL_error(L,"Unknown emitter");
+        auto &e=f.effects[i-1];
+        e.gain=std::clamp(number(L,2),0.f,100.f);
+        if(lua_gettop(L)>2)e.start=std::clamp(number(L,3),0.f,3600.f);
+        return 0;
+    }
+    if(op>=37 && op<=39) {
+        auto i=luaL_checkinteger(L,1);
+        if(i<1 || size_t(i)>f.models.size())return luaL_error(L,"Unknown model");
+        auto &m=f.models[i-1];
+        if(op==37) {
+            auto layer=luaL_checkinteger(L,2);
+            if(layer<1 || layer>100000)return luaL_error(L,"Unknown layer");
+            m.pose.layer=int(layer-1);
+            m.pose.blend=std::clamp(number(L,3),0.f,1.f);
+        } else if(op==38) {
+            auto k=luaL_checkinteger(L,2);
+            if(k<1 || size_t(k)>m.pose.ik.size())return luaL_error(L,"Unknown IK goal");
+            auto &ik=m.pose.ik[k-1];
+            ik.target=vec(L,3);
+            ik.weight=std::clamp(number(L,6),0.f,1.f);
+        } else m.sampleTime=std::clamp(number(L,2),0.f,86400.f);
+        return 0;
+    }
     if(op>=21) {
         auto *g=c->game;
         if(!g)return luaL_error(L,"Requires a game project");
@@ -518,7 +544,7 @@ struct ScriptState {
 #else
                                ,nullptr,nullptr,nullptr,nullptr
 #endif
-                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label","sound","axis","bind_key","quality","audio_layer","view_options"
+                               ,"find_actor","key_down","emitter","fx_color","play_clip","plugin","action","read_value","write_value","save_game","signal","destroy_self","property","panel","label","sound","axis","bind_key","quality","audio_layer","view_options","fx_power","pose_layer","ik_goal","clip_time"
         };
         for (int i = 0; i < int(std::size(names)); i++) {
             if(!names[i])continue;
@@ -733,6 +759,25 @@ bool Runtime::compile(const std::string &code, const std::function<void(lua_Stat
 }
 Frame Runtime::evaluate(const Project &p, float time) {
     Frame f{p.camera(time), p.sample(time),p.effects,p.models,p.materials};
+    float volume=1;
+    for(const auto &c:p.curves) {
+        float v=c.at(time);
+        auto &camera=f.camera;
+        switch(c.channel) {
+        case Exposure: camera.grade.exposure=v; break;
+        case Focus: camera.grade.focus=v; break;
+        case Aperture: camera.graphics.metering.aperture=std::clamp(v,1.f,32.f); break;
+        case CameraShake: camera.eye+=std::clamp(v,0.f,1.f)*V(std::sin(34*time),std::cos(49*time),std::sin(21*time)); break;
+        case Gain: f.effects.at(c.target).gain=std::clamp(v,0.f,100.f); break;
+        case Power: f.effects.at(c.target).light=std::clamp(v,0.f,10000.f); break;
+        case LayerMix: f.models.at(c.target).pose.blend=std::clamp(v,0.f,1.f); break;
+        case Morph: f.models.at(c.target).pose.weight=std::clamp(v,0.f,1.f); break;
+        case RootX: case RootY: case RootZ: f.models.at(c.target).pose.offset[c.channel-RootX]=v; break;
+        case AudioGain: volume=std::clamp(v,0.f,1.f); break;
+        case Fov: camera.fov=v; break;
+        }
+    }
+    if(!p.curves.empty())safeCamera(f.camera);
     if (time < previous)
         reset();
     float delta = active ? time - previous : 0;
@@ -885,6 +930,8 @@ Frame Runtime::evaluate(const Project &p, float time) {
     }
     previous = time;
     safeCamera(f.camera);
+    for(auto &sound:f.sounds)sound.volume*=volume;
+    for(auto &layer:f.layers)layer.volume*=volume;
     return f;
 }
 } // namespace gaze
